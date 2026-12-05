@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка пакета PROOF</title>
+<!--
+  Проверка пакета доказательства PROOF прямо в браузере.
+  Открыть двойным щелчком, выбрать папку пакета. Ничего не устанавливается,
+  в интернет страница не ходит, файлы никуда не отправляются.
+
+  Это та же проверка, что `python verify_package.py <папка>`, переписанная
+  на JavaScript без сторонних библиотек: SHA-256, строгий JSON и RFC 8785,
+  дерево Меркла RFC 6962, заголовки Bitcoin с proof-of-work, разбор .ots
+  (OpenTimestamps). Подписи Ed25519 — встроенная криптография браузера
+  (Web Crypto). Совпадение с Python-проверкой проверяет tests/test_verify_html.py.
+-->
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #5f5e59; --line: #d9d6cf;
+    --panel: #ffffff; --ok: #1f6b3a; --ok-bg: #e7f2ea; --bad: #9b2226; --bad-bg: #f7e6e4;
+    --warn: #7a5300; --warn-bg: #f6eddb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --fg: #e9e7e1; --muted: #a3a097; --line: #3a3934;
+      --panel: #1f1f1c; --ok: #8fd19e; --ok-bg: #1d2c21; --bad: #f1a29b; --bad-bg: #331d1b;
+      --warn: #e4c47a; --warn-bg: #2e2717;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; font-weight: 650; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .drop { border: 1.5px dashed var(--line); border-radius: 8px; background: var(--panel);
+          padding: 24px; text-align: center; }
+  .drop.over { border-color: var(--fg); }
+  .drop p { margin: 0 0 12px; }
+  .buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  label.btn { display: inline-block; padding: 8px 14px; border: 1px solid var(--fg);
+              border-radius: 6px; cursor: pointer; font-weight: 550; }
+  label.btn.secondary { border-color: var(--line); font-weight: 450; }
+  label.btn:focus-within { outline: 2px solid var(--fg); outline-offset: 2px; }
+  input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .small { font-size: 14px; color: var(--muted); }
+  #status { margin: 20px 0 0; min-height: 24px; }
+  .verdict { margin: 20px 0 0; padding: 12px 16px; border-radius: 6px; font-weight: 600; }
+  .verdict.ok { background: var(--ok-bg); color: var(--ok); }
+  .verdict.bad { background: var(--bad-bg); color: var(--bad); }
+  .verdict.warn { background: var(--warn-bg); color: var(--warn); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+        padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+        font: 13.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--muted); }
+  footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+  footer p { margin: 0 0 8px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; }
+  button.print { margin-top: 12px; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 6px;
+                 background: transparent; color: var(--fg); font: inherit; font-weight: 550; cursor: pointer; }
+  .print-head { display: none; }
+  @media print {
+    :root { --bg: #fff; --fg: #000; --panel: #fff; --line: #bbb; }
+    body { background: #fff; color: #000; }
+    .drop, .lead, #status, footer, button.print, details, h1 { display: none !important; }
+    .print-head { display: block; font-size: 12px; margin-bottom: 8px; }
+    .verdict { border: 1px solid #000; background: #fff !important; color: #000 !important; }
+    pre { border: none; padding: 0; font-size: 11px; white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Проверка пакета доказательства PROOF</h1>
+  <p class="lead">Проверка идёт в этом браузере, без интернета. Файлы никуда не отправляются.</p>
+
+  <div class="drop" id="drop">
+    <p>Перетащите сюда папку пакета или выберите её.</p>
+    <div class="buttons">
+      <label class="btn">Выбрать папку<input type="file" id="pickDir" webkitdirectory multiple></label>
+      <label class="btn secondary">Выбрать файлы<input type="file" id="pickFiles" multiple></label>
+    </div>
+    <p class="small" style="margin:12px 0 0">В папке должны быть MANIFEST.json, records.jsonl, sth.json и остальные файлы пакета. Если пакет пришёл в zip — сначала распакуйте.</p>
+  </div>
+
+  <div id="status" class="small" role="status" aria-live="polite"></div>
+  <div class="print-head" id="printHead"></div>
+  <div id="verdict"></div>
+  <pre id="report" hidden></pre>
+  <button class="print" id="printBtn" hidden>Сохранить как PDF</button>
+  <details id="techBox" hidden><summary>Профиль для инженера</summary><pre id="tech"></pre></details>
+
+  <footer class="small">
+    <p>Проверяется: подписи, хеш-цепочка, дерево Меркла, контрольные точки и якоря OpenTimestamps
+      по заголовкам Bitcoin внутри пакета (proof-of-work, сцепка, настоящая сложность).</p>
+    <p>Не проверяется здесь: сверка заголовков с публичной цепью Bitcoin. Для неё —
+      <code>python verify_package.py &lt;папка&gt; --online</code>.</p>
+  </footer>
+</main>
+
+<script id="core">
+"use strict";
+// ======================================================================
+// Ядро проверки. Порт proof/canonical.py, merkle.py, headers.py,
+// anchor.py (verify), verify.py, package.py (load), report.py.
+// Тексты заключения совпадают с Python-версией побайтно.
+// ======================================================================
+const PROOF = (() => {
+  class PackageError extends Error {}
+  class HeaderError extends Error {}
+  class BeaconUnavailable extends Error {}
+  class ValueErr extends Error {}
+
+  const te = new TextEncoder();
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+  const utf8 = (s) => te.encode(s);
+  const decode = (b) => decoder.decode(b);
+
+  // --- байты ----------------------------------------------------------
+  const HEX = "0123456789abcdef";
+  function toHex(b) { let s = ""; for (const x of b) s += HEX[x >> 4] + HEX[x & 15]; return s; }
+  function concat(...a) {
+    let n = 0; for (const x of a) n += x.length;
+    const r = new Uint8Array(n); let i = 0;
+    for (const x of a) { r.set(x, i); i += x.length; }
+    return r;
+  }
+  function bytesEq(a, b) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+  function hv(c) {
+    const x = c.charCodeAt(0);
+    if (x >= 48 && x <= 57) return x - 48;
+    if (x >= 97 && x <= 102) return x - 87;
+    if (x >= 65 && x <= 70) return x - 55;
+    return -1;
+  }
+  // Как bytes.fromhex в Python: пробельные символы между парами пропускаются
+  function fromhex(s) {
+    if (typeof s !== "string") throw new TypeError("не строка");
+    const out = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === " " || c === "\t" || c === "\n" || c === "\r" || c === "\v" || c === "\f") { i++; continue; }
+      if (i + 1 >= s.length) throw new ValueErr("не hex");
+      const h = hv(s[i]), l = hv(s[i + 1]);
+      if (h < 0 || l < 0) throw new ValueErr("не hex");
+      out.push(h * 16 + l); i += 2;
+    }
+    return Uint8Array.from(out);
+  }
+
+  // --- SHA-256 (FIPS 180-4) --------------------------------------------
+  const K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+  const W = new Uint32Array(64);
+  function sha256(data) {
+    const len = data.length, bitLen = len * 8;
+    const padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+    padded.set(data); padded[len] = 0x80;
+    const dv = new DataView(padded.buffer);
+    dv.setUint32(padded.length - 8, Math.floor(bitLen / 0x100000000));
+    dv.setUint32(padded.length - 4, bitLen >>> 0);
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a,
+        h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    for (let off = 0; off < padded.length; off += 64) {
+      for (let t = 0; t < 16; t++) W[t] = dv.getUint32(off + t * 4);
+      for (let t = 16; t < 64; t++) {
+        const a = W[t - 15], b = W[t - 2];
+        const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+        const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let t = 0; t < 64; t++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[t] + W[t]) | 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const mj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + mj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+      h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+    }
+    const out = new Uint8Array(32), odv = new DataView(out.buffer);
+    [h0, h1, h2, h3, h4, h5, h6, h7].forEach((x, i) => odv.setUint32(i * 4, x >>> 0));
+    return out;
+  }
+  const sha256hex = (b) => toHex(sha256(b));
+
+  // --- строгий JSON (proof/canonical.py: parse) -------------------------
+  // Целое за пределами 2^53 сохраняется как BigNum: разбор его принимает
+  // (как Python), а каноническая сериализация отвергает.
+  class BigNum { constructor(s) { this.s = s; } }
+  const isDict = (v) => v !== null && typeof v === "object" && !Array.isArray(v)
+    && !(v instanceof BigNum) && !(v instanceof Uint8Array);
+  const has = (o, k) => isDict(o) && Object.prototype.hasOwnProperty.call(o, k);
+  const get = (o, k, dflt) => (has(o, k) ? o[k] : dflt);
+
+  function parse(text) {
+    if (typeof text !== "string") text = decode(text);
+    let i = 0;
+    const fail = (m) => { throw new ValueErr(`${m}: line 1 column ${i + 1} (char ${i})`); };
+    const ws = () => {
+      while (i < text.length) {
+        const c = text.charCodeAt(i);
+        if (c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d) i++; else break;
+      }
+    };
+    const value = (depth) => {
+      if (depth > 900) throw new ValueErr("maximum recursion depth exceeded");
+      ws();
+      const c = text[i];
+      if (c === "{") return object(depth);
+      if (c === "[") return array(depth);
+      if (c === '"') return string();
+      if (text.startsWith("true", i)) { i += 4; return true; }
+      if (text.startsWith("false", i)) { i += 5; return false; }
+      if (text.startsWith("null", i)) { i += 4; return null; }
+      if (text.startsWith("NaN", i)) throw new ValueErr("NaN запрещено");
+      if (text.startsWith("Infinity", i)) throw new ValueErr("Infinity запрещено");
+      if (text.startsWith("-Infinity", i)) throw new ValueErr("-Infinity запрещено");
+      if (c === "-" || (c >= "0" && c <= "9")) return number();
+      fail("Expecting value");
+    };
+    const number = () => {
+      const start = i;
+      if (text[i] === "-") i++;
+      if (text[i] === "0") i++;
+      else if (text[i] >= "1" && text[i] <= "9") { while (text[i] >= "0" && text[i] <= "9") i++; }
+      else { i = start; fail("Expecting value"); }
+      let frac = false;
+      if (text[i] === ".") {
+        const j = i + 1;
+        if (text[j] >= "0" && text[j] <= "9") { frac = true; i = j; while (text[i] >= "0" && text[i] <= "9") i++; }
+      }
+      if (text[i] === "e" || text[i] === "E") {
+        let j = i + 1;
+        if (text[j] === "+" || text[j] === "-") j++;
+        if (text[j] >= "0" && text[j] <= "9") { frac = true; i = j; while (text[i] >= "0" && text[i] <= "9") i++; }
+      }
+      const s = text.slice(start, i);
+      if (frac) throw new ValueErr(`дробное число ${s} запрещено`);
+      const n = Number(s);
+      if (!Number.isSafeInteger(n)) return new BigNum(s.replace(/^(-?)0+(?=\d)/, "$1"));
+      return n === 0 ? 0 : n;
+    };
+    const string = () => {
+      i++;
+      let out = "";
+      for (;;) {
+        if (i >= text.length) fail("Unterminated string starting at");
+        const c = text[i], code = text.charCodeAt(i);
+        if (c === '"') { i++; return out; }
+        if (code < 0x20) fail("Invalid control character at");
+        if (c === "\\") {
+          const e = text[i + 1];
+          const map = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
+          if (e in map) { out += map[e]; i += 2; continue; }
+          if (e === "u") {
+            const h = text.slice(i + 2, i + 6);
+            if (!/^[0-9a-fA-F]{4}$/.test(h)) fail("Invalid \\uXXXX escape");
+            out += String.fromCharCode(parseInt(h, 16)); i += 6; continue;
+          }
+          fail("Invalid \\escape");
+        }
+        out += c; i++;
+      }
+    };
+    const array = (depth) => {
+      i++; const out = [];
+      ws();
+      if (text[i] === "]") { i++; return out; }
+      for (;;) {
+        out.push(value(depth + 1));
+        ws();
+        if (text[i] === ",") { i++; continue; }
+        if (text[i] === "]") { i++; return out; }
+        fail("Expecting ',' delimiter");
+      }
+    };
+    const object = (depth) => {
+      i++; const out = Object.create(null);
+      ws();
+      if (text[i] === "}") { i++; return out; }
+      for (;;) {
+        ws();
+        if (text[i] !== '"') fail("Expecting property name enclosed in double quotes");
+        const k = string();
+        ws();
+        if (text[i] !== ":") fail("Expecting ':' delimiter");
+        i++;
+        const v = value(depth + 1);
+        if (Object.prototype.hasOwnProperty.call(out, k)) throw new ValueErr(`повторяющийся ключ ${pyRepr(k)}`);
+        out[k] = v;
+        ws();
+        if (text[i] === ",") { i++; continue; }
+        if (text[i] === "}") { i++; return out; }
+        fail("Expecting ',' delimiter");
+      }
+    };
+    const v = value(0);
+    ws();
+    if (i !== text.length) fail("Extra data");
+    return v;
+  }
+
+  // --- RFC 8785 JCS (proof/canonical.py: canonical) ---------------------
+  const MAX_SAFE = 2 ** 53 - 1;
+  const wellFormed = (s) => (typeof s.isWellFormed === "function" ? s.isWellFormed()
+    : !/[\ud800-\udbff](?![\udc00-\udfff])|(?:^|[^\ud800-\udbff])[\udc00-\udfff]/.test(s));
+  function jstr(s) {
+    // Одиночный суррогат Python не закодирует в UTF-8 — ошибка, а не искажение
+    if (!wellFormed(s)) throw new ValueErr("строка с одиночным суррогатом");
+    return JSON.stringify(s);
+  }
+  function ser(o, out) {
+    if (o === null) out.push("null");
+    else if (o === true) out.push("true");
+    else if (o === false) out.push("false");
+    else if (typeof o === "number") {
+      if (!Number.isInteger(o)) throw new TypeError("дробные числа в записях запрещены");
+      if (Math.abs(o) > MAX_SAFE) throw new ValueErr("целое вне безопасного диапазона JCS");
+      out.push(String(o));
+    } else if (o instanceof BigNum) throw new ValueErr(`целое вне безопасного диапазона JCS: ${o.s}`);
+    else if (typeof o === "string") out.push(jstr(o));
+    else if (Array.isArray(o)) {
+      out.push("[");
+      o.forEach((v, i) => { if (i) out.push(","); ser(v, out); });
+      out.push("]");
+    } else if (isDict(o)) {
+      out.push("{");
+      Object.keys(o).sort().forEach((k, i) => {   // sort() — по кодовым единицам UTF-16
+        if (i) out.push(",");
+        out.push(jstr(k), ":"); ser(o[k], out);
+      });
+      out.push("}");
+    } else throw new TypeError("тип не сериализуется");
+  }
+  function canonical(o) { const out = []; ser(o, out); return utf8(out.join("")); }
+  const without = (o, key) => {
+    const r = Object.create(null);
+    for (const k of Object.keys(o)) if (k !== key) r[k] = o[k];
+    return r;
+  };
+
+  // --- SHA-512 (FIPS 180-4) — нужен только запасной проверке Ed25519 ------
+  // Константы не вписаны руками, а вычисляются по определению стандарта:
+  // дробные части кубических (K) и квадратных (H) корней первых простых чисел
+  const M64 = (1n << 64n) - 1n;
+  function iroot(n, k) {          // целый корень степени k (Ньютон)
+    let x = 1n << BigInt(Math.ceil(n.toString(2).length / k) + 1);
+    for (;;) {
+      const y = ((BigInt(k) - 1n) * x + n / x ** (BigInt(k) - 1n)) / BigInt(k);
+      if (y >= x) return x;
+      x = y;
+    }
+  }
+  const PRIMES = []; for (let c = 2; PRIMES.length < 80; c++) if (PRIMES.every((q) => c % q)) PRIMES.push(c);
+  const K512 = PRIMES.map((q) => iroot(BigInt(q) << 192n, 3) & M64);
+  const H512 = PRIMES.slice(0, 8).map((q) => iroot(BigInt(q) << 128n, 2) & M64);
+  const rotr = (x, n) => ((x >> n) | (x << (64n - n))) & M64;
+  function sha512(data) {
+    const len = data.length;
+    const padded = new Uint8Array(((len + 17 + 127) >> 7) << 7);
+    padded.set(data); padded[len] = 0x80;
+    const dv = new DataView(padded.buffer);
+    dv.setBigUint64(padded.length - 8, BigInt(len) * 8n);
+    const H = H512.slice(), Wd = new Array(80);
+    for (let off = 0; off < padded.length; off += 128) {
+      for (let t = 0; t < 16; t++) Wd[t] = dv.getBigUint64(off + t * 8);
+      for (let t = 16; t < 80; t++) {
+        const a = Wd[t - 15], b = Wd[t - 2];
+        const s0 = rotr(a, 1n) ^ rotr(a, 8n) ^ (a >> 7n), s1 = rotr(b, 19n) ^ rotr(b, 61n) ^ (b >> 6n);
+        Wd[t] = (Wd[t - 16] + s0 + Wd[t - 7] + s1) & M64;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let t = 0; t < 80; t++) {
+        const S1 = rotr(e, 14n) ^ rotr(e, 18n) ^ rotr(e, 41n);
+        const ch = (e & f) ^ (~e & M64 & g);
+        const t1 = (h + S1 + ch + K512[t] + Wd[t]) & M64;
+        const S0 = rotr(a, 28n) ^ rotr(a, 34n) ^ rotr(a, 39n);
+        const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) & M64;
+        h = g; g = f; f = e; e = (d + t1) & M64; d = c; c = b; b = a; a = (t1 + t2) & M64;
+      }
+      [a, b, c, d, e, f, g, h].forEach((x, i) => { H[i] = (H[i] + x) & M64; });
+    }
+    const out = new Uint8Array(64), odv = new DataView(out.buffer);
+    H.forEach((x, i) => odv.setBigUint64(i * 8, x));
+    return out;
+  }
+
+  // --- Ed25519 (RFC 8032) -----------------------------------------------
+  // Основной путь — Web Crypto браузера (быстро). Если его нет (страница
+  // открыта не с диска, а, например, из превью почты — там нет «безопасного
+  // контекста»), работает запасной путь на чистом JS. Оба сверяются с
+  // векторами RFC 8032 перед проверкой пакета.
+  const Pm = 2n ** 255n - 19n;
+  const Lq = 2n ** 252n + 27742317777372353535851937790883648493n;
+  const md = (a) => ((a % Pm) + Pm) % Pm;
+  function mpow(b, e) { let r = 1n; b = md(b); while (e > 0n) { if (e & 1n) r = (r * b) % Pm; b = (b * b) % Pm; e >>= 1n; } return r; }
+  const minv = (a) => mpow(a, Pm - 2n);
+  const Dc = md(-121665n * minv(121666n)), D2 = md(2n * Dc);
+  const SQRT_M1 = mpow(2n, (Pm - 1n) / 4n);
+  const le = (b) => { let r = 0n; for (let i = b.length - 1; i >= 0; i--) r = (r << 8n) | BigInt(b[i]); return r; };
+  function padd(p, q) {   // расширенные координаты, a = -1 (add-2008-hwcd-3)
+    const A = md((p[1] - p[0]) * (q[1] - q[0])), B = md((p[1] + p[0]) * (q[1] + q[0]));
+    const C = md(p[3] * D2 * q[3]), Dd = md(p[2] * 2n * q[2]);
+    const E = B - A, F = Dd - C, G = Dd + C, Hh = B + A;
+    return [md(E * F), md(G * Hh), md(F * G), md(E * Hh)];
+  }
+  function pmul(k, p) {
+    let r = [0n, 1n, 1n, 0n];
+    for (let i = BigInt(k.toString(2).length) - 1n; i >= 0n; i--) {
+      r = padd(r, r);
+      if ((k >> i) & 1n) r = padd(r, p);
+    }
+    return r;
+  }
+  function pdecode(b) {
+    const sign = b[31] >> 7;
+    const yb = b.slice(); yb[31] &= 0x7f;
+    const y = le(yb);
+    if (y >= Pm) return null;
+    const y2 = md(y * y), u = md(y2 - 1n), v = md(Dc * y2 + 1n);
+    const x2 = md(u * minv(v));
+    let x = mpow(x2, (Pm + 3n) / 8n);
+    if (md(x * x - x2) !== 0n) x = md(x * SQRT_M1);
+    if (md(x * x - x2) !== 0n) return null;
+    if (x === 0n && sign) return null;
+    if (Number(x & 1n) !== sign) x = Pm - x;
+    return [x, y, 1n, md(x * y)];
+  }
+  function pencode(p) {
+    const zi = minv(p[2]), x = md(p[0] * zi), y = md(p[1] * zi);
+    const out = new Uint8Array(32); let t = y;
+    for (let i = 0; i < 32; i++) { out[i] = Number(t & 0xffn); t >>= 8n; }
+    out[31] |= Number(x & 1n) << 7;
+    return out;
+  }
+  const BASE = pdecode(fromhex("5866666666666666666666666666666666666666666666666666666666666666"));
+  function edVerifyJs(pub, sig, msg) {
+    const S = le(sig.subarray(32));
+    if (S >= Lq) return false;
+    const A = pdecode(pub);
+    if (!A) return false;
+    const k = le(sha512(concat(sig.subarray(0, 32), pub, msg))) % Lq;
+    const negA = [md(-A[0]), A[1], A[2], md(-A[3])];
+    return bytesEq(pencode(padd(pmul(S, BASE), pmul(k, negA))), sig.subarray(0, 32));
+  }
+
+  let edMode = null;            // "webcrypto" | "js"
+  const keyCache = new Map();
+  async function edVerify(pubHex, sigHex, data) {
+    try {
+      const pub = fromhex(pubHex), sig = fromhex(sigHex);
+      if (pub.length !== 32 || sig.length !== 64) return false;
+      if (edMode !== "webcrypto") return edVerifyJs(pub, sig, data);
+      const kh = toHex(pub);
+      let key = keyCache.get(kh);
+      if (!key) {
+        key = await crypto.subtle.importKey("raw", pub, { name: "Ed25519" }, false, ["verify"]);
+        keyCache.set(kh, key);
+      }
+      return await crypto.subtle.verify({ name: "Ed25519" }, key, sig, data);
+    } catch (e) {
+      return false;
+    }
+  }
+  // Векторы RFC 8032, раздел 7.1, тесты 1 и 2
+  const VECTORS = [
+    ["d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a", "",
+     "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"],
+    ["3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c", "72",
+     "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"],
+  ];
+  async function selfTest(check) {
+    for (const [pub, msg, sig] of VECTORS) {
+      const p = fromhex(pub), m = fromhex(msg), s = fromhex(sig);
+      if ((await check(p, s, m)) !== true) return false;
+      const bad = s.slice(); bad[0] ^= 1;
+      if ((await check(p, bad, m)) !== false) return false;
+    }
+    return true;
+  }
+  // -> "webcrypto" | "js" | null (ни один путь не прошёл самопроверку)
+  async function ed25519Supported(forceJs = false) {
+    if (!forceJs) {
+      try {
+        const ok = await selfTest(async (p, s, m) => {
+          const key = await crypto.subtle.importKey("raw", p, { name: "Ed25519" }, false, ["verify"]);
+          return crypto.subtle.verify({ name: "Ed25519" }, key, s, m);
+        });
+        if (ok) { edMode = "webcrypto"; return edMode; }
+      } catch (e) { /* нет Web Crypto или Ed25519 — запасной путь */ }
+    }
+    if (await selfTest(async (p, s, m) => edVerifyJs(p, s, m))) { edMode = "js"; return edMode; }
+    edMode = null;
+    return null;
+  }
+
+  // --- Merkle RFC 6962 (proof/merkle.py) -------------------------------
+  const leafH = (d) => sha256(concat(Uint8Array.of(0), d));
+  const nodeH = (l, r) => sha256(concat(Uint8Array.of(1), l, r));
+  const allHashes = (p) => p.every((h) => h instanceof Uint8Array && h.length === 32);
+  function kSplit(n) { let k = 1; while (k * 2 < n) k *= 2; return k; }
+  function mroot(leaves) {
+    const n = leaves.length;
+    if (n === 0) return sha256(new Uint8Array(0));
+    if (n === 1) return leafH(leaves[0]);
+    const k = kSplit(n);
+    return nodeH(mroot(leaves.slice(0, k)), mroot(leaves.slice(k)));
+  }
+  function verifyInclusion(m, n, leafData, proof, expected) {
+    if (!(0 <= m && m < n) || !allHashes(proof)) return false;
+    const path = []; let idx = m, size = n;
+    while (size > 1) {
+      const k = kSplit(size);
+      if (idx < k) { path.push("L"); size = k; } else { path.push("R"); idx -= k; size -= k; }
+    }
+    if (path.length !== proof.length) return false;
+    let node = leafH(leafData);
+    path.reverse().forEach((dir, i) => { node = dir === "L" ? nodeH(node, proof[i]) : nodeH(proof[i], node); });
+    return bytesEq(node, expected);
+  }
+  const odd = (x) => x % 2 === 1;
+  const half = (x) => Math.floor(x / 2);
+  function isPow2(m) { while (m > 1) { if (odd(m)) return false; m = half(m); } return m === 1; }
+  function verifyConsistency(m, n, oldRoot, newRoot, proof) {
+    if (m <= 0 || m > n || !allHashes(proof)) return false;
+    if (m === n) return bytesEq(oldRoot, newRoot) && proof.length === 0;
+    let p = proof.slice();
+    if (isPow2(m)) p = [oldRoot].concat(p);
+    if (!p.length) return false;
+    let fn = m - 1, sn = n - 1;
+    while (odd(fn)) { fn = half(fn); sn = half(sn); }
+    let fr = p[0], sr = p[0];
+    for (const c of p.slice(1)) {
+      if (sn === 0) return false;
+      if (odd(fn) || fn === sn) {
+        fr = nodeH(c, fr); sr = nodeH(c, sr);
+        while (!(fn === 0 || odd(fn))) { fn = half(fn); sn = half(sn); }
+      } else {
+        sr = nodeH(sr, c);
+      }
+      fn = half(fn); sn = half(sn);
+    }
+    return sn === 0 && bytesEq(fr, oldRoot) && bytesEq(sr, newRoot);
+  }
+
+  // --- Заголовки Bitcoin (proof/headers.py) -----------------------------
+  const RETARGET = 2016;
+  const MIN_DIFFICULTY = 1e12;
+  const DIFF1 = 0xFFFFn * 2n ** 208n;
+  const PERIOD_BITS = new Map([
+    [0, 0x1D00FFFF],
+    [470, 0x17021FF0], [471, 0x17020F79], [472, 0x1702068F], [473, 0x170240C3],
+    [474, 0x17021A42], [475, 0x1702369D], [476, 0x17023AD4], [477, 0x1702353D],
+    [478, 0x17023CC1], [479, 0x1702355E], [480, 0x17021EC5], [481, 0x17021EF0],
+    [482, 0x17020093], [483, 0x1701E5AC],
+  ]);
+  const LAST_PERIOD = Math.max(...PERIOD_BITS.keys());
+  function bitsToTarget(bits) {
+    const exp = bits >>> 24, mant = bits & 0x007FFFFF;
+    if ((bits & 0x00800000) || mant === 0) throw new HeaderError(`недопустимое поле bits 0x${bits.toString(16)}`);
+    return exp <= 3 ? BigInt(mant) >> BigInt(8 * (3 - exp)) : BigInt(mant) << BigInt(8 * (exp - 3));
+  }
+  function difficulty(bits) {
+    const t = bitsToTarget(bits);
+    if (t === 0n) throw new HeaderError("ZeroDivisionError: нулевая цель");
+    return Number(DIFF1) / Number(t);
+  }
+  function fmtG3(x) {
+    let s = x.toPrecision(3);
+    if (s.includes("e")) {
+      let [m, e] = s.split("e");
+      if (m.includes(".")) m = m.replace(/0+$/, "").replace(/\.$/, "");
+      const sign = e[0] === "-" ? "-" : "+";
+      e = e.replace(/^[+-]/, "");
+      return `${m}e${sign}${e.padStart(2, "0")}`;
+    }
+    if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s;
+  }
+  class Header {
+    constructor(raw) { this.raw = raw; }
+    get hash() { return toHex(sha256(sha256(this.raw)).reverse()); }
+    get prev() { return toHex(this.raw.slice(4, 36).reverse()); }
+    get merkleRoot() { return toHex(this.raw.slice(36, 68).reverse()); }
+    u32(o) { return new DataView(this.raw.buffer, this.raw.byteOffset).getUint32(o, true); }
+    get timestamp() { return this.u32(68); }
+    get bits() { return this.u32(72); }
+    get target() { return bitsToTarget(this.bits); }
+    get difficulty() { return difficulty(this.bits); }
+  }
+  function parseHeader(h) {
+    let raw;
+    try { raw = fromhex(h); } catch (e) { throw new HeaderError("заголовок не hex"); }
+    if (raw.length !== 80) throw new HeaderError(`заголовок должен быть 80 байт, а не ${raw.length}`);
+    return new Header(raw);
+  }
+  function checkDifficulty(height, h) {
+    const period = Math.floor(height / RETARGET);
+    if (PERIOD_BITS.has(period)) {
+      if (h.bits !== PERIOD_BITS.get(period))
+        throw new HeaderError(`блок #${height}: сложность не совпадает с настоящей для периода ${period}`);
+      return;
+    }
+    let floor;
+    if (period > LAST_PERIOD) {
+      floor = difficulty(PERIOD_BITS.get(LAST_PERIOD)) / 4 ** (period - LAST_PERIOD);
+      floor = Math.max(floor, MIN_DIFFICULTY);
+    } else floor = MIN_DIFFICULTY;
+    if (h.difficulty < floor)
+      throw new HeaderError(`блок #${height}: сложность ${fmtG3(h.difficulty)} ниже возможной для этой высоты (${fmtG3(floor)})`);
+  }
+  const isInt = (v, lo = 0) => typeof v === "number" && Number.isInteger(v) && v >= lo;
+  class OfflineChain {
+    constructor(start, hexHeaders) {
+      if (!(isInt(start) || start === true || start === false)) throw new HeaderError("неверная начальная высота");
+      start = Number(start);
+      if (!Array.isArray(hexHeaders) || !hexHeaders.length) throw new HeaderError("пустая цепочка заголовков");
+      this.start = start;
+      this.headers = hexHeaders.map(parseHeader);
+      this.headers.forEach((h, i) => {
+        const height = start + i;
+        if (BigInt("0x" + h.hash) > h.target) throw new HeaderError(`блок #${height}: работа не выполнена`);
+        checkDifficulty(height, h);
+        if (i) {
+          const prev = this.headers[i - 1];
+          if (h.prev !== prev.hash) throw new HeaderError(`блок #${height} не ссылается на #${height - 1}`);
+          if (height % RETARGET) {
+            if (h.bits !== prev.bits) throw new HeaderError(`блок #${height}: сложность сменилась посреди периода`);
+          } else if (!(prev.target <= 4n * h.target && h.target <= prev.target * 4n)) {
+            throw new HeaderError(`блок #${height}: сложность прыгнула больше чем в 4 раза`);
+          }
+        }
+      });
+    }
+    get end() { return this.start + this.headers.length - 1; }
+    at(height) {
+      if (!isInt(height) || !(this.start <= height && height <= this.end))
+        throw new BeaconUnavailable(`блока #${height} нет в пакете (есть #${this.start}..#${this.end})`);
+      return this.headers[height - this.start];
+    }
+    known(rnd, value) { return this.at(rnd).hash === value; }
+    header(height) { const h = this.at(height); return { merkle_root: h.merkleRoot, timestamp: h.timestamp }; }
+    time(height) { try { return this.at(height).timestamp; } catch (e) { return null; } }
+    blockHash(height) { try { return this.at(height).hash; } catch (e) { return null; } }
+  }
+
+  // --- OpenTimestamps: разбор .ots и проверка (proof/anchor.py: verify) --
+  const OTS_MAGIC = fromhex("004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e89294");
+  const MAX_OTS = 64 * 1024, MAX_RESULT = 4096, MAX_MSG = 4096, MAX_PAYLOAD = 8192, MAX_URI = 1000;
+  const TAG_PENDING = "83dfe30d2ef90c8e", TAG_BTC = "0588960d73d71901";
+  const TAG_LTC = "06869a0d73d71b45", TAG_ETH = "30fe8087b5c7ead7";
+  const URI_CHARS = new Set(utf8("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._/:"));
+  const CRYPT = { 0x02: ["sha1", 20], 0x03: ["ripemd160", 20], 0x08: ["sha256", 32], 0x67: ["keccak256", 32] };
+  class OtsError extends Error {}
+  class Reader {
+    constructor(b) { this.b = b; this.i = 0; }
+    read(n) {
+      if (this.i + n > this.b.length) throw new OtsError("файл обрывается");
+      const r = this.b.subarray(this.i, this.i + n); this.i += n; return r;
+    }
+    byte() { return this.read(1)[0]; }
+    varuint() {
+      let v = 0, mul = 1;
+      for (let k = 0; k < 9; k++) {
+        const b = this.byte();
+        v += (b & 0x7f) * mul;
+        if (!(b & 0x80)) return v;
+        mul *= 128;
+      }
+      throw new OtsError("varuint длиннее 9 байт");
+    }
+    varbytes(max, min = 0) {
+      const l = this.varuint();
+      if (l > max) throw new OtsError(`varbytes max length exceeded; ${l} > ${max}`);
+      if (l < min) throw new OtsError(`varbytes min length not met; ${l} < ${min}`);
+      return this.read(l);
+    }
+    eof() { if (this.i !== this.b.length) throw new OtsError("Trailing garbage found after end of deserialized data"); }
+  }
+  function readAttestation(r) {
+    const tag = toHex(r.read(8));
+    const payload = r.varbytes(MAX_PAYLOAD);
+    const pr = new Reader(payload);
+    let att;
+    if (tag === TAG_PENDING) {
+      const uri = pr.varbytes(MAX_URI);
+      for (const c of uri) if (!URI_CHARS.has(c)) throw new OtsError("Invalid URI");
+      att = { kind: "pending", uri: decode(uri), key: "p:" + decode(uri) };
+    } else if (tag === TAG_BTC || tag === TAG_LTC || tag === TAG_ETH) {
+      const height = pr.varuint();
+      if (height > 2 ** 32 - 1) throw new OtsError("Block height too large");
+      att = { kind: tag === TAG_BTC ? "bitcoin" : "other", height, key: tag + ":" + height };
+    } else {
+      return { kind: "unknown", key: tag + ":" + toHex(payload) };
+    }
+    pr.eof();
+    return att;
+  }
+  function applyOp(op, msg) {
+    const maxMsg = op.name === "hexlify" ? MAX_RESULT / 2 : MAX_MSG;
+    if (msg.length > maxMsg) throw new OtsError("Message too long");
+    let r;
+    switch (op.name) {
+      case "append": r = concat(msg, op.arg); break;
+      case "prepend": r = concat(op.arg, msg); break;
+      case "reverse": if (!msg.length) throw new OtsError("Can't reverse an empty message"); r = msg.slice().reverse(); break;
+      case "hexlify": if (!msg.length) throw new OtsError("Can't hexlify an empty message"); r = utf8(toHex(msg)); break;
+      case "sha256": r = sha256(msg); break;
+      // SHA-1 путь отвергается целиком; RIPEMD-160 и Keccak в браузере не считаются —
+      // результат-заглушка нужен только для разбора структуры файла
+      default: r = new Uint8Array(CRYPT[op.tag][1]); break;
+    }
+    if (r.length > MAX_RESULT) throw new OtsError("Result too long");
+    return r;
+  }
+  function readTimestamp(r, msg, flags, depth = 256) {
+    if (!depth) throw new OtsError("Reached timestamp recursion depth limit while deserializing");
+    const ts = { msg, ops: [], atts: new Map() };
+    const opKeys = new Set();
+    const doTag = (tag) => {
+      if (tag === 0x00) {
+        const a = readAttestation(r);
+        ts.atts.set(a.key, a);
+        return;
+      }
+      let op;
+      if (tag === 0xf0 || tag === 0xf1) op = { tag, name: tag === 0xf0 ? "append" : "prepend", arg: r.varbytes(MAX_RESULT, 1) };
+      else if (tag === 0xf2) op = { tag, name: "reverse" };
+      else if (tag === 0xf3) op = { tag, name: "hexlify" };
+      else if (CRYPT[tag]) op = { tag, name: CRYPT[tag][0] };
+      else throw new OtsError(`Unknown operation tag 0x${tag.toString(16)}`);
+      const okey = tag + ":" + (op.arg ? toHex(op.arg) : "");
+      if (opKeys.has(okey)) throw new OtsError("Invalid timestamp; op repeated");
+      opKeys.add(okey);
+      if (op.name === "sha1") flags.sha1 = true;
+      if (op.name === "ripemd160" || op.name === "keccak256") flags.unsupported = op.name;
+      const result = applyOp(op, msg);
+      ts.ops.push({ op, ts: readTimestamp(r, result, flags, depth - 1) });
+    };
+    let tag = r.byte();
+    while (tag === 0xff) { doTag(r.byte()); tag = r.byte(); }
+    doTag(tag);
+    return ts;
+  }
+  function* allAttestations(ts) {
+    for (const a of ts.atts.values()) yield [ts.msg, a];
+    for (const o of ts.ops) yield* allAttestations(o.ts);
+  }
+  function loadOts(ots) {
+    if (ots.length > MAX_OTS) throw new OtsError("файл якоря слишком большой");
+    const r = new Reader(ots);
+    if (!bytesEq(r.read(OTS_MAGIC.length), OTS_MAGIC)) throw new OtsError("неверная сигнатура файла");
+    if (r.byte() !== 1) throw new OtsError("неподдерживаемая версия файла");
+    const tag = r.byte();
+    if (!CRYPT[tag]) throw new OtsError(`Unknown operation tag 0x${tag.toString(16)}`);
+    const digest = r.read(CRYPT[tag][1]).slice();
+    const flags = { sha1: false, unsupported: null };
+    const ts = readTimestamp(r, digest, flags);
+    r.eof();
+    return { fileOp: CRYPT[tag][0], digest, ts, flags };
+  }
+  function anchorVerify(ots, data, chain) {
+    let f;
+    try { f = loadOts(ots); } catch (e) {
+      return { status: "invalid", reason: `файл якоря не читается: ${e.message}` };
+    }
+    if (f.fileOp !== "sha256" || !bytesEq(f.digest, sha256(data))) return { status: "invalid", reason: "якорь от другого файла" };
+    if (f.flags.sha1) return { status: "invalid", reason: "в пути якоря SHA-1 — не принимается" };
+    if (f.flags.unsupported) return { status: "unsupported", op: f.flags.unsupported };
+    let best = null; const pending = [], bad = [];
+    for (const [msg, att] of allAttestations(f.ts)) {
+      if (att.kind === "pending") pending.push(att.uri);
+      else if (att.kind === "bitcoin") {
+        const hdr = chain.header(att.height);     // нет блока в пакете -> BeaconUnavailable
+        const ok = toHex(msg.slice().reverse()) === hdr.merkle_root;
+        if (!ok) bad.push(att.height);
+        else if (best === null || att.height < best.height)
+          best = { status: "confirmed", height: att.height, time: chain.header(att.height).timestamp };
+      }
+    }
+    if (bad.length && !best) return { status: "invalid", reason: `путь не сходится с блоками [${bad.join(", ")}]` };
+    if (best) { if (bad.length) best.ignored = bad; return best; }
+    return { status: "pending", calendars: pending };
+  }
+
+  // --- Python-подобное форматирование -----------------------------------
+  function pyRepr(v) {
+    if (v === null || v === undefined) return "None";
+    if (v === true) return "True";
+    if (v === false) return "False";
+    if (typeof v === "number") return String(v);
+    if (v instanceof BigNum) return v.s;
+    if (typeof v === "string") {
+      const q = v.includes("'") && !v.includes('"') ? '"' : "'";
+      let s = "";
+      for (const ch of v) {
+        const c = ch.codePointAt(0);
+        if (ch === "\\") s += "\\\\";
+        else if (ch === q) s += "\\" + q;
+        else if (ch === "\n") s += "\\n";
+        else if (ch === "\r") s += "\\r";
+        else if (ch === "\t") s += "\\t";
+        else if (c < 0x20 || c === 0x7f) s += "\\x" + c.toString(16).padStart(2, "0");
+        else s += ch;
+      }
+      return q + s + q;
+    }
+    if (Array.isArray(v)) return "[" + v.map(pyRepr).join(", ") + "]";
+    if (isDict(v)) return "{" + Object.keys(v).map((k) => pyRepr(k) + ": " + pyRepr(v[k])).join(", ") + "}";
+    return String(v);
+  }
+  // format(x, '.Nf') как в Python: точная середина округляется к чётному
+  function fmtF(x, digits) {
+    const s = x.toFixed(digits);
+    const scaled = x * 10 ** digits;
+    if (Number.isInteger(scaled * 2) && !Number.isInteger(scaled)) {
+      const down = Math.floor(scaled), even = down % 2 === 0 ? down : down + 1;
+      return (even / 10 ** digits).toFixed(digits);
+    }
+    return s;
+  }
+  function roundHalfEven(x) {
+    const f = Math.floor(x), d = x - f;
+    if (d > 0.5) return f + 1;
+    if (d < 0.5) return f;
+    return f % 2 === 0 ? f : f + 1;
+  }
+  const pad2 = (n) => String(n).padStart(2, "0");
+  function utcDate(ts, iso) {
+    const d = new Date(ts * 1000);
+    const Y = d.getUTCFullYear(), M = pad2(d.getUTCMonth() + 1), D = pad2(d.getUTCDate());
+    const h = pad2(d.getUTCHours()), m = pad2(d.getUTCMinutes());
+    return iso ? `${Y}-${M}-${D} ${h}:${m} UTC` : `${D}.${M}.${Y} ${h}:${m} UTC`;
+  }
+
+  // --- Верификатор (proof/verify.py) ------------------------------------
+  const HEX64 = /^[0-9a-f]{64}$/, HEX128 = /^[0-9a-f]{128}$/;
+  const NUMERIC = /^[0-9]{1,12}(\.[0-9]{1,6})?$/;
+  const STATUSES = ["observed", "heartbeat", "error", "missing"];
+  const CLOCK_SLACK_S = 7200, TIMELY_S = 24 * 3600;
+  const WITNESS_K = 3, MAX_DAYS = 36600;
+  const PROBE_EVERY = 24, PROBE_WINDOW = 6;
+  const dayOf = (t) => Math.floor(Math.trunc(t) / 86400);
+  const isHex = (v, pat) => typeof v === "string" && pat.test(v);
+  const isStr = (v) => typeof v === "string";
+  const beaconOk = (b) => isDict(b) && isInt(get(b, "round")) && isStr(get(b, "value"));
+  const strs = (v) => Array.isArray(v) && v.every(isStr);
+  function serializable(r) { try { canonical(r); return true; } catch (e) { return false; } }
+  const recordHash = (rec) => sha256hex(canonical(rec));
+  const verifySig = (rec, pub) => edVerify(pub, rec.sig, canonical(without(rec, "sig")));
+  const witnessPayload = (logPub, sth) => canonical(Object.assign(Object.create(null), {
+    type: "witness-cosign", log: logPub, tree_size: sth.tree_size, root: sth.root, timestamp: sth.timestamp }));
+  const num = (s) => (isHex(s, NUMERIC) ? parseFloat(s) : null);
+
+  function badSet(r) {
+    if (!isDict(r) || get(r, "type") !== "observation-set") return "это не объявление контура";
+    if (!serializable(r)) return "не сериализуется канонически";
+    if (!isStr(get(r, "set_id")) || !r.set_id) return "нет set_id";
+    if (!isHex(get(r, "owner_key"), HEX64)) return "ключ владельца не 32 байта hex";
+    const objs = get(r, "objects");
+    if (!strs(objs) || !objs.length || new Set(objs).size !== objs.length) return "список объектов пуст или с повторами";
+    const pol = get(r, "policy");
+    if (!(isDict(pol) && isInt(get(pol, "interval_s"), 1) && isInt(get(pol, "tolerance_s", 0))))
+      return "политика без корректного interval_s";
+    if (!beaconOk(get(r, "beacon")) || !isStr(get(r, "created"))) return "нет beacon или created";
+    if (!isHex(get(r, "sig"), HEX128)) return "нет подписи";
+    return null;
+  }
+  function badDelta(r) {
+    if (!isDict(r) || get(r, "type") !== "set-delta") return "это не изменение контура";
+    if (!serializable(r)) return "не сериализуется канонически";
+    if (!(isStr(get(r, "set_id")) && isInt(get(r, "seq")) && isHex(get(r, "prev"), HEX64)
+      && strs(get(r, "added")) && strs(get(r, "removed")) && beaconOk(get(r, "beacon"))
+      && isHex(get(r, "sig"), HEX128))) return "неполные поля";
+    return null;
+  }
+  function badObs(r) {
+    if (!isDict(r) || get(r, "type") !== "observation") return "это не запись наблюдения";
+    if (!serializable(r)) return "не сериализуется канонически";
+    if (!(isStr(get(r, "set_id")) && isStr(get(r, "object")) && isInt(get(r, "seq"))
+      && isHex(get(r, "prev"), HEX64) && beaconOk(get(r, "beacon")) && isHex(get(r, "sig"), HEX128)))
+      return "неполные поля";
+    if (!STATUSES.includes(get(r, "status"))) return `неизвестный статус ${pyRepr(get(r, "status"))}`;
+    if (!isHex(get(r, "captured"), NUMERIC)) return `заявленное время не число: ${pyRepr(get(r, "captured"))}`;
+    const c = get(r, "commit");
+    const hasCommit = c !== null && c !== undefined;
+    if (hasCommit && !isHex(c, HEX64)) return "печать (commit) не 32 байта hex";
+    if (hasCommit !== (r.status === "observed" || r.status === "heartbeat"))
+      return `статус ${r.status} ${hasCommit ? "с" : "без"} печати данных`;
+    return null;
+  }
+  function badSth(s) {
+    if (!(isDict(s) && get(s, "type") === "sth" && isInt(get(s, "tree_size"))
+      && isHex(get(s, "root"), HEX64) && isStr(get(s, "timestamp"))
+      && isHex(get(s, "sig"), HEX128) && serializable(s))) return "STH неполный";
+    return null;
+  }
+  // Подпись свидетеля -> {pub, tree_size, root, timestamp, log_sig_ok} или null
+  async function cosigOf(w, logPub, owner, sth) {
+    if (!(isDict(w) && isHex(get(w, "pub"), HEX64) && isHex(get(w, "sig"), HEX128)
+      && w.pub !== logPub && w.pub !== owner && isInt(get(w, "tree_size"), 1)
+      && isHex(get(w, "root"), HEX64))) return null;
+    const ts = has(w, "timestamp") ? w.timestamp : sth.timestamp;
+    if (!isStr(ts)) return null;
+    const head = Object.assign(Object.create(null), { type: "sth", tree_size: w.tree_size, root: w.root, timestamp: ts });
+    let payload;
+    try { payload = witnessPayload(logPub, head); } catch (e) { return null; }
+    if (!(await edVerify(w.pub, w.sig, payload))) return null;
+    const ls = get(w, "log_sig");
+    const logOk = isHex(ls, HEX128) && (await edVerify(logPub, ls, canonical(head)));
+    return { pub: w.pub, tree_size: w.tree_size, root: w.root, timestamp: ts, log_sig_ok: logOk };
+  }
+  // --- Доказательство контроля (proof/control.py) -----------------------
+  const pyNum = (v) => (typeof v === "boolean" ? Number(v) : v);   // в Python True == 1
+  function verifyDisclosure(rootHex, d) {
+    try {
+      if (!isDict(d)) return false;
+      for (const k of ["index", "total", "salt", "name", "value", "proof"]) if (!has(d, k)) return false;
+      const m = pyNum(d.index), n = pyNum(d.total);
+      if (typeof m !== "number" || typeof n !== "number") return false;
+      const leaf = concat(fromhex(d.salt), canonical([d.name, d.value]));
+      return verifyInclusion(m, n, leaf, pyIter(d.proof).map(fromhex), fromhex(rootHex));
+    } catch (e) { return false; }
+  }
+  const amountFromSig = (sigHex) => 1000 + parseInt(sha256hex(fromhex(sigHex)).slice(0, 8), 16) % 9000;
+  const challengeMessage = (setId, rec) => canonical(Object.assign(Object.create(null), {
+    type: "control-challenge", set_id: setId, object: rec.object, seq: rec.seq, beacon: rec.beacon }));
+  async function controlCheck(entry, setId, owner, records) {
+    if (!(isDict(entry) && isDict(get(entry, "challenge")) && isDict(get(entry, "response"))
+      && isStr(get(entry, "object")))) return [null, "неполная запись"];
+    const obj = entry.object, ch = entry.challenge, rs = entry.response;
+    if (!(isInt(get(ch, "seq")) && isHex(get(ch, "sig"), HEX128) && isInt(get(rs, "seq"))
+      && isDict(get(rs, "disclosure")))) return [null, "неполная запись"];
+    const rk = records.get(JSON.stringify([obj, ch.seq])), rj = records.get(JSON.stringify([obj, rs.seq]));
+    if (rk === undefined || rj === undefined) return [null, "в журнале нет записи вызова или ответа"];
+    if (rs.seq <= ch.seq) return [null, "ответ записан раньше вызова"];
+    if (!(await edVerify(owner, ch.sig, challengeMessage(setId, rk))))
+      return [null, "вызов подписан не ключом владельца или не к этой записи"];
+    const amount = amountFromSig(ch.sig);
+    const d = rs.disclosure;
+    if (get(d, "name") !== "control" || rj.commit === null || rj.commit === undefined)
+      return [null, "раскрыто не поле control"];
+    if (!verifyDisclosure(rj.commit, d)) return [null, "раскрытое поле не сходится с печатью записи"];
+    const v = get(d, "value");
+    if (!(isDict(v) && isInt(get(v, "amount_sat")) && isInt(get(v, "height"))
+      && isHex(get(v, "txid"), HEX64))) return [null, "в поле control не перевод"];
+    if (v.amount_sat !== amount) return [null, `сумма ${v.amount_sat} сат, а вызов требовал ${amount}`];
+    const lo = rk.beacon.round, hi = rj.beacon.round;
+    if (!(lo < v.height && v.height <= hi)) return [null, `перевод в блоке #${v.height} вне окна #${lo + 1}..#${hi}`];
+    return [{ object: obj, amount_sat: amount, from_round: lo, to_round: hi, height: v.height, txid: v.txid }, ""];
+  }
+
+  // --- Поручение на контур (proof/mandate.py) ---------------------------
+  const ID16 = /^[0-9a-f]{16}$/;
+  const cpLen = (s) => Array.from(s).length;
+  async function badMandate(m, ownerKey) {
+    if (!(isDict(m) && get(m, "type") === "contour-mandate" && isInt(get(m, "v"), 1) && m.v === 1))
+      return "это не поручение на контур";
+    if (!isHex(get(m, "issuer"), HEX64)) return "нет ключа стороны";
+    if (!(isStr(get(m, "mandate_id")) && ID16.test(m.mandate_id))) return "нет номера поручения";
+    if (!(isStr(get(m, "subject")) && cpLen(m.subject) <= 200)) return "нет описания, кому поручение";
+    const objs = get(m, "objects");
+    if (!(Array.isArray(objs) && objs.length && objs.every(isStr) && new Set(objs).size === objs.length))
+      return "список объектов пуст или с повторами";
+    const pol = get(m, "policy");
+    if (!(isDict(pol) && isInt(get(pol, "interval_s"), 1) && isInt(get(pol, "tolerance_s"))))
+      return "политика без корректного interval_s";
+    if (!isStr(get(m, "issued"))) return "нет даты";
+    if (!isHex(get(m, "sig"), HEX128)) return "нет подписи стороны";
+    if (ownerKey !== null && m.issuer === ownerKey) return "подписано ключом самого владельца — это не другая сторона";
+    let body;
+    try { body = canonical(without(m, "sig")); } catch (e) { return "не сериализуется канонически"; }
+    if (!(await edVerify(m.issuer, m.sig, body))) return "подпись стороны не проверяется — поручение подделано";
+    return null;
+  }
+  function mandateViolations(m, oset, deltas) {
+    const out = [];
+    for (const o of m.objects) if (!oset.objects.includes(o)) out.push(`объект из поручения не объявлен в контуре: ${o}`);
+    const need = m.policy, have = oset.policy;
+    const haveTol = get(have, "tolerance_s", 0);
+    if (have.interval_s > need.interval_s)
+      out.push(`запись реже, чем требует поручение: раз в ${have.interval_s} с вместо ${need.interval_s} с`);
+    if (haveTol > need.tolerance_s) out.push(`допуск больше, чем в поручении: ${haveTol} с вместо ${need.tolerance_s} с`);
+    for (const d of deltas) for (const o of d.removed)
+      if (m.objects.includes(o)) out.push(`объект из поручения убран из наблюдения: ${o} (изменение контура seq=${d.seq})`);
+    return out;
+  }
+  // Как mandate.clean: управляющие символы и разрывы строк -> пробел, не длиннее 120
+  function cleanText(text) {
+    const out = [];
+    for (const ch of text) {
+      const c = ch.codePointAt(0);
+      out.push(c < 0x20 || c === 0x7f || c === 0x85 || c === 0x2028 || c === 0x2029 ? " " : ch);
+    }
+    return out.slice(0, 120).join("");
+  }
+  const sthSigOk = (sth, logPub) => edVerify(logPub, sth.sig, canonical(without(sth, "sig")));
+  // Перебор «как в Python»: строка — по символам, словарь — по ключам
+  function pyIter(v) {
+    if (Array.isArray(v)) return v;
+    if (typeof v === "string") return Array.from(v);
+    if (isDict(v)) return Object.keys(v);
+    throw new TypeError("не перебирается");
+  }
+
+  function newProfile() {
+    return {
+      integrity: "PASS", failures: [], warnings: [], declared_objects: [], observed_objects: [],
+      missing_objects: [], object_coverage: 0, time_coverage: 0, gaps: [], witnesses: [],
+      witness_invalid: 0, beacon_bracketed: 0, beacon_unverified: 0, records_total: 0,
+      error_records: 0, set_in_tree: false, records_in_tree: 0, not_before_round: null,
+      anchor: null, checkpoints: [], bounded: 0, timely: 0, max_window_s: null,
+      witness_reach: new Map(), witness_caught: [], witness_later: 0, tree_offset: 1, mandate: null,
+      days_total: null, days_quorum: 0, witness_gap_days: [], controls: [],
+      probes_total: 0, probes_answered: 0, probes_missed: [],
+      fail(m) { this.integrity = "FAIL"; this.failures.push(m); },
+      warn(m) { this.warnings.push(m); },
+    };
+  }
+
+  async function verify(pkg, logPub, chain) {
+    const p = newProfile();
+    const oset = pkg.set, sth = pkg.sth;
+    for (const [what, bad] of [["контур", badSet(oset)], ["STH", badSth(sth)]]) if (bad) p.fail(`${what}: ${bad}`);
+    if (p.failures.length) return p;
+    const owner = oset.owner_key;
+    const iv = oset.policy.interval_s, tol = get(oset.policy, "tolerance_s", 0);
+
+    const known = (b, what) => {
+      try {
+        if (chain.known(b.round, b.value)) return true;
+        p.fail(`${what}: beacon не подтверждён — блока #${b.round} с таким хешем нет`);
+        return false;
+      } catch (e) {
+        if (!(e instanceof BeaconUnavailable)) throw e;
+        p.beacon_unverified += 1;
+        return null;
+      }
+    };
+
+    // 1. Контур
+    if (!(await verifySig(oset, owner))) p.fail("подпись контура наблюдения не проверяется");
+    const setRound = oset.beacon.round;
+    if (known(oset.beacon, "контур")) p.not_before_round = setRound;
+
+    // 2. Дельты
+    const ever = new Set(oset.objects);
+    const genesis = new Map(), genesisRound = new Map();
+    const setHash = recordHash(oset);
+    for (const o of oset.objects) { genesis.set(o, setHash); genesisRound.set(o, setRound); }
+    const deltas = Array.isArray(pkg.deltas) ? pkg.deltas : [];
+    let prevH = setHash, lastRound = setRound;
+    const goodDeltas = [];
+    for (let k = 0; k < deltas.length; k++) {
+      const d = deltas[k];
+      const bad = badDelta(d);
+      if (bad) { p.fail(`дельта №${k}: ${bad}`); continue; }
+      goodDeltas.push(d);
+      if (d.set_id !== oset.set_id) p.fail(`дельта №${k}: из чужого журнала ${d.set_id}`);
+      if (!(await verifySig(d, owner))) p.fail(`подпись дельты seq=${d.seq} не проверяется`);
+      if (d.prev !== prevH) p.fail(`разрыв цепочки контура на seq=${d.seq}`);
+      if (d.beacon.round < lastRound) p.warn(`дельта seq=${d.seq}: блок старее, чем у предыдущей — действует граница #${lastRound}`);
+      known(d.beacon, `дельта seq=${d.seq}`);
+      for (const o of d.added) {
+        if (!ever.has(o)) { genesis.set(o, recordHash(d)); genesisRound.set(o, Math.max(lastRound, d.beacon.round)); }
+      }
+      d.added.forEach((o) => ever.add(o));
+      prevH = recordHash(d); lastRound = Math.max(lastRound, d.beacon.round);
+    }
+    p.declared_objects = [...ever].sort();
+
+    // 2½. Поручение другой стороны (proof/mandate.py)
+    const mand = get(oset, "mandate");
+    if (mand !== null && mand !== undefined) {
+      const bad = await badMandate(mand, owner);
+      if (bad) p.fail(`поручение на контур: ${bad}`);
+      else p.mandate = { issuer: mand.issuer, id: mand.mandate_id, subject: cleanText(mand.subject),
+                         violations: mandateViolations(mand, oset, goodDeltas) };
+    }
+
+    // 3. Наблюдения
+    const obs = Array.isArray(pkg.observations) ? pkg.observations : [];
+    p.records_total = obs.length;
+    const chains = new Map(); const valid = new Set();
+    obs.forEach((r, j) => {
+      const bad = badObs(r);
+      if (bad) { p.fail(`запись №${j}: ${bad}`); return; }
+      if (r.set_id !== oset.set_id) { p.fail(`запись №${j}: из чужого журнала ${r.set_id}`); return; }
+      if (!ever.has(r.object)) { p.fail(`${r.object}: объект не объявлен в контуре`); return; }
+      valid.add(j);
+      if (r.status === "error") p.error_records += 1;
+      if (!chains.has(r.object)) chains.set(r.object, []);
+      chains.get(r.object).push([j, r]);
+    });
+
+    const created = num(oset.created), sthTs = num(sth.timestamp);
+    let claimedMissing = 0;
+    const gap = (obj, a, b, where) => {
+      const dt = b - a;
+      if (dt > iv + tol) {
+        claimedMissing += Math.max(1, roundHalfEven(dt / iv) - 1);
+        p.gaps.push({ object: obj, from: a, to: b, seconds: dt, where });
+      }
+    };
+    const effRound = new Map();
+    const knownRounds = new Map();
+    for (const [obj, items] of chains) {
+      items.sort((x, y) => x[1].seq - y[1].seq);
+      let prev = null;
+      let bound = genesisRound.has(obj) ? genesisRound.get(obj) : setRound;
+      for (let i = 0; i < items.length; i++) {
+        const [j, r] = items[i];
+        const s = r.seq;
+        if (!(await verifySig(r, owner))) p.fail(`${obj}: подпись seq=${s} не проверяется`);
+        if (s !== i) p.fail(`${obj}: пропуск в seq (ожидался ${i}, получен ${s})`);
+        if (r.prev !== (prev === null ? genesis.get(obj) : recordHash(prev)))
+          p.fail(prev === null ? `${obj}: seq=${s} не привязана к контуру — журнал вёлся до объявления`
+            : `${obj}: разрыв хеш-цепочки на seq=${s}`);
+        const rnd = r.beacon.round;
+        if (rnd < bound)
+          p.warn(`${obj} seq=${s}: блок #${rnd} старее, чем у ` + (prev === null ? "объявления контура" : "предыдущей записи")
+            + ` — действует граница #${bound}`);
+        if (known(r.beacon, `${obj} seq=${s}`)) {
+          p.beacon_bracketed += 1;
+          if (!knownRounds.has(obj)) knownRounds.set(obj, []);
+          knownRounds.get(obj).push(rnd);
+        }
+        bound = Math.max(bound, rnd);
+        effRound.set(j, bound);
+        const cap = parseFloat(r.captured), bt = chain.time(rnd);
+        if (bt !== null && cap < bt - CLOCK_SLACK_S)
+          p.warn(`${obj} seq=${s}: заявленное время раньше блока #${rnd}, который запись содержит, — часы владельца неверны`);
+        if (prev !== null && cap < parseFloat(prev.captured)) p.warn(`${obj} seq=${s}: заявленное время идёт назад`);
+        prev = r;
+      }
+      const caps = items.map(([, r]) => parseFloat(r.captured));
+      if (created !== null && oset.objects.includes(obj)) gap(obj, created, caps[0], "до первой записи");
+      for (let k = 0; k + 1 < caps.length; k++) gap(obj, caps[k], caps[k + 1], "между записями");
+      if (sthTs !== null) gap(obj, caps[caps.length - 1], sthTs, "после последней записи");
+    }
+
+    p.observed_objects = [...chains.keys()].sort();
+    p.missing_objects = [...ever].filter((o) => !chains.has(o)).sort();
+    p.object_coverage = 100.0 * chains.size / ever.size;
+    const nValid = valid.size;
+    p.time_coverage = nValid ? 100.0 * nValid / (nValid + claimedMissing) : 0.0;
+
+    // 4. STH и дерево
+    if (!(await sthSigOk(sth, logPub))) p.fail("подпись STH не проверяется");
+    const n = sth.tree_size, root = fromhex(sth.root);
+    const items = [oset].concat(deltas, obs);
+    p.tree_offset = 1 + deltas.length;
+    let obsIndex = new Map();
+    let fullLeaves = null;
+    const tree = pkg.tree;
+    if (tree === "full") {
+      let leaves = null;
+      try { leaves = items.map(canonical); } catch (e) { leaves = null; }
+      if (leaves === null || leaves.length !== n || !bytesEq(mroot(leaves), root)) {
+        p.fail("записи пакета не совпадают с деревом журнала (STH): запись добавлена, удалена или изменена");
+      } else {
+        p.set_in_tree = true;
+        fullLeaves = leaves;
+        obs.forEach((_, j) => obsIndex.set(j, 1 + deltas.length + j));
+      }
+    } else if (isDict(tree) && Array.isArray(get(tree, "inclusion"))) {
+      const inc = tree.inclusion;
+      items.forEach((item, k) => {
+        const e = k < inc.length ? inc[k] : null;
+        if (e === null || e === undefined) return;
+        let ok, idx;
+        try {
+          if (!isDict(e) || !has(e, "index") || !has(e, "proof")) throw new TypeError("KeyError");
+          idx = e.index;
+          const proof = pyIter(e.proof).map(fromhex);
+          ok = isInt(idx) && verifyInclusion(idx, n, canonical(item), proof, root);
+        } catch (err) { ok = false; }
+        if (!ok) p.fail(`доказательство включения №${k} не сходится`);
+        else if (k === 0) p.set_in_tree = true;
+        else if (k > deltas.length) obsIndex.set(k - 1 - deltas.length, idx);
+      });
+    } else {
+      p.warn("записи не привязаны к дереву журнала: якорь к ним не относится");
+    }
+    obsIndex = new Map([...obsIndex].filter(([j]) => valid.has(j)));
+    p.records_in_tree = obsIndex.size;
+
+    // 5. Свидетели: подпись сверяется с началом этого же дерева.
+    //    Две разные истории под одним ключом — пойман; развилка с подписью лога — FAIL
+    const prefix = new Map();
+    const rootAt = (m) => {
+      if (m === n) return sth.root;
+      if (fullLeaves === null || !(1 <= m && m < n)) return null;
+      if (!prefix.has(m)) prefix.set(m, toHex(mroot(fullLeaves.slice(0, m))));
+      return prefix.get(m);
+    };
+    const byKey = new Map();
+    for (const w of Array.isArray(pkg.witness_sigs) ? pkg.witness_sigs : pyIter(pkg.witness_sigs || [])) {
+      const c = await cosigOf(w, logPub, owner, sth);
+      if (c === null) p.witness_invalid += 1;
+      else { if (!byKey.has(c.pub)) byKey.set(c.pub, []); byKey.get(c.pub).push(c); }
+    }
+    for (const [pub, cs] of byKey) {
+      const good = cs.filter((c) => rootAt(c.tree_size) === c.root);
+      const other = cs.filter((c) => { const r = rootAt(c.tree_size); return r !== null && r !== c.root; });
+      p.witness_later += cs.filter((c) => rootAt(c.tree_size) === null).length;
+      let split = null;
+      for (const c of cs) {
+        const twin = cs.find((x) => x.tree_size === c.tree_size && x.root !== c.root);
+        if (twin) { split = [c, twin]; break; }
+      }
+      for (const c of other) {
+        if (c.log_sig_ok)
+          p.fail(`лог подписал другую историю журнала: дерево из ${c.tree_size} элементов с корнем ${c.root.slice(0, 16)}… (подпись лога — в подписи свидетеля ${pub.slice(0, 12)}…). Журнал раздвоен: пакет показывает одну из историй`);
+      }
+      if (split && split[0].log_sig_ok && split[1].log_sig_ok && !other.length)
+        p.fail(`лог подписал два разных корня для дерева из ${split[0].tree_size} элементов (обе подписи лога — в подписях свидетеля ${pub.slice(0, 12)}…). Журнал раздвоен`);
+      if (split || (good.length && other.length)) {
+        const [a, b] = split || [good[0], other[0]];
+        p.witness_caught.push({ pub, a: [a.tree_size, a.root], b: [b.tree_size, b.root] });
+      } else if (other.length) {
+        p.warn(`подпись свидетеля ${pub.slice(0, 12)}… относится к другой истории журнала (дерево из ${other[0].tree_size} элементов) — не засчитана`);
+      } else if (good.length) {
+        p.witness_reach.set(pub, Math.max(...good.map((c) => c.tree_size)));
+      }
+    }
+    p.witnesses = [...p.witness_reach.keys()].sort();
+
+    // 5½. Кворум по дням (SPEC 0.1, 6.1–6.3)
+    const t0 = num(oset.created), t1 = num(sth.timestamp);
+    if (t0 !== null && t1 !== null && t1 >= t0 && dayOf(t1) - dayOf(t0) < MAX_DAYS) {
+      const d0 = dayOf(t0), d1 = dayOf(t1);
+      const perDay = new Map();
+      for (const pub of p.witness_reach.keys()) {
+        for (const c of byKey.get(pub)) {
+          const ts = num(c.timestamp);
+          if (ts === null || rootAt(c.tree_size) !== c.root) continue;
+          const d = dayOf(ts);
+          if (d0 <= d && d <= d1) { if (!perDay.has(d)) perDay.set(d, new Set()); perDay.get(d).add(pub); }
+        }
+      }
+      p.days_total = d1 - d0 + 1;
+      p.witness_gap_days = [];
+      for (let d = d0; d <= d1; d++) if ((perDay.has(d) ? perDay.get(d).size : 0) < WITNESS_K) p.witness_gap_days.push(d);
+      p.days_quorum = p.days_total - p.witness_gap_days.length;
+    }
+    if (p.witness_invalid) p.warn(`подписей свидетелей отвергнуто: ${p.witness_invalid} — не засчитаны`);
+    if (p.witness_later) p.warn(`подписей свидетелей под более поздними головами журнала: ${p.witness_later} — к этому пакету не относятся`);
+
+    // 6. Якоря
+    const anchorOf = (otsHex, s, what) => {
+      let res;
+      let ots;
+      try { ots = fromhex(otsHex); } catch (e) { ots = null; }
+      if (ots === null) res = { status: "invalid", reason: "файл якоря не hex" };
+      else {
+        try { res = anchorVerify(ots, canonical(s), chain); } catch (e) {
+          if (!(e instanceof BeaconUnavailable)) throw e;
+          res = { status: "unverified" };
+        }
+      }
+      if (res.status === "invalid") p.fail(`${what}: ${res.reason}`);
+      return res;
+    };
+    const bounds = [];
+    if (has(pkg, "anchor_ots")) {
+      p.anchor = anchorOf(pkg.anchor_ots, sth, "якорь журнала");
+      if (p.anchor.status === "confirmed") bounds.push([n, p.anchor.height, p.anchor.time]);
+    }
+    const cps = pkg.checkpoints;
+    const cpList = Array.isArray(cps) ? cps : (cps ? pyIter(cps) : []);
+    for (let c = 0; c < cpList.length; c++) {
+      const cp = cpList[c];
+      const csth = isDict(cp) ? get(cp, "sth", null) : null;
+      const bad = badSth(csth);
+      if (bad || !(await sthSigOk(csth, logPub))) {
+        p.fail(`контрольная точка №${c}: ${bad || "подпись лога не проверяется"}`);
+        continue;
+      }
+      const m = csth.tree_size;
+      let ok;
+      try {
+        const proof = pyIter(get(cp, "consistency", [])).map(fromhex);
+        ok = verifyConsistency(m, n, fromhex(csth.root), root, proof);
+      } catch (e) { ok = false; }
+      if (!ok) { p.fail(`контрольная точка №${c}: журнал после неё переписан (consistency не сходится)`); continue; }
+      const res = anchorOf(get(cp, "ots"), csth, `контрольная точка №${c}`);
+      p.checkpoints.push(res);
+      if (res.status === "confirmed") bounds.push([m, res.height, res.time]);
+    }
+
+    // 7. Окна
+    const windows = [];
+    for (const [j, idx] of obsIndex) {
+      const ub = bounds.filter(([size]) => size > idx).map(([, h, t]) => [t, h]);
+      if (!ub.length) continue;
+      ub.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const [tUp, hUp] = ub[0];
+      p.bounded += 1;
+      const r = obs[j];
+      const bt = chain.time(effRound.has(j) ? effRound.get(j) : r.beacon.round);
+      if (bt !== null) {
+        windows.push(tUp - bt);
+        if (tUp - bt <= TIMELY_S) p.timely += 1;
+      }
+      if (parseFloat(r.captured) > tUp + CLOCK_SLACK_S)
+        p.warn(`${r.object} seq=${r.seq}: заявленное время позже блока #${hUp}, в который запись уже попала, — часы владельца неверны`);
+    }
+    p.max_window_s = windows.length ? Math.max(...windows) : null;
+
+    // 7½. Непредсказуемые проверки (раздел 10.2)
+    const roundsBy = [...chains.keys()].map((o) => (knownRounds.get(o) || []).slice().sort((a, b) => a - b));
+    const tails = roundsBy.filter((rs) => rs.length).map((rs) => rs[rs.length - 1]);
+    if (tails.length) {
+      const lowerBound = (rs, h) => { let lo = 0, hi = rs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (rs[m] < h) lo = m + 1; else hi = m; } return lo; };
+      for (let h = setRound + 1; h < Math.max(...tails) - PROBE_WINDOW + 1; h++) {
+        const hv = chain.blockHash(h);
+        if (hv === null || BigInt("0x" + hv) % BigInt(PROBE_EVERY) !== 0n) continue;
+        p.probes_total += 1;
+        let ok = true;
+        for (const rs of roundsBy) {
+          const i = lowerBound(rs, h);
+          if (i === rs.length || rs[i] > h + PROBE_WINDOW) ok = false;
+        }
+        if (ok) p.probes_answered += 1; else p.probes_missed.push(h);
+      }
+    }
+
+    // 8. Доказательство контроля через источник (proof/control.py)
+    const records = new Map();
+    obs.forEach((r, j) => { if (valid.has(j)) records.set(JSON.stringify([r.object, r.seq]), r); });
+    const entries = get(pkg, "control");
+    if (Array.isArray(entries)) {
+      for (let c = 0; c < entries.length; c++) {
+        const [res, why] = await controlCheck(entries[c], oset.set_id, owner, records);
+        if (res === null) p.fail(`доказательство контроля №${c}: ${why}`);
+        else p.controls.push(res);
+      }
+    } else if (entries !== undefined && entries !== null) {
+      p.fail("доказательство контроля: это не список");
+    }
+    p.unsupported = [p.anchor, ...p.checkpoints].filter((a) => a && a.status === "unsupported").length;
+    return p;
+  }
+
+  // --- Загрузка пакета (proof/package.py: load) --------------------------
+  const FORMAT = "proof-evidence/2";
+  const REQUIRED = ["set.json", "deltas.jsonl", "records.jsonl", "tree.json", "sth.json",
+    "checkpoints.json", "witness.json", "keys.json", "headers.json"];
+  const OPTIONAL = ["sth.json.ots", "control.json"];
+  const MAX_FILE = 64 * 1024 * 1024;
+  // str.splitlines из Python: границы строк не только \n
+  const LINE_BREAKS = /\r\n|[\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029]/;
+  function jsonl(data) { return decode(data).split(LINE_BREAKS).filter((l) => l).map(parse); }
+  function key(o, k) {
+    if (Array.isArray(o) || typeof o === "string" || o === null || typeof o !== "object") throw new TypeError(`нельзя взять ${pyRepr(k)}`);
+    if (!has(o, k)) throw new ValueErr(pyRepr(k));
+    return o[k];
+  }
+
+  function load(files) {     // files: Map имя -> Uint8Array (или null, если больше лимита)
+    const read = (name) => {
+      if (!files.has(name)) throw new PackageError(`файл ${name} пропал`);
+      const b = files.get(name);
+      if (b === null) throw new PackageError(`файл ${name} больше ${MAX_FILE / 2 ** 20} МБ`);
+      return b;
+    };
+    let listed;
+    try {
+      const manifest = parse(read("MANIFEST.json"));
+      if (!isDict(manifest)) throw new TypeError("MANIFEST — не объект");
+      if (get(manifest, "format") !== FORMAT) throw new PackageError(`неизвестный формат ${pyRepr(get(manifest, "format"))}`);
+      listed = key(manifest, "files");
+      if (!isDict(listed)) throw new PackageError("MANIFEST без списка файлов");
+    } catch (e) {
+      if (e instanceof PackageError) throw e;
+      throw new PackageError(`MANIFEST не читается: ${e.message}`);
+    }
+    const unknown = Object.keys(listed).filter((n) => !REQUIRED.includes(n) && !OPTIONAL.includes(n)).sort();
+    if (unknown.length) throw new PackageError(`в MANIFEST посторонние файлы: ${pyRepr(unknown)}`);
+    const missing = REQUIRED.filter((n) => !has(listed, n));
+    if (missing.length) throw new PackageError(`в MANIFEST нет обязательных файлов: ${pyRepr(missing)}`);
+    const blobs = new Map();
+    for (const name of REQUIRED.concat(OPTIONAL)) {
+      if (!has(listed, name)) continue;
+      blobs.set(name, read(name));
+      if (sha256hex(blobs.get(name)) !== listed[name]) throw new PackageError(`файл ${name} изменён после сборки пакета`);
+    }
+    let pkg, logPub, start, headers;
+    try {
+      const hdr = parse(blobs.get("headers.json"));
+      pkg = Object.assign(Object.create(null), {
+        set: parse(blobs.get("set.json")),
+        deltas: jsonl(blobs.get("deltas.jsonl")),
+        observations: jsonl(blobs.get("records.jsonl")),
+        tree: parse(blobs.get("tree.json")),
+        sth: parse(blobs.get("sth.json")),
+        checkpoints: parse(blobs.get("checkpoints.json")),
+        witness_sigs: parse(blobs.get("witness.json")),
+      });
+      logPub = key(parse(blobs.get("keys.json")), "log_pub");
+      start = key(hdr, "start"); headers = key(hdr, "headers");
+    } catch (e) {
+      throw new PackageError(`содержимое пакета не читается: ${e.message}`);
+    }
+    if (blobs.has("sth.json.ots")) pkg.anchor_ots = toHex(blobs.get("sth.json.ots"));
+    if (blobs.has("control.json")) {
+      try { pkg.control = parse(blobs.get("control.json")); } catch (e) {
+        throw new PackageError(`control.json не читается: ${e.message}`);
+      }
+    }
+    const chain = new OfflineChain(start, headers);
+    return { pkg, logPub, chain };
+  }
+
+  // --- Заключение (proof/report.py) -------------------------------------
+  const dateOrUnknown = (ts) => (ts === null || ts === undefined ? "дата неизвестна" : utcDate(ts, false));
+  const dayStr = (d) => utcDate(d * 86400, false).slice(0, 10);
+  function dayRanges(days) {
+    const out = []; let start = null;
+    days.forEach((d, i) => {
+      if (start === null) start = d;
+      if (i + 1 === days.length || days[i + 1] !== d + 1) {
+        out.push(start === d ? dayStr(start) : `${dayStr(start)}–${dayStr(d)}`);
+        start = null;
+      }
+    });
+    return out;
+  }
+  function humanReport(p, chain, setId) {
+    const ok = p.integrity === "PASS";
+    const L = ["ЗАКЛЮЧЕНИЕ ПО ПАКЕТУ ДОКАЗАТЕЛЬСТВА", "=".repeat(60)];
+    if (setId) L.push(`Журнал: ${setId}`);
+    L.push("", "1. ЦЕЛОСТНОСТЬ",
+      ok ? "   Записи не изменены, не удалены, не добавлены задним числом и не подписаны чужим ключом."
+        : "   НАРУШЕНА. Пакет нельзя использовать как доказательство:");
+    p.failures.forEach((f) => L.push(`   - ${f}`));
+
+    L.push("", "2. ВРЕМЯ (доказанное — по блокам Bitcoin)");
+    if (p.not_before_round !== null) {
+      const t = chain ? chain.time(p.not_before_round) : null;
+      L.push(`   Журнал начат не раньше блока #${p.not_before_round} (${dateOrUnknown(t)}):`);
+      L.push("   хеш этого блока нельзя было знать заранее.");
+    } else L.push("   Нижняя граница не подтверждена.");
+    const a = p.anchor || { status: "none" };
+    if (a.status === "confirmed") L.push(`   Весь журнал существовал не позже блока #${a.height} (${dateOrUnknown(a.time)}).`);
+    else if (a.status === "pending") L.push("   Якорь журнала ещё ждёт блока Bitcoin.");
+    else if (a.status === "unverified") L.push("   Блока якоря нет в пакете — пакет нужно пересобрать.");
+    else if (a.status === "unsupported") L.push("   Якорь журнала в браузере не проверить — нужен verify_package.py.");
+    else L.push("   Якоря на весь журнал нет.");
+    const n = p.records_total;
+    if (p.records_in_tree < n)
+      L.push(`   ВНИМАНИЕ: к дереву журнала привязано только ${p.records_in_tree} записей из ${n}; на остальные якорь не распространяется.`);
+    if (p.bounded) {
+      L.push(`   Окно «не раньше — не позже» доказано у ${p.bounded} записей из ${n}.`);
+      if (p.max_window_s !== null)
+        L.push(`   Из них сделаны вовремя (окно не шире ${TIMELY_S / 3600} ч): ${p.timely}; самое широкое окно — ${fmtF(p.max_window_s / 3600, 1)} ч.`);
+    } else {
+      L.push("   Окна у отдельных записей пока не доказаны: контрольные точки");
+      L.push("   ещё не подтверждены. Без них журнал мог быть собран задним");
+      L.push("   числом — старые хеши блоков публичны.");
+    }
+
+    if (p.probes_total) {
+      L.push("   Непредсказуемые проверки (момент выбирает Bitcoin — блок, хеш которого");
+      L.push(`   делится на ${PROBE_EVERY}): журнал ответил в течение ${PROBE_WINDOW} блоков на ${p.probes_answered} из ${p.probes_total}.`);
+    }
+    L.push("", "3. ПОЛНОТА");
+    if (p.mandate) {
+      const m = p.mandate;
+      L.push(`   Контур задала другая сторона: ключ ${m.issuer.slice(0, 12)}…,`);
+      L.push(`   поручение ${m.id} — «${m.subject}».`);
+      if (m.violations.length) { L.push("   ПОРУЧЕНИЕ НАРУШЕНО:"); m.violations.forEach((v) => L.push(`   - ${v}`)); }
+      else L.push("   Контур и частота записи не слабее, чем требует поручение.");
+      L.push("   Кто эта сторона — сверить ключ с её публичным ключом.");
+    } else {
+      L.push("   Контур объявил сам владелец: полнота доказана только относительно");
+      L.push("   его собственного объявления, а не требований другой стороны.");
+    }
+    L.push(`   Объявлено объектов заранее: ${p.declared_objects.length}; наблюдалось: ${p.observed_objects.length} (покрытие ${fmtF(p.object_coverage, 1)}%).`);
+    if (p.missing_objects.length) L.push(`   Объявлены, но записей нет: ${p.missing_objects.join(", ")}.`);
+    L.push(`   Плотность по ЗАЯВЛЕННОМУ времени (часы владельца): ${fmtF(p.time_coverage, 1)}%.`);
+    p.gaps.forEach((g) => L.push(`   Разрыв ${g.where}: ${g.object} — ${fmtF(g.seconds / 60, 0)} мин.`));
+    if (p.error_records)
+      L.push(`   Записей «источник недоступен»: ${p.error_records} из ${p.records_total} — сбой записан, а не скрыт.`);
+    const rejected = p.witness_invalid ? `; отвергнуто поддельных или чужих подписей: ${p.witness_invalid}` : "";
+    if (p.witnesses.length) {
+      L.push(`   Свидетелей, подтвердивших журнал: ${p.witnesses.length}${rejected}.`);
+      let seen = 0;
+      for (const w of p.witnesses) {
+        const covered = Math.max(0, p.witness_reach.get(w) - p.tree_offset);
+        seen = Math.max(seen, covered);
+        L.push(`   - ${w.slice(0, 12)}…: ` + (covered >= p.records_total ? "весь журнал." : `записи №1–${covered} из ${p.records_total}.`));
+      }
+      if (seen < p.records_total) L.push(`   Записей, которых свидетели ещё не видели: ${p.records_total - seen}.`);
+      L.push("   Независимость свидетелей пакет не доказывает — ключи надо");
+      L.push("   сверить с публичным списком свидетелей.");
+    } else {
+      L.push(`   Свидетелей, подтвердивших журнал: 0${rejected}.`);
+    }
+
+    if (p.days_total !== null) {
+      L.push(`   Кворум свидетелей (не меньше ${WITNESS_K} в день): дней с кворумом ${p.days_quorum} из ${p.days_total}.`);
+      if (p.days_quorum && p.witness_gap_days.length) {
+        const ranges = dayRanges(p.witness_gap_days);
+        L.push("   Дни без кворума: " + ranges.slice(0, 5).join(", ")
+          + (ranges.length > 5 ? ` и ещё отрезков: ${ranges.length - 5}` : "") + ".");
+      }
+    }
+
+    if (p.witness_caught.length) {
+      L.push("", "ПОЙМАНЫ НА ОБМАНЕ");
+      for (const c of p.witness_caught) {
+        const [[ma, ra], [mb, rb]] = [c.a, c.b];
+        L.push(`   - Свидетель ${c.pub.slice(0, 12)}… подписал две разные истории журнала:`);
+        L.push(`     дерево из ${ma} элементов (корень ${ra.slice(0, 16)}…) и дерево из ${mb}`);
+        L.push(`     элементов (корень ${rb.slice(0, 16)}…). Обе подписи — в пакете: это`);
+        L.push("     доказательство обмана. Его подписи не засчитаны.");
+      }
+    }
+    if (p.controls.length) {
+      L.push("", "КОНТРОЛЬ НАД АДРЕСОМ");
+      for (const c of p.controls) {
+        L.push(`   - ${c.object}: перевод себе ровно ${c.amount_sat} сат. Сумму задал`);
+        L.push(`     ключ владельца после блока #${c.from_round}; перевод — в блоке #${c.height};`);
+        L.push(`     агент записал его к блоку #${c.to_round}. Значит, тот, кто управляет`);
+        L.push(`     адресом, действовал по ключу владельца между блоками #${c.from_round} и #${c.to_round}.`);
+      }
+      L.push("   Что перевод был — данные источника (как и баланс). Личность");
+      L.push("   владельца это не доказывает — только управление адресом в этом окне.");
+    }
+
+    if (p.warnings.length) { L.push("", "ЗАМЕЧАНИЯ"); p.warnings.forEach((w) => L.push(`   - ${w}`)); }
+
+    L.push("", "4. ЧТО ПАКЕТ НЕ ДОКАЗЫВАЕТ",
+      "   - Что источник (биржа, кошелёк) сказал правду. Доказано только,",
+      "     что он сказал именно это и именно тогда.",
+      "   - Что аккаунт или адрес принадлежит конкретному человеку.",
+      "   - Что объявлены ВСЕ объекты, которые у владельца были:",
+      "     полнота доказана только относительно объявленного контура.",
+      "   - Что у владельца нет второго журнала по тому же объекту в",
+      "     другом логе: уникальность обеспечивает лог, а не пакет.",
+      "   - Без сверки с публичной копией цепи Bitcoin (--online) — что",
+      "     заголовки в пакете взяты из главной цепи (подделка требует",
+      "     работы, сравнимой с работой всей сети).");
+    return L.join("\n");
+  }
+  function anchorLine(a) {
+    if (a === null) return "якоря нет";
+    if (a.status === "confirmed") return `block #${a.height} (${utcDate(a.time, true)})`;
+    if (a.status === "pending") return `якорь ждёт блока Bitcoin (${a.calendars.length} календаря)`;
+    return a.status;
+  }
+  function techReport(p) {
+    const L = ["PROOF VERIFICATION PROFILE", "=".repeat(46),
+      `Integrity:           ${p.integrity}`,
+      `Records:             ${p.records_total}`,
+      `Declared objects:    ${p.declared_objects.length}`,
+      "Contour set by:      " + (p.mandate ? `${p.mandate.issuer.slice(0, 12)}… (нарушений: ${p.mandate.violations.length})` : "владелец"),
+      `Observed objects:    ${p.observed_objects.length}`,
+      `Missing objects:     ${p.missing_objects.length} ${p.missing_objects.length ? pyRepr(p.missing_objects) : ""}`,
+      `Object coverage:     ${fmtF(p.object_coverage, 1)}%`,
+      `Time coverage:       ${fmtF(p.time_coverage, 1)}% (по заявленному времени)`,
+      `Gaps (claimed):      ${p.gaps.length}`,
+      `Witnesses verified:  ${p.witnesses.length}` + (p.witness_invalid ? `  (отвергнуто: ${p.witness_invalid})` : "")
+        + (p.witness_caught.length ? `  (пойманы на обмане: ${p.witness_caught.length})` : ""),
+      "Witness quorum:      " + (p.days_total !== null ? `${p.days_quorum}/${p.days_total} дней (k=${WITNESS_K})` : "период не определить"),
+      `Beacon-bracketed:    ${p.beacon_bracketed}/${p.records_total}`,
+      `Error records:       ${p.error_records}`,
+      `Records in tree:     ${p.records_in_tree}/${p.records_total}`,
+      `Control proofs:      ${p.controls.length}`,
+      `Probes answered:     ${p.probes_answered}/${p.probes_total}`];
+    if (p.beacon_unverified) L.push(`Beacon unverified:   ${p.beacon_unverified} (источник недоступен — повторить проверку)`);
+    if (p.not_before_round !== null) L.push(`Not before:          round/block #${p.not_before_round}`);
+    L.push(`Not after:           ${anchorLine(p.anchor)}`);
+    if (p.checkpoints.length) {
+      const okc = p.checkpoints.filter((c) => c.status === "confirmed").length;
+      L.push(`Checkpoints:         ${okc}/${p.checkpoints.length} подтверждены`);
+    }
+    L.push(`Upper-bounded:       ${p.bounded}/${p.records_total}`
+      + (p.max_window_s !== null ? `, окно <= 24ч: ${p.timely}, макс. окно ${fmtF(p.max_window_s / 3600, 1)}ч` : ""));
+    if (p.failures.length) { L.push("-".repeat(46)); p.failures.forEach((f) => L.push(`  ! ${f}`)); }
+    if (p.warnings.length) { L.push("-".repeat(46)); p.warnings.forEach((w) => L.push(`  ~ ${w}`)); }
+    return L.join("\n");
+  }
+
+  // Полная проверка, как main() в verify_package.py.
+  // -> {code: 0 PASS | 1 FAIL | 2 не принят, text, tech, profile}
+  async function run(files) {
+    let loaded;
+    try { loaded = load(files); } catch (e) {
+      if (e instanceof PackageError || e instanceof HeaderError) return { code: 2, text: `ПАКЕТ НЕ ПРИНЯТ: ${e.message}` };
+      throw e;
+    }
+    const { pkg, logPub, chain } = loaded;
+    const p = await verify(pkg, logPub, chain);
+    const setId = isDict(pkg.set) ? get(pkg.set, "set_id", "") : "";
+    return { code: p.integrity === "PASS" ? 0 : 1, text: humanReport(p, chain, setId), tech: techReport(p), profile: p };
+  }
+
+  return { run, ed25519Supported, KNOWN: REQUIRED.concat(OPTIONAL, ["MANIFEST.json"]), MAX_FILE,
+           _test: { sha256hex, canonical, parse, fromhex, fmtF, roundHalfEven } };
+})();
+</script>
+
+<script>
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const statusEl = $("status"), verdictEl = $("verdict"), reportEl = $("report");
+  const techBox = $("techBox"), techEl = $("tech"), drop = $("drop");
+
+  function show(msg) { statusEl.textContent = msg; }
+  function reset() {
+    verdictEl.innerHTML = ""; reportEl.hidden = true; reportEl.textContent = "";
+    techBox.hidden = true; techEl.textContent = "";
+    $("printBtn").hidden = true;
+  }
+  function verdict(kind, text) {
+    const d = document.createElement("div");
+    d.className = "verdict " + kind; d.textContent = text;
+    verdictEl.replaceChildren(d);
+  }
+
+  // Из выбранного берутся только файлы с известными именами — как в verify_package.py
+  async function check(fileList) {
+    reset();
+    const byName = new Map();
+    for (const f of fileList) {
+      if (!PROOF.KNOWN.includes(f.name)) continue;
+      if (byName.has(f.name)) {
+        verdict("bad", "Выбрано несколько пакетов сразу (файл " + f.name + " встречается дважды). Выберите одну папку пакета.");
+        show("");
+        return;
+      }
+      byName.set(f.name, f);
+    }
+    if (!byName.has("MANIFEST.json")) {
+      verdict("bad", "Это не пакет PROOF: в выбранном нет файла MANIFEST.json.");
+      show("");
+      return;
+    }
+    show("Проверяю, умеет ли браузер проверять подписи…");
+    const mode = await PROOF.ed25519Supported();
+    if (!mode) {
+      verdict("bad", "Проверка подписей в этом браузере не прошла самопроверку. Откройте страницу в свежем Chrome, Edge, Firefox или Safari.");
+      show("");
+      return;
+    }
+    show("Читаю файлы…");
+    const files = new Map();
+    for (const [name, f] of byName) {
+      files.set(name, f.size > PROOF.MAX_FILE ? null : new Uint8Array(await f.arrayBuffer()));
+    }
+    show(mode === "js"
+      ? "Проверяю пакет… Встроенной криптографии браузера здесь нет, подписи считаются вручную — это дольше (несколько секунд на тысячу записей)."
+      : "Проверяю пакет…");
+    await new Promise((r) => setTimeout(r, 30));
+    let res;
+    try {
+      res = await PROOF.run(files);
+    } catch (e) {
+      verdict("bad", "Проверка прервалась из-за ошибки: " + e.message);
+      show("");
+      return;
+    }
+    show("");
+    if (res.code === 0) {
+      verdict(res.profile.unsupported ? "warn" : "ok",
+        "Целостность подтверждена. Ниже — что именно доказано и чего пакет не доказывает.");
+    } else if (res.code === 1) {
+      verdict("bad", "Целостность нарушена: пакет нельзя использовать как доказательство.");
+    } else {
+      verdict("bad", "Пакет не принят: файлы повреждены или это не пакет PROOF.");
+    }
+    reportEl.textContent = res.text;
+    reportEl.hidden = false;
+    if (res.tech) { techEl.textContent = res.tech; techBox.hidden = false; }
+    // PDF — печатью браузера: «Сохранить как PDF». В шапке — что и когда проверяли
+    const now = new Date();
+    $("printHead").textContent = "Проверено в браузере страницей verify.html (PROOF), "
+      + now.toISOString().slice(0, 16).replace("T", " ") + " UTC. Повторить: python verify_package.py <папка> или verify.html.";
+    $("printBtn").hidden = false;
+  }
+
+  $("printBtn").addEventListener("click", () => window.print());
+  $("pickDir").addEventListener("change", (e) => check(e.target.files));
+  $("pickFiles").addEventListener("change", (e) => check(e.target.files));
+
+  // Перетаскивание: папка разворачивается, вложенные папки не читаются
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", async (e) => {
+    e.preventDefault(); drop.classList.remove("over");
+    const items = [...(e.dataTransfer.items || [])].map((it) => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
+    const out = [];
+    const fileOf = (entry) => new Promise((res, rej) => entry.file(res, rej));
+    const readDir = (dir) => new Promise((res, rej) => {
+      const r = dir.createReader(), all = [];
+      const next = () => r.readEntries((batch) => { if (!batch.length) res(all); else { all.push(...batch); next(); } }, rej);
+      next();
+    });
+    try {
+      if (items.length) {
+        for (const entry of items) {
+          if (entry.isFile) out.push(await fileOf(entry));
+          else if (entry.isDirectory) for (const child of await readDir(entry)) if (child.isFile) out.push(await fileOf(child));
+        }
+      } else out.push(...e.dataTransfer.files);
+    } catch (err) {
+      verdict("bad", "Не удалось прочитать перетащенные файлы. Попробуйте кнопку «Выбрать папку».");
+      return;
+    }
+    check(out);
+  });
+
+  // Пакет по ссылке с этого же сайта: verify.html?pkg=pkg/<журнал>/ (publish.py). Только относительный путь
+  // заданного вида — чужой адрес сюда не подставить.
+  const pkgParam = new URLSearchParams(location.search).get("pkg");
+  if (pkgParam && /^pkg\/[a-z0-9-]{1,80}\/$/.test(pkgParam)) {
+    (async () => {
+      show("Загружаю пакет с сайта…");
+      const files = [];
+      for (const name of PROOF.KNOWN) {
+        try {
+          const r = await fetch(pkgParam + encodeURIComponent(name), { cache: "no-store" });
+          if (r.ok) files.push(new File([await r.arrayBuffer()], name));
+        } catch (e) { /* файла нет — проверка скажет, чего не хватает */ }
+      }
+      check(files);
+    })();
+  }
+})();
+</script>
+</body>
+</html>

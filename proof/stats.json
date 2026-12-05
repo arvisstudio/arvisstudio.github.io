@@ -1,0 +1,42 @@
+{
+ "updated": 1796510936,
+ "journals": [
+  {
+   "set_id": "web-9a0c5427ce766c65ab304a63d20e1f7e",
+   "integrity": "PASS",
+   "records": 1371,
+   "errors": 268,
+   "since": "1795537414.193",
+   "since_block": 977384,
+   "anchors": 174,
+   "last_anchor_block": 978923,
+   "witnesses": 0,
+   "days_total": 12,
+   "days_quorum": 0,
+   "time_coverage": 84.317,
+   "interval_min": 10,
+   "name": "Журнал сайту arvisstudio.github.io",
+   "public": true,
+   "object": "https://arvisstudio.github.io/",
+   "package": "pkg/web-9a0c5427ce766c65ab304a63d20e1f7e/"
+  },
+  {
+   "set_id": "btc-7caf4f8ba0cd4b45",
+   "integrity": "PASS",
+   "records": 2678,
+   "errors": 494,
+   "since": "1794071993.599",
+   "since_block": 974953,
+   "anchors": 344,
+   "last_anchor_block": 978923,
+   "witnesses": 0,
+   "days_total": 29,
+   "days_quorum": 0,
+   "time_coverage": 65.493,
+   "interval_min": 10,
+   "name": "Bitcoin-журнал",
+   "public": false,
+   "object": "адреса прихована"
+  }
+ ]
+}
