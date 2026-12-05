@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор ціни — студія Arvis</title>
+<meta name="description" content="Калькулятор ціни: сайти, Telegram-боти, ШІ-помічники та логотипи студії Arvis.">
+<style>
+  * { box-sizing: border-box; }
+  /* высота фиксированного низа (сумма + кнопка + примечание); одна переменная для панели и отступа под неё */
+  :root { --footer-h: 200px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #FFFFFF;
+    color: #16211F;
+    line-height: 1.4;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .header {
+    background: #12C2B0;
+    color: #FFFFFF;
+  }
+  .header .wrap {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .brand {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 8px 0 6px;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+  .sub {
+    margin: 0;
+    font-size: 15px;
+  }
+  main {
+    padding-top: 20px;
+    /* место под фиксированный низ с суммой и кнопкой, чтобы он не закрывал последние услуги */
+    padding-bottom: calc(var(--footer-h) + env(safe-area-inset-bottom));
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .service {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 2px solid #16211F;
+    background: #FFFFFF;
+    cursor: pointer;
+  }
+  .service.is-checked {
+    border-color: #12C2B0;
+    background: #E8F9F7;
+  }
+  .service input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex: 0 0 auto;
+    accent-color: #12C2B0;
+  }
+  .service .name {
+    flex: 1 1 auto;
+    font-size: 16px;
+  }
+  .service .price {
+    flex: 0 0 auto;
+    font-size: 15px;
+    font-weight: 700;
+    color: #FF5A3C;
+    white-space: nowrap;
+  }
+  .hint {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: #5B6B68;
+  }
+  .footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: calc(var(--footer-h) + env(safe-area-inset-bottom));
+    background: #FFFFFF;
+    border-top: 3px solid #16211F;
+  }
+  .footer .wrap {
+    padding-top: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .total-label {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #5B6B68;
+  }
+  .total {
+    margin: 2px 0 10px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #16211F;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    border: 0;
+    background: #FF5A3C;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    background: #C9D2D0;
+    cursor: default;
+  }
+  .btn:not(:disabled):active {
+    background: #E8452A;
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #5B6B68;
+    line-height: 1.35;
+  }
+  .toast {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 170px;
+    max-width: 608px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    background: #FFCF3F;
+    color: #16211F;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid #16211F;
+    word-break: break-word;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <p class="brand"><a href="https://arvisstudio.github.io/" style="color:inherit;text-decoration:none">← Arvis</a></p>
+    <h1>Калькулятор ціни</h1>
+    <p class="sub">Відмітьте, що вам потрібно — і побачите стартову ціну.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="calc-form">
+    <fieldset>
+      <legend class="sr-only">Послуги</legend>
+      <ul class="services" id="services"></ul>
+    </fieldset>
+    <p class="hint">Можна вибрати кілька послуг — сума складеться.</p>
+  </form>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="total-label">Орієнтовна вартість</p>
+    <p class="total" id="total">від 0 грн</p>
+    <button type="button" class="btn" id="tg-btn" disabled>Написати в Telegram</button>
+    <p class="note">Точну ціну і строк назвемо після короткої безкоштовної розмови</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var calc = window.ArvisCalc;
+  var listEl = document.getElementById('services');
+  var totalEl = document.getElementById('total');
+  var btn = document.getElementById('tg-btn');
+  var toast = document.getElementById('toast');
+  var telegramUrl = 'https://t.me/arvisstudio_bot';
+
+  calc.SERVICES.forEach(function (service) {
+    var li = document.createElement('li');
+    var label = document.createElement('label');
+    label.className = 'service';
+
+    var input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = 'service';
+    input.value = service.id;
+
+    var name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = service.label;
+
+    var price = document.createElement('span');
+    price.className = 'price';
+    price.textContent = calc.formatPrice(service.price);
+
+    label.appendChild(input);
+    label.appendChild(name);
+    label.appendChild(price);
+    li.appendChild(label);
+    listEl.appendChild(li);
+
+    input.addEventListener('change', function () {
+      label.classList.toggle('is-checked', input.checked);
+      update();
+    });
+  });
+
+  function selectedIds() {
+    var checked = listEl.querySelectorAll('input[name="service"]:checked');
+    return Array.prototype.map.call(checked, function (el) { return el.value; });
+  }
+
+  function update() {
+    var ids = selectedIds();
+    totalEl.textContent = calc.formatPrice(calc.calculateTotal(ids));
+    btn.disabled = ids.length === 0;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        document.body.removeChild(ta);
+        reject(err);
+        return;
+      }
+      document.body.removeChild(ta);
+      if (ok) { resolve(); } else { reject(new Error('copy failed')); }
+    });
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.hidden = false;
+    setTimeout(function () { toast.hidden = true; }, 4000);
+  }
+
+  btn.addEventListener('click', function () {
+    var ids = selectedIds();
+    if (ids.length === 0) { return; }
+    var message = calc.buildMessage(ids);
+    copyText(message).then(function () {
+      showToast('Заявку скопійовано — вставте її в чат з ботом');
+    }).catch(function () {
+      showToast('Не вдалося скопіювати. Текст заявки: ' + message);
+    });
+    window.open(telegramUrl, '_blank', 'noopener');
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>
