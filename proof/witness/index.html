@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="script-src https://telegram.org 'sha256-1sYsvZM5gv/+EKvU49MTiff6BFnGHqYeIZgYg9Olg7w=' 'sha256-xIJuVhOrgE/3eK1C5b40dnrMWpedl52lKg7ZeFcbzvA='; object-src 'none'; base-uri 'none'">
 <title>PROOF · свідок</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -454,7 +455,7 @@ function decodeFeed(b64) {
   const res = feed.heads.map((h) => ({ h, r: checkHead(h, heads[h && h.log_pub], now) }));
   $("out").innerHTML = res.map(({ h, r }) => `<div class="card ${r.ok ? "" : "bad"}"><h2>${esc(h.name || "Журнал")}</h2>
     <ul>${r.checks.map((c) => `<li>✅ ${esc(c)}</li>`).join("")}${r.ok ? "" : `<li class="err">✖ ${esc(r.why)}</li>`}</ul>
-    <p class="mono">записів: ${h.sth && h.sth.tree_size} · корінь ${esc(String(h.sth && h.sth.root).slice(0, 16))}…</p></div>`).join("");
+    <p class="mono">записів: ${esc(String(h.sth && h.sth.tree_size))} · корінь ${esc(String(h.sth && h.sth.root).slice(0, 16))}…</p></div>`).join("");
   const good = res.filter((x) => x.r.ok);
   const conflicts = res.filter((x) => x.r.kind).map(({ h, r }) => ({ kind: r.kind, log_pub: h.log_pub, old_sth: heads[h.log_pub], new_sth: h.sth, why: r.why }));
   if (!good.length && !conflicts.length) return;
@@ -472,6 +473,8 @@ function decodeFeed(b64) {
     let data = JSON.stringify({ v: 1, cosigs, conflicts });
     if (data.length > 4000) data = JSON.stringify({ v: 1, cosigs, conflicts: conflicts.map((c) => ({ kind: c.kind, log_pub: c.log_pub, why: c.why })) });
     if (inTg) { tg.sendData(data); return; }   // Telegram сам закриє сторінку й передасть підпис боту
+    btn.hidden = true;
+    $("me").innerHTML = `Ваш ідентифікатор свідка: <span class="mono">${pub.slice(0, 16)}…</span> · підписаних днів: ${days.length}`;
     $("after").innerHTML = `<div class="done">Підписано. Ви відкрили сторінку не з Telegram — надішліть цей текст боту @arvisstudio_bot:</div><textarea readonly>${esc(data)}</textarea>`;
   };
 })();
