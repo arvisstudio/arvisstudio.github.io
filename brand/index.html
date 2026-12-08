@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Дизайн-система Arvis</title>
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arvis.css?v=1">
+<style>
+  .sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px; }
+  .sw div { border: var(--a-border); background: var(--a-sheet); }
+  .sw i { display: block; height: 74px; border-bottom: var(--a-border); }
+  .sw p { margin: 0; padding: 8px 10px; font-size: 14px; }
+  .sw code { font: 700 13px var(--a-mono); display: block; }
+  .type > * { margin-bottom: 10px; }
+  .qr { width: 150px; height: 150px; border: var(--a-border); background:
+        repeating-conic-gradient(var(--a-ink) 0 25%, var(--a-sheet) 0 50%) 0 0 / 30px 30px; }
+  .rules li { margin: 6px 0; }
+  .demo-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--a-line); font-size: 15px; }
+  .demo-line span:first-child { color: var(--a-muted); }
+</style>
+</head>
+<body class="a">
+
+<div class="a-ribbon"><div class="a-wrap">Це внутрішня сторінка студії: усі деталі, з яких ми збираємо свої сервіси. <a href="../">На головну Arvis</a></div></div>
+
+<div class="a-wrap">
+  <header class="a-top">
+    <a class="a-logo" href="../"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#12141a" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg>arvis</a>
+    <span class="a-tag">дизайн-система v1</span>
+  </header>
+
+  <section class="a-section a-rise">
+    <p class="a-kicker">// brand/arvis.css</p>
+    <h1>Один <span class="a-mark">почерк</span> на все наші сервіси</h1>
+    <p class="a-lead" style="margin-top:16px">Папір, чорнило і три плоскі кольори. Жорстка обводка й тінь без розмиття. З цих деталей збираються Інкубатор, калькулятор, кабінет, PROOF і обкладинки постів.</p>
+    <div class="a-row" style="margin-top:24px">
+      <a class="a-btn" href="#parts">Подивитись деталі</a>
+      <a class="a-btn sun" href="#rules">Правила</a>
+    </div>
+  </section>
+
+  <section class="a-section" id="colors">
+    <h2>Кольори</h2>
+    <div class="sw">
+      <div><i style="background:var(--a-paper)"></i><p><code>--a-paper</code>фон сторінки</p></div>
+      <div><i style="background:var(--a-sheet)"></i><p><code>--a-sheet</code>картки й поля</p></div>
+      <div><i style="background:var(--a-ink)"></i><p><code>--a-ink</code>текст, обводка</p></div>
+      <div><i style="background:var(--a-teal)"></i><p><code>--a-teal</code>головна дія, «добре»</p></div>
+      <div><i style="background:var(--a-sun)"></i><p><code>--a-sun</code>мітки, друга дія</p></div>
+      <div><i style="background:var(--a-coral)"></i><p><code>--a-coral</code>акцент, помилка</p></div>
+    </div>
+  </section>
+
+  <section class="a-section type" id="type">
+    <h2>Шрифти</h2>
+    <div class="a-card"><div class="a-card-body">
+      <p class="a-kicker">Unbounded 800 — заголовки</p>
+      <div class="a-h1">Рахунок за 10 секунд</div>
+      <p class="a-kicker" style="margin-top:14px">Geologica — текст</p>
+      <p>Заповніть реквізити — клієнт сканує QR-код у застосунку банку, і платіж уже заповнений.</p>
+      <p class="a-kicker">JetBrains Mono — цифри, код, мітки</p>
+      <p class="a-mono">UA21 3223 1300 0002 6007 2335 6600 1 · 1 250,50 грн</p>
+    </div></div>
+  </section>
+
+  <section class="a-section" id="parts">
+    <h2>Кнопки й мітки</h2>
+    <div class="a-row">
+      <button class="a-btn">Головна дія</button>
+      <button class="a-btn sun">Друга дія</button>
+      <button class="a-btn ghost">Тиха</button>
+      <button class="a-btn ink">Темна</button>
+      <button class="a-btn coral">Видалити</button>
+      <button class="a-btn" disabled>Недоступна</button>
+    </div>
+    <div class="a-row" style="margin-top:18px">
+      <span class="a-tag">нове</span><span class="a-tag teal">працює</span><span class="a-tag coral">помилка</span><span class="a-tag plain">чернетка</span>
+      <a class="a-link" href="#parts">Звичайне посилання</a>
+    </div>
+  </section>
+
+  <section class="a-section">
+    <h2>Форма і результат</h2>
+    <div class="a-split">
+      <div class="a-card">
+        <div class="a-card-head"><h3>Реквізити</h3><a class="a-link" href="#parts">Заповнити прикладом</a></div>
+        <div class="a-card-body">
+          <label class="a-field"><span class="a-label">Отримувач</span><input class="a-input" placeholder="ФОП Коваленко Олена"></label>
+          <label class="a-field err"><span class="a-label">IBAN</span><input class="a-input a-mono" value="UA00 1234" aria-invalid="true"><span class="a-err">IBAN має 29 символів, зараз 9</span></label>
+          <label class="a-field"><span class="a-label">Банк <span class="a-hint">необов'язково</span></span>
+            <select class="a-select"><option>ПриватБанк</option><option>monobank</option></select></label>
+          <label class="a-field"><span class="a-label">Призначення <span class="a-hint">0/140</span></span><textarea class="a-textarea" placeholder="Оплата за рахунком №17"></textarea></label>
+          <label class="a-check"><input type="checkbox" checked> Зберегти реквізити на цьому пристрої</label>
+          <button class="a-btn wide" style="margin-top:16px">Показати рахунок</button>
+        </div>
+      </div>
+      <div class="a-card">
+        <div class="a-card-head"><h3>Рахунок на оплату</h3><span class="a-tag teal">готово</span></div>
+        <div class="a-card-body">
+          <div class="qr" role="img" aria-label="Тут буде QR-код"></div>
+          <p class="a-small" style="margin-top:8px">Скануйте камерою застосунку банку</p>
+          <div class="demo-line"><span>Отримувач</span><span>ФОП Коваленко Олена</span></div>
+          <div class="demo-line"><span>IBAN</span><span class="a-mono">UA21 3223…6600 1</span></div>
+          <p class="a-h2" style="margin:14px 0 4px">1 250,50 грн</p>
+          <div class="a-row" style="margin-top:12px"><button class="a-btn">Скопіювати посилання</button><button class="a-btn ghost">PDF</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section">
+    <h2>Кроки, цифри, таблиця</h2>
+    <div class="a-grid">
+      <div class="a-step"><b>1</b><h3>Заповніть</h3><p>Чотири поля — і все.</p></div>
+      <div class="a-step"><b>2</b><h3>Покажіть QR</h3><p>Клієнт сканує камерою банку.</p></div>
+      <div class="a-step"><b>3</b><h3>Отримайте гроші</h3><p>Платіж уже заповнений.</p></div>
+    </div>
+    <div class="a-card" style="margin-top:22px">
+      <div class="a-stats">
+        <div class="a-stat"><strong>2 000 грн</strong><span>сайт для бізнесу</span></div>
+        <div class="a-stat"><strong>1–2 дні</strong><span>лендинг</span></div>
+        <div class="a-stat"><strong>24/7</strong><span>ШІ-продавець</span></div>
+        <div class="a-stat"><strong>2</strong><span>правки безкоштовно</span></div>
+      </div>
+    </div>
+    <div class="a-table-wrap" style="margin-top:22px">
+      <table class="a-table">
+        <thead><tr><th>Послуга</th><th>Строк</th><th class="num">Ціна</th></tr></thead>
+        <tbody>
+          <tr><td>Лендинг</td><td>1–2 дні</td><td class="num">2 000 грн</td></tr>
+          <tr><td>Telegram-бот</td><td>за домовленістю</td><td class="num">від 2 500 грн</td></tr>
+          <tr><td>3D-модель</td><td>за домовленістю</td><td class="num">від 600 грн</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="a-section">
+    <h2>Повідомлення</h2>
+    <div class="a-grid">
+      <div class="a-note ok"><b>Збережено.</b> Рахунок лежить у вашому браузері.</div>
+      <div class="a-note warn"><b>Зверніть увагу.</b> Сума більша за 100 000 грн.</div>
+      <div class="a-note bad"><b>Не вийшло.</b> Перевірте IBAN.</div>
+    </div>
+  </section>
+
+  <section class="a-section">
+    <div class="a-dark a-split" style="align-items:center">
+      <div><h2>Хочете такий сервіс для <span style="color:var(--a-sun)">свого</span> бізнесу?</h2>
+        <p style="margin-top:10px">Обговорення безкоштовне — відповідаємо одразу, навіть уночі.</p></div>
+      <div><a class="a-btn" href="https://t.me/arvisstudio_bot">Написати в Telegram</a></div>
+    </div>
+  </section>
+
+  <section class="a-section a-faq">
+    <h2>Питання</h2>
+    <details><summary>Де зберігаються дані?</summary><p>Тільки у вашому браузері. Ми нічого не надсилаємо.</p></details>
+    <details><summary>Це безкоштовно?</summary><p>Так, інструмент безкоштовний. Свій сервіс під ваш бізнес — від 2 000 грн.</p></details>
+  </section>
+
+  <section class="a-section" id="rules">
+    <h2>Правила</h2>
+    <div class="a-split">
+      <div class="a-note ok"><b>Можна</b>
+        <ul class="rules">
+          <li>Обводка 2px і тінь без розмиття на картках і кнопках</li>
+          <li>Один «маркер» (<span class="a-mark">ось так</span>) на заголовок</li>
+          <li>Цифри, IBAN, код — моноширинним</li>
+          <li>Кнопка — мінімум 48px заввишки</li>
+          <li>Спершу телефон 375 px, потім комп'ютер</li>
+        </ul></div>
+      <div class="a-note bad"><b>Не можна</b>
+        <ul class="rules">
+          <li>Градієнти, світіння, «скло», неон</li>
+          <li>Скруглені кути й м'які розмиті тіні</li>
+          <li>Синій «як у всіх» замість наших кольорів</li>
+          <li>Емодзі замість іконок</li>
+          <li>Вигадані відгуки, імена й цифри</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <footer class="a-foot">Дизайн-система Arvis · <a href="arvis.css">arvis.css</a> · <a href="https://t.me/arvisstudio">канал</a></footer>
+</div>
+</body>
+</html>
