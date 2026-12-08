@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chaurmel — шаурма з доставкою, Житомир</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5EEE4; --paper:#FFFAF3; --ink:#1F1A16; --muted:#6B5F55;
+  --red:#B9401C; --red-d:#962F12; --saffron:#E3A63B; --char:#1A1613; --line:#E3D6C4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;padding-bottom:84px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.15;font-weight:700}
+h2{font-size:clamp(26px,6vw,40px);margin-bottom:12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+section{padding:64px 0}
+.lead{color:var(--muted);font-size:17px;max-width:620px}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.demo{background:#000;color:#ddd;font-size:14px;text-align:center;padding:8px 16px;line-height:1.4}
+.demo b{color:#fff}.demo a{color:var(--saffron);font-weight:700}
+
+header{position:sticky;top:0;z-index:20;background:rgba(245,238,228,.96);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.5px}
+.logo span{color:var(--red)}
+nav{display:none;gap:24px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;transition:background .2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-light{border-color:rgba(255,255,255,.7);color:#fff}.btn-light:hover{background:rgba(255,255,255,.12)}
+.bar .btn{margin-left:auto;padding:0 16px}
+.bar .btn .t{display:none}
+
+.hero{position:relative;min-height:calc(100svh - 100px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden;background:var(--char)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,22,19,.15) 0%,rgba(26,22,19,.55) 50%,rgba(26,22,19,.92) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:48px;padding-top:120px;width:100%}
+.hero h1{font-size:clamp(46px,13vw,104px);font-weight:800;letter-spacing:-2px}
+.hero p{font-size:19px;max-width:520px;margin:14px 0 26px;color:#F1E6D8}
+.hero .tag{display:inline-block;background:var(--saffron);color:var(--char);font-weight:700;padding:6px 14px;border-radius:999px;font-size:15px;margin-bottom:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.strip{background:var(--red);color:#fff;padding:22px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;font-weight:700;font-size:17px}
+.strip span{display:flex;align-items:center;gap:10px}
+
+.note{display:inline-block;margin:6px 0 28px;padding:10px 14px;border-left:3px solid var(--saffron);background:var(--paper);color:var(--muted);font-size:15px;border-radius:0 8px 8px 0}
+.group{margin-top:36px}
+.group h3{font-size:20px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.group h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.feature{display:grid;gap:16px}
+.dish{background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.dish img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dish .in{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.dish h4{font-size:18px;font-weight:700}
+.price{font-family:Unbounded,sans-serif;font-weight:700;color:var(--red);white-space:nowrap;font-size:18px}
+.dish p{color:var(--muted);font-size:16px}
+.list{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row .n{font-weight:700}
+.row small{display:block;color:var(--muted);font-size:15px;font-weight:400}
+.row .dots{flex:1;border-bottom:2px dotted #CDBBA4;transform:translateY(-5px);min-width:16px}
+
+.about{display:grid;gap:28px;align-items:center}
+.about img{border-radius:18px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.about p{font-size:17px;margin-bottom:14px}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.gal img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.gal img:first-child{grid-column:span 2;aspect-ratio:16/9}
+
+.dark{background:var(--char);color:#F3E9DC}
+.dark .lead{color:#BFB2A3}
+.why{display:grid;gap:28px;margin-top:28px}
+.why div{border-top:2px solid var(--saffron);padding-top:18px}
+.why h3{font-size:19px;margin-bottom:8px;color:#fff}
+.why p{color:#BFB2A3}
+.why .num{font-family:Unbounded,sans-serif;color:var(--saffron);font-size:15px;margin-bottom:8px;display:block}
+
+.revs{display:grid;gap:16px;margin-top:24px}
+.rev{border:2px dashed var(--line);border-radius:16px;padding:24px;color:var(--muted);min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.rev .q{font-family:Unbounded,sans-serif;font-size:40px;color:var(--saffron);line-height:1}
+
+.contacts{display:grid;gap:28px}
+.ci{list-style:none;display:grid;gap:18px;margin:20px 0 26px}
+.ci li{display:flex;gap:14px;align-items:flex-start}
+.ci .ico{color:var(--red);margin-top:2px}
+.ci b{display:block}
+.ci a{font-weight:700;font-size:18px;text-decoration:none}
+.ci small{color:var(--muted);font-size:15px}
+.map{border:0;width:100%;height:340px;border-radius:18px;background:var(--line)}
+
+footer{background:var(--char);color:#BFB2A3;padding:36px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff;font-size:20px}
+footer a{color:var(--saffron)}
+
+.sticky{position:fixed;left:16px;right:16px;bottom:14px;z-index:30;transform:translateY(130%);transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sticky.on{transform:none}
+
+@media(min-width:640px){
+  .feature{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .revs{grid-template-columns:repeat(3,1fr)}
+  .bar .btn .t{display:inline}
+}
+@media(min-width:900px){
+  body{padding-bottom:0}
+  section{padding:96px 0}
+  nav{display:flex}
+  .bar .btn{margin-left:24px}
+  .feature{grid-template-columns:repeat(4,1fr)}
+  .lists{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .about{grid-template-columns:1fr 1fr;gap:56px}
+  .why{grid-template-columns:repeat(3,1fr);gap:40px}
+  .contacts{grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+  .map{height:420px}
+  .sticky{display:none}
+  .hero .wrap{padding-bottom:80px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Це демо-сайт від <b>Arvis</b> — так може виглядати сайт «Chaurmel». <a href="https://t.me/arvisstudio_bot">Замовити</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9 8.5 6H6M14 6h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Chaur<span>mel</span></a>
+    <nav><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+    <a class="btn btn-red" href="tel:+380930135145" aria-label="Зателефонувати"><svg class="ico"><use href="#i-phone"/></svg><span class="t">Зателефонувати</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="../_photos/food/burger-2.jpg" alt="Соковита страва на темному фоні">
+  <div class="wrap">
+    <span class="tag">Доставка без комісії</span>
+    <h1>Chaurmel</h1>
+    <p>Шаурма в Житомирі. Дивіться меню й замовляйте напряму — з доставкою і без комісії.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="tel:+380930135145"><svg class="ico"><use href="#i-phone"/></svg>Замовити</a>
+      <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=Chaurmel%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Як дістатися</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span><svg class="ico"><use href="#i-bike"/></svg>Доставка по місту</span>
+    <span><svg class="ico"><use href="#i-check"/></svg>Замовлення без комісії</span>
+    <span><svg class="ico"><use href="#i-phone"/></svg>093 013 51 45</span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Меню</h2>
+    <p class="note">Приклад меню — тут будуть ваші позиції з цінами</p>
+
+    <div class="group">
+      <h3>Шаурма</h3>
+      <div class="list">
+        <div class="row"><span class="n">Класична з куркою<small>курка, капуста, огірок, помідор, фірмовий соус</small></span><span class="dots"></span><span class="price">120 ₴</span></div>
+        <div class="row"><span class="n">Велика з куркою<small>подвійна порція м'яса</small></span><span class="dots"></span><span class="price">155 ₴</span></div>
+        <div class="row"><span class="n">Зі свининою<small>свинина, овочі, часниковий соус</small></span><span class="dots"></span><span class="price">140 ₴</span></div>
+        <div class="row"><span class="n">Сирна<small>курка, моцарела, овочі, сирний соус</small></span><span class="dots"></span><span class="price">145 ₴</span></div>
+        <div class="row"><span class="n">Вегетаріанська<small>фалафель, хумус, свіжі овочі</small></span><span class="dots"></span><span class="price">125 ₴</span></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Ще смачне</h3>
+      <div class="feature">
+        <article class="dish"><img src="../_photos/food/burger.jpg" alt="Бургер" loading="lazy"><div class="in"><div class="top"><h4>Бургер</h4><span class="price">150 ₴</span></div><p>Яловича котлета, салат, помідор, соус</p></div></article>
+        <article class="dish"><img src="../_photos/food/burger-2.jpg" alt="Чізбургер" loading="lazy"><div class="in"><div class="top"><h4>Чізбургер</h4><span class="price">165 ₴</span></div><p>З подвійним сиром чедер</p></div></article>
+        <article class="dish"><img src="../_photos/coffee/iced-coffee.jpg" alt="Холодна кава" loading="lazy"><div class="in"><div class="top"><h4>Айс лате</h4><span class="price">65 ₴</span></div><p>Холодна кава з молоком і льодом</p></div></article>
+        <article class="dish"><img src="../_photos/coffee/coffee-mug.jpg" alt="Американо" loading="lazy"><div class="in"><div class="top"><h4>Американо</h4><span class="price">40 ₴</span></div><p>До шаурми — саме те</p></div></article>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Додатки</h3>
+      <div class="list">
+        <div class="row"><span class="n">Картопля фрі</span><span class="dots"></span><span class="price">60 ₴</span></div>
+        <div class="row"><span class="n">Додатковий соус</span><span class="dots"></span><span class="price">15 ₴</span></div>
+        <div class="row"><span class="n">Лимонад</span><span class="dots"></span><span class="price">55 ₴</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--paper)">
+  <div class="wrap about">
+    <div>
+      <h2>Про нас</h2>
+      <p>Chaurmel — це шаурма в Житомирі, яку можна взяти з собою або замовити додому.</p>
+      <p>Меню й замовлення — напряму в нас, без посередників і без комісії сервісів доставки. Просто зателефонуйте — і ми все приготуємо.</p>
+      <a class="btn btn-red" href="tel:+380930135145" style="margin-top:8px"><svg class="ico"><use href="#i-phone"/></svg>Замовити зараз</a>
+    </div>
+    <img src="../_photos/interior/cafe-bulbs.jpg" alt="Затишний зал" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Галерея</h2>
+    <div class="gal">
+      <img src="../_photos/food/burger.jpg" alt="Страва" loading="lazy">
+      <img src="../_photos/coffee/iced-latte.jpg" alt="Айс лате" loading="lazy">
+      <img src="../_photos/interior/coffee-machines.jpg" alt="Барна стійка" loading="lazy">
+      <img src="../_photos/coffee/coffee-saucer.jpg" alt="Кава" loading="lazy">
+      <img src="../_photos/interior/cafe-bulbs.jpg" alt="Атмосфера закладу" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>Чому до нас</h2>
+    <div class="why">
+      <div><span class="num">01</span><h3>Без комісії</h3><p>Замовляєте напряму — без націнок сервісів доставки.</p></div>
+      <div><span class="num">02</span><h3>Доставка</h3><p>Привеземо замовлення, щойно воно буде готове.</p></div>
+      <div><span class="num">03</span><h3>Готуємо одразу</h3><p>Шаурму збираємо після замовлення — гарячою й свіжою.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Відгуки</h2>
+    <p class="lead">Тут будуть відгуки ваших гостей</p>
+    <div class="revs">
+      <div class="rev"><span class="q">“</span><span>Місце для відгуку гостя</span></div>
+      <div class="rev"><span class="q">“</span><span>Місце для відгуку гостя</span></div>
+      <div class="rev"><span class="q">“</span><span>Місце для відгуку гостя</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" style="background:var(--paper)">
+  <div class="wrap contacts">
+    <div>
+      <h2>Контакти</h2>
+      <ul class="ci">
+        <li><svg class="ico"><use href="#i-phone"/></svg><div><a href="tel:+380930135145">+380 93 013 5145</a><small>Замовлення і доставка</small></div></li>
+        <li><svg class="ico"><use href="#i-pin"/></svg><div><b>Житомирщина</b><small>Житомир</small></div></li>
+        <li><svg class="ico"><use href="#i-clock"/></svg><div><b>Пн–Нд 8:00–21:00</b><small>(приклад)</small></div></li>
+      </ul>
+      <a class="btn btn-red" href="tel:+380930135145"><svg class="ico"><use href="#i-phone"/></svg>Зателефонувати</a>
+    </div>
+    <iframe class="map" src="https://maps.google.com/maps?q=%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80&output=embed" loading="lazy" title="Карта"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Chaur<span style="color:var(--saffron)">mel</span></span>
+    <span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span>
+  </div>
+</footer>
+
+<a class="btn btn-red sticky" id="sticky" href="tel:+380930135145"><svg class="ico"><use href="#i-phone"/></svg>Зателефонувати</a>
+
+<script>
+(function(){
+  var s=document.getElementById('sticky'),h=document.getElementById('top');
+  if(!('IntersectionObserver' in window)){s.classList.add('on');return}
+  new IntersectionObserver(function(e){s.classList.toggle('on',!e[0].isIntersecting)}).observe(h);
+})();
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3556046dccae470a8d703f119cfbdda8"}'></script>
+</body>
+</html>
