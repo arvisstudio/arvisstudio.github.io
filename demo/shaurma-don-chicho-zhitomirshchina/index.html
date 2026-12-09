@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Шаурма Дон Чічо — шаурма з доставкою, Житомир</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --coal:#1d1714;--coal2:#2a211c;--cream:#f7efe3;--paper:#fffaf2;
+  --pepper:#c8401f;--pepper-d:#a8331a;--saffron:#e9a23b;--ink:#2a211c;--muted:#6e6058;--line:#e7dccb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.demo{background:#000;color:#ddd;font-size:14px;text-align:center;padding:8px 16px;line-height:1.4}
+.demo a{color:#fff;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:background .2s,transform .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-red{background:var(--pepper);color:#fff}
+.btn-red:hover{background:var(--pepper-d)}
+.btn-line{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--coal);color:var(--cream)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;text-decoration:none;line-height:1.05}
+.logo span{color:var(--saffron)}
+nav{display:none;gap:28px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--saffron)}
+.hd .btn{min-height:44px;padding:0 16px;font-size:15px}
+.hd .btn b{display:none}
+
+/* hero */
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;color:#fff;background:var(--coal)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,23,20,.15) 20%,rgba(29,23,20,.92) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:48px;padding-top:120px}
+.hero h1{font-size:clamp(40px,11vw,92px);font-weight:800;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero p{font-size:18px;max-width:30em;margin:18px 0 28px;color:#f0e6d8}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections */
+section{padding:72px 0}
+.h2{font-size:clamp(28px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:36em}
+
+/* menu */
+#menu{background:var(--cream)}
+.tabs{display:flex;gap:8px;margin:28px 0 24px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--coal);background:none;font:700 16px Manrope,sans-serif;color:var(--coal);cursor:pointer}
+.tab[aria-selected=true]{background:var(--coal);color:var(--cream)}
+.panel{display:none}
+.panel.on{display:block}
+.list{display:grid;gap:14px}
+.item{display:flex;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.item img{width:116px;flex:none;object-fit:cover}
+.item .tx{padding:16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item h3{font-size:17px;font-weight:700}
+.item p{color:var(--muted);font-size:16px;line-height:1.45}
+.price{margin-top:auto;padding-top:6px;font-family:Unbounded,sans-serif;font-weight:700;color:var(--pepper);font-size:18px}
+.item.big{flex-direction:column;background:var(--coal);color:var(--cream);border:0}
+.item.big .tx{padding:22px}
+.item.big h3{font-size:22px}
+.item.big p{color:#cbbcaa}
+.item.big .price{color:var(--saffron);font-size:22px}
+.note{margin-top:22px;font-size:15px;color:var(--muted);border-left:3px solid var(--saffron);padding-left:12px}
+.deliv{margin-top:32px;background:var(--pepper);color:#fff;border-radius:18px;padding:26px 22px;display:grid;gap:16px}
+.deliv h3{font-size:22px}
+.deliv .btn{background:#fff;color:var(--pepper);justify-self:start}
+
+/* about */
+.about{display:grid;gap:28px;align-items:center}
+.about img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.about p{font-size:18px;margin-top:12px}
+
+/* why */
+#why{background:var(--coal);color:var(--cream)}
+.why{display:grid;gap:28px;margin-top:32px}
+.why div{border-top:2px solid var(--saffron);padding-top:18px}
+.why h3{font-size:20px;margin-bottom:6px}
+.why p{color:#cbbcaa}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.gal img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.gal img:first-child{grid-column:span 2;aspect-ratio:16/10}
+
+/* reviews */
+#reviews{background:var(--cream)}
+.rev{display:grid;gap:14px;margin-top:28px}
+.rev div{background:var(--paper);border:1px dashed #cdbca5;border-radius:14px;padding:22px;color:var(--muted)}
+.rev .q{font-family:Unbounded,sans-serif;font-size:36px;color:var(--saffron);line-height:1}
+
+/* contacts */
+.ct{display:grid;gap:28px}
+.ci{list-style:none;display:grid;gap:18px;margin:24px 0 28px}
+.ci li{display:flex;gap:14px;align-items:flex-start}
+.ci svg{width:24px;height:24px;flex:none;color:var(--pepper);margin-top:2px}
+.ci small{display:block;color:var(--muted);font-size:15px}
+.ci a{font-weight:700;text-decoration:none;font-size:18px}
+.map{border:0;width:100%;height:340px;border-radius:18px;background:var(--cream)}
+
+footer{background:var(--coal);color:#bfb1a1;padding:32px 0 110px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:#fff}
+footer .logo{color:var(--cream)}
+
+.fab{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .3s}
+.fab.show{transform:none}
+
+@media(min-width:760px){
+  .list{grid-template-columns:1fr 1fr}
+  .item.big{grid-row:span 2}
+  .item img{width:150px}
+  .item.big img{width:100%;height:240px}
+  .deliv{grid-template-columns:1fr auto;align-items:center;padding:30px 36px}
+  .why{grid-template-columns:repeat(3,1fr)}
+  .rev{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+}
+@media(min-width:960px){
+  nav{display:flex}
+  .hd .btn b{display:inline}
+  section{padding:104px 0}
+  .about{grid-template-columns:1fr 1fr;gap:64px}
+  .ct{grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+  .map{height:420px}
+  .fab{display:none}
+  footer{padding-bottom:32px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Це демо-сайт від <b>Arvis</b> — так може виглядати сайт «Шаурма Дон Чічо». <a href="https://t.me/arvisstudio_bot">Замовити</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h2l3 11.5M5.5 17.5 9 10h7l-4.5 7.5H5.5M9 10 8 7H6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top">Дон <span>Чічо</span></a>
+    <nav><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+    <a class="btn btn-red" href="tel:+380969466309"><svg><use href="#i-phone"/></svg>Зателефонувати<b>&nbsp;</b></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" style="padding:0">
+  <img src="../_photos/food/burger-2.jpg" alt="Соковитий бургер на темному фоні" fetchpriority="high">
+  <div class="wrap">
+    <h1>Шаурма <em>Дон Чічо</em></h1>
+    <p>Шаурма в Житомирі з доставкою. Дивіться меню і замовляйте одним дзвінком.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="tel:+380969466309"><svg><use href="#i-phone"/></svg>Замовити</a>
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Як дістатися</a>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2 class="h2">Меню</h2>
+    <p class="lead">Обирайте, телефонуйте — і ми все приготуємо.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="p1">Шаурма</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="p2">Бургери та фрі</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="p3">Напої</button>
+    </div>
+
+    <div class="panel on" id="p1">
+      <div class="list">
+        <div class="item big"><div class="tx"><h3>Шаурма класична</h3><p>Курка, свіжі овочі, соус, лаваш</p><span class="price">120 ₴</span></div></div>
+        <div class="item"><div class="tx"><h3>Шаурма сирна</h3><p>Курка, сир, овочі, соус</p><span class="price">135 ₴</span></div></div>
+        <div class="item"><div class="tx"><h3>Шаурма XL</h3><p>Подвійна порція м'яса</p><span class="price">165 ₴</span></div></div>
+        <div class="item"><div class="tx"><h3>Шаурма в сирному лаваші</h3><p>Курка, овочі, фірмовий соус</p><span class="price">145 ₴</span></div></div>
+        <div class="item"><div class="tx"><h3>Шаурма гостра</h3><p>Курка, халапеньйо, гострий соус</p><span class="price">130 ₴</span></div></div>
+      </div>
+    </div>
+    <div class="panel" id="p2">
+      <div class="list">
+        <div class="item"><img src="../_photos/food/burger.jpg" alt="Бургер" loading="lazy"><div class="tx"><h3>Бургер класичний</h3><p>Котлета, салат, томат, соус</p><span class="price">125 ₴</span></div></div>
+        <div class="item"><img src="../_photos/food/burger-2.jpg" alt="Чізбургер" loading="lazy"><div class="tx"><h3>Чізбургер</h3><p>Котлета, сир чеддер, соус</p><span class="price">140 ₴</span></div></div>
+        <div class="item"><div class="tx"><h3>Картопля фрі</h3><p>Порція з соусом на вибір</p><span class="price">60 ₴</span></div></div>
+        <div class="item"><div class="tx"><h3>Нагетси</h3><p>6 шт., з соусом</p><span class="price">85 ₴</span></div></div>
+      </div>
+    </div>
+    <div class="panel" id="p3">
+      <div class="list">
+        <div class="item"><img src="../_photos/coffee/coffee-mug.jpg" alt="Американо" loading="lazy"><div class="tx"><h3>Американо</h3><p>200 мл</p><span class="price">35 ₴</span></div></div>
+        <div class="item"><img src="../_photos/coffee/cappuccino-mug.jpg" alt="Капучино" loading="lazy"><div class="tx"><h3>Капучино</h3><p>250 мл</p><span class="price">45 ₴</span></div></div>
+        <div class="item"><img src="../_photos/coffee/iced-coffee.jpg" alt="Холодна кава" loading="lazy"><div class="tx"><h3>Айс лате</h3><p>Холодна кава з молоком</p><span class="price">60 ₴</span></div></div>
+        <div class="item"><div class="tx"><h3>Газовані напої</h3><p>0,5 л</p><span class="price">35 ₴</span></div></div>
+      </div>
+    </div>
+
+    <p class="note">Приклад меню — тут будуть ваші позиції з цінами.</p>
+
+    <div class="deliv">
+      <div><h3>Доставка</h3><p>Привеземо замовлення додому чи на роботу. Телефонуйте — підкажемо час і вартість.</p></div>
+      <a class="btn" href="tel:+380969466309"><svg><use href="#i-bike"/></svg>Замовити доставку</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <img src="../_photos/interior/cafe-bulbs.jpg" alt="Затишний зал з теплим світлом" loading="lazy">
+    <div>
+      <h2 class="h2">Про нас</h2>
+      <p>«Шаурма Дон Чічо» — місце в Житомирі, де готують шаурму, яку хочеться замовити ще раз.</p>
+      <p>Заходьте взяти з собою або замовляйте доставку: меню завжди під рукою, а замовлення — одним дзвінком.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2 class="h2">Чому до нас</h2>
+    <div class="why">
+      <div><h3>Готуємо при вас</h3><p>Кожну шаурму збираємо під замовлення — гарячою і свіжою.</p></div>
+      <div><h3>Доставка</h3><p>Не хочеться виходити — привеземо.</p></div>
+      <div><h3>Просте замовлення</h3><p>Один дзвінок — і ваша шаурма вже готується.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2 class="h2">Галерея</h2>
+    <div class="gal">
+      <img src="../_photos/food/burger.jpg" alt="Бургер з салатом" loading="lazy">
+      <img src="../_photos/interior/cafe-bulbs.jpg" alt="Зал з лампочками" loading="lazy">
+      <img src="../_photos/coffee/cappuccino-mug.jpg" alt="Капучино" loading="lazy">
+      <img src="../_photos/coffee/iced-latte.jpg" alt="Айс лате" loading="lazy">
+      <img src="../_photos/interior/coffee-machines.jpg" alt="Барна стійка" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2 class="h2">Відгуки</h2>
+    <p class="lead">Тут будуть відгуки ваших гостей.</p>
+    <div class="rev">
+      <div><p class="q">“</p><p>Місце для відгуку гостя</p></div>
+      <div><p class="q">“</p><p>Місце для відгуку гостя</p></div>
+      <div><p class="q">“</p><p>Місце для відгуку гостя</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap ct">
+    <div>
+      <h2 class="h2">Контакти</h2>
+      <ul class="ci">
+        <li><svg><use href="#i-pin"/></svg><div>Житомирщина<small>Житомир</small></div></li>
+        <li><svg><use href="#i-phone"/></svg><div><a href="tel:+380969466309">+380 96 946 6309</a><small>Замовлення та доставка</small></div></li>
+        <li><svg><use href="#i-clock"/></svg><div>Пн–Нд 8:00–21:00<small>(приклад)</small></div></li>
+      </ul>
+      <a class="btn btn-red" href="tel:+380969466309"><svg><use href="#i-phone"/></svg>Зателефонувати</a>
+    </div>
+    <iframe class="map" src="https://maps.google.com/maps?q=%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80&output=embed" loading="lazy" title="Карта"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Дон Чічо</span>
+    <span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span>
+  </div>
+</footer>
+
+<a class="btn btn-red fab" id="fab" href="tel:+380969466309"><svg><use href="#i-phone"/></svg>Зателефонувати</a>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===t.dataset.t)});
+  };
+});
+var fab=document.getElementById('fab');
+if('IntersectionObserver'in window){
+  new IntersectionObserver(function(e){fab.classList.toggle('show',!e[0].isIntersecting)}).observe(document.getElementById('hero'));
+}else{fab.classList.add('show')}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3556046dccae470a8d703f119cfbdda8"}'></script>
+</body>
+</html>
