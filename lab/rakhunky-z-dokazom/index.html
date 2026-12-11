@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рахунки з доказом — QR-рахунок НБУ з номером і відбитком · Arvis</title>
+  <meta name="description" content="Безкоштовно: рахунок із QR-кодом НБУ, своїм номером і відбитком. Клієнт сканує код у застосунку банку — платіж уже заповнений, гроші йдуть одразу на ваш рахунок.">
+  <meta property="og:title" content="Рахунки з доказом — від Arvis">
+  <meta property="og:description" content="Кожен рахунок — свій номер, свій QR і відбиток, який не підробити непомітно.">
+  <link rel="icon" href="/brand/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand/arvis.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="a">
+  <div class="a-ribbon"><div class="a-wrap">Безкоштовний інструмент від студії Arvis. Хочете такий сервіс під свій бізнес? <a href="https://t.me/arvisstudio_bot" target="_blank" rel="noopener">Напишіть нам</a></div></div>
+
+  <div class="a-wrap">
+    <header class="a-top">
+      <a class="a-logo" href="https://arvisstudio.github.io/"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#12141a" stroke-width="13"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg>arvis</a>
+      <span class="a-tag">лабораторія</span>
+    </header>
+
+    <section class="a-section hero">
+      <p class="a-kicker">// QR-рахунок за стандартом НБУ</p>
+      <h1>Рахунок <span class="a-mark">з доказом</span></h1>
+      <p class="a-lead">Кожен рахунок отримує свій номер, свій QR-код і відбиток. Клієнт сканує код у застосунку банку, і платіж уже заповнений. Гроші йдуть одразу на ваш рахунок, без посередників. Усе рахується у вашому браузері, дані нікуди не надсилаються.</p>
+    </section>
+
+    <main class="a-split layout">
+      <form id="form" class="a-card" novalidate autocomplete="on">
+        <div class="a-card-head">
+          <h2 class="a-h3">Реквізити</h2>
+          <button type="button" id="demo" class="linkish">Заповнити прикладом</button>
+        </div>
+        <div class="a-card-body">
+          <div class="row2">
+            <div class="a-field">
+              <label for="no">Номер рахунку</label>
+              <input id="no" class="a-input a-mono" type="text" inputmode="numeric" maxlength="12" placeholder="17">
+            </div>
+            <div class="a-field">
+              <label for="date">Дата</label>
+              <input id="date" class="a-input a-mono" type="text" inputmode="numeric" maxlength="10" placeholder="08.12.2026">
+            </div>
+          </div>
+
+          <div class="a-field">
+            <label for="name">Отримувач</label>
+            <input id="name" name="name" class="a-input" type="text" maxlength="70" placeholder="ФОП Коваленко Олена Петрівна" aria-describedby="err-name">
+            <p class="a-err" id="err-name" role="alert"></p>
+          </div>
+
+          <div class="a-field">
+            <label for="iban">IBAN</label>
+            <input id="iban" name="iban" class="a-input a-mono" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="UA00 0000 0000 0000 0000 0000 0000 0" aria-describedby="hint-iban err-iban">
+            <p class="a-hint" id="hint-iban"></p>
+            <p class="a-err" id="err-iban" role="alert"></p>
+          </div>
+
+          <div class="a-field">
+            <label for="code">ЄДРПОУ або РНОКПП (ІПН)</label>
+            <input id="code" name="code" class="a-input a-mono" type="text" inputmode="numeric" maxlength="12" placeholder="8 або 10 цифр" aria-describedby="err-code">
+            <p class="a-err" id="err-code" role="alert"></p>
+          </div>
+
+          <div class="a-field">
+            <label for="amount">Сума, грн</label>
+            <input id="amount" name="amount" class="a-input a-mono" type="text" inputmode="decimal" placeholder="1250,00" aria-describedby="err-amount">
+            <p class="a-err" id="err-amount" role="alert"></p>
+          </div>
+
+          <div class="a-field">
+            <label for="purpose">Призначення платежу <span class="a-hint" id="purpose-count">0/140</span></label>
+            <textarea id="purpose" name="purpose" class="a-textarea" rows="3" maxlength="140" placeholder="Оплата за рахунком №17 від 08.12.2026" aria-describedby="err-purpose"></textarea>
+            <p class="a-err" id="err-purpose" role="alert"></p>
+          </div>
+
+          <button type="submit" class="a-btn wide">Виставити рахунок</button>
+        </div>
+      </form>
+
+      <section class="a-card invoice" aria-live="polite">
+        <div id="empty" class="a-card-body empty">
+          <div class="empty-qr" aria-hidden="true"></div>
+          <p><b>Тут з'явиться рахунок із QR-кодом.</b></p>
+          <p class="a-muted">Заповніть поля або натисніть «Заповнити прикладом», щоб подивитися, як це виглядає.</p>
+        </div>
+
+        <div id="result" hidden>
+          <div class="a-card-head">
+            <h2 class="a-h3">Рахунок <span id="r-no"></span></h2>
+            <span class="a-tag teal" id="r-state">готовий</span>
+          </div>
+          <div class="a-card-body">
+            <div class="qr" id="qr"></div>
+            <p class="a-small qr-note">Відскануйте камерою застосунку банку</p>
+            <dl class="details">
+              <dt>Дата</dt><dd id="r-date" class="a-mono"></dd>
+              <dt>Отримувач</dt><dd id="r-name"></dd>
+              <dt>IBAN</dt><dd id="r-iban" class="a-mono"></dd>
+              <dt id="r-code-kind">Код</dt><dd id="r-code" class="a-mono"></dd>
+              <dt>Призначення</dt><dd id="r-purpose"></dd>
+            </dl>
+            <p class="total" id="r-amount"></p>
+            <p class="a-small" id="r-words"></p>
+
+            <div class="print">
+              <span class="a-kicker">відбиток рахунку</span>
+              <code id="r-print">…</code>
+              <p class="a-small">Зміниться хоч одна цифра — і відбиток буде зовсім інший. Збережіть його разом із рахунком.</p>
+            </div>
+
+            <div class="a-row actions">
+              <button type="button" id="copy" class="a-btn">Скопіювати посилання</button>
+              <a id="open" class="a-btn ghost" href="#" target="_blank" rel="noopener">Відкрити</a>
+              <button type="button" id="next" class="a-btn sun">Новий рахунок</button>
+            </div>
+            <p class="a-small" id="copied" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="a-section" id="history-box" hidden>
+      <h2>Рахунки на цьому пристрої</h2>
+      <div class="a-table-wrap">
+        <table class="a-table">
+          <thead><tr><th>№</th><th>Дата</th><th>Отримувач</th><th class="num">Сума</th><th>Відбиток</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+      <div class="a-row" style="margin-top:12px"><button type="button" id="clear" class="a-btn ghost">Очистити список</button></div>
+    </section>
+
+    <section class="a-section">
+      <h2>Як це працює</h2>
+      <div class="a-grid">
+        <div class="a-step"><b>1</b><h3>Свій номер і QR</h3><p>Кожен рахунок має свій номер. Його видно в призначенні платежу, тож у виписці одразу зрозуміло, хто за що заплатив.</p></div>
+        <div class="a-step"><b>2</b><h3>Гроші — одразу вам</h3><p>QR веде на ваш IBAN за стандартом НБУ. Ніяких посередників і комісій від нас: платіж іде з банку клієнта на ваш рахунок.</p></div>
+        <div class="a-step"><b>3</b><h3>Відбиток</h3><p>З усіх полів рахується відбиток SHA-256. Якщо хтось змінить суму чи реквізити — відбиток не збіжеться.</p></div>
+      </div>
+      <div class="a-note ok" style="margin-top:20px"><b>Наступний крок.</b> Відбитки рахунків можна записувати в журнал <a href="https://arvisstudio.github.io/proof/">PROOF</a> — тоді навіть ви самі не зможете тихо переписати рахунок заднім числом. Таке можемо зробити під ваш бізнес.</div>
+    </section>
+
+    <section class="a-section">
+      <div class="a-dark a-split cta">
+        <div><h2>Потрібен такий сервіс <span class="sun">для свого бізнесу?</span></h2>
+          <p style="margin-top:10px">Рахунки з вашим логотипом, підтвердження оплати, журнал PROOF. Обговорення безкоштовне.</p></div>
+        <div><a class="a-btn" href="https://t.me/arvisstudio_bot" target="_blank" rel="noopener">Написати в Telegram</a></div>
+      </div>
+    </section>
+
+    <footer class="a-foot">Зроблено в <a href="https://arvisstudio.github.io/">Arvis</a> · QR за стандартом НБУ (bank.gov.ua/qr) · дані лишаються у вашому браузері</footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
