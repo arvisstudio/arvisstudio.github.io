@@ -1,0 +1,81 @@
+/* ТейблТент — лише те, чого немає в arvis.css: превʼю макета, вибір
+   шаблону/кольору, QR-блоки форми і друк. Кольори — тільки змінні. */
+
+.tt-split { align-items: start; }
+.tt-note { margin-bottom: 14px; font-size: 15px; white-space: pre-line; }
+.tt-note[hidden] { display: none; }
+.tt-sep { border-top: var(--a-border); }
+.tt-two { display: grid; gap: 0 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 480px) { .tt-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.tt-file { padding: 9px 10px; font-size: 15px; }
+.tt-fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.tt-fieldset legend { margin-bottom: 6px; }
+
+/* QR-блоки у формі */
+.tt-block { border: var(--a-border); background: var(--a-sheet); margin: 0 0 14px; padding: 0 14px 4px; min-width: 0; }
+.tt-block:last-child { margin-bottom: 0; }
+.tt-block-head { padding: 0 6px; margin-left: -6px; background: var(--a-sheet); }
+.tt-block-head .a-check { align-items: center; min-height: 40px; }
+.tt-num { font-weight: 700; }
+.tt-block-body { padding-top: 8px; }
+.tt-block.is-off { background: var(--a-paper); }
+.tt-block.is-off .tt-block-head { background: var(--a-paper); }
+.tt-block.is-off .tt-block-body { padding-top: 0; }
+.tt-block .a-err { margin: 0 0 10px; }
+
+/* шаблони */
+.tt-choices { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.tt-choice { position: relative; display: block; cursor: pointer; }
+.tt-choice input, .tt-swatch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tt-choice span {
+  display: flex; align-items: center; min-height: 48px; padding: 8px 12px;
+  border: var(--a-border); background: var(--a-sheet); font-weight: 700; font-size: 15px;
+}
+.tt-choice input:checked + span { background: var(--a-sun); box-shadow: var(--a-shadow-s); }
+.tt-choice input:focus-visible + span, .tt-swatch input:focus-visible ~ .tt-dot { outline: 3px solid var(--a-coral); outline-offset: 3px; }
+
+/* акцентний колір */
+.tt-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.tt-swatch {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 12px 6px 6px;
+  border: var(--a-border); background: var(--a-sheet); cursor: pointer; position: relative; font-size: 14px; font-weight: 500;
+}
+.tt-dot { width: 32px; height: 32px; border: var(--a-border); flex: none; }
+.tt-sw-teal .tt-dot { background: var(--a-teal); }
+.tt-sw-sun .tt-dot { background: var(--a-sun); }
+.tt-sw-coral .tt-dot { background: var(--a-coral); }
+.tt-sw-ink .tt-dot { background: var(--a-ink); }
+.tt-swatch:has(input:checked) { box-shadow: var(--a-shadow-s); font-weight: 700; }
+
+/* превʼю */
+.tt-preview-card { position: sticky; top: 16px; }
+.tt-stage {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--a-paper); border: 1px solid var(--a-line); padding: 18px; min-height: 280px;
+}
+.tt-stage svg {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 72vh;
+  border: var(--a-border); box-shadow: var(--a-shadow-s);
+}
+.tt-stage:not(.is-wide) svg { width: 78%; }
+.tt-stage.is-wide svg { width: 100%; }
+.tt-meta { margin: 10px 0 0; font-family: var(--a-mono); font-size: 13px; }
+.tt-actions { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 480px) { .tt-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tt-actions #print { grid-column: 1 / -1; } }
+.tt-actions .a-btn { width: 100%; }
+#export-err { margin: 10px 0 0; }
+
+@media (max-width: 760px) {
+  .tt-preview-card { position: static; order: -1; }
+  .tt-stage { padding: 12px; min-height: 0; }
+  .tt-stage svg { max-height: 60vh; }
+}
+
+/* друк: лише аркуш, без інтерфейсу */
+#print-area { display: none; }
+@media print {
+  body.a { background: none; margin: 0; }
+  .tt-screen { display: none !important; }
+  #print-area { display: block; }
+  #print-area svg { display: block; max-width: none; }
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТейблТент — QR-табличка для каси і столика</title>
+  <meta name="description" content="Готовий до друку макет таблички А5/А6 з векторними QR-кодами: Wi-Fi, відгуки Google, Instagram, чайові. Усе в браузері.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://arvisstudio.github.io/brand/arvis.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="a">
+  <div class="tt-screen">
+    <header class="a-wrap a-top">
+      <a class="a-logo" href="https://arvisstudio.github.io/"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#12141a" stroke-width="13"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg>arvis</a>
+      <span class="a-tag">Інкубатор</span>
+    </header>
+
+    <main class="a-wrap">
+      <section class="a-section">
+        <p class="a-kicker">ТЕЙБЛТЕНТ · А5 / А6</p>
+        <h1 class="a-h1">QR-табличка для <span class="a-mark">каси</span> за хвилину</h1>
+        <p class="a-lead">Wi-Fi, відгуки Google, Instagram і чайові на одній табличці. Векторні QR-коди, точний розмір для друку. Логотип і дані не залишають ваш браузер.</p>
+      </section>
+
+      <div class="a-split tt-split">
+        <!-- ліва колонка: форма -->
+        <form class="a-card" id="form" autocomplete="off" novalidate>
+          <div class="a-card-head"><h2 class="a-h3">Заклад</h2><span class="a-tag plain">крок 1</span></div>
+          <div class="a-card-body">
+            <div class="a-note warn tt-note">Це приклад — замініть дані своїми.</div>
+            <div class="a-field">
+              <label class="a-label" for="name">Назва закладу</label>
+              <input class="a-input" id="name" name="name" maxlength="60">
+            </div>
+            <div class="a-field">
+              <label class="a-label" for="subtitle">Підзаголовок</label>
+              <input class="a-input" id="subtitle" name="subtitle" maxlength="80">
+            </div>
+            <div class="a-field">
+              <label class="a-label" for="logo">Логотип <span class="a-hint">PNG, JPG або SVG</span></label>
+              <input class="a-input tt-file" id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+              <span class="a-hint">Файл залишається лише у вашому браузері. Без логотипа буде монограма.</span>
+              <button class="a-btn ghost" type="button" id="logo-clear" hidden>Прибрати логотип</button>
+              <span class="a-err" id="logo-err" hidden></span>
+            </div>
+          </div>
+
+          <div class="a-card-head tt-sep"><h2 class="a-h3">QR-блоки</h2><span class="a-tag plain">до 4</span></div>
+          <div class="a-card-body" id="blocks"></div>
+
+          <div class="a-card-head tt-sep"><h2 class="a-h3">Вигляд</h2><span class="a-tag plain">крок 3</span></div>
+          <div class="a-card-body">
+            <div class="tt-two">
+              <div class="a-field">
+                <label class="a-label" for="format">Формат</label>
+                <select class="a-select" id="format" name="format">
+                  <option value="A5">А5 · 148×210 мм</option>
+                  <option value="A6">А6 · 105×148 мм</option>
+                </select>
+              </div>
+              <div class="a-field">
+                <label class="a-label" for="orientation">Орієнтація</label>
+                <select class="a-select" id="orientation" name="orientation">
+                  <option value="portrait">Вертикально</option>
+                  <option value="landscape">Горизонтально</option>
+                </select>
+              </div>
+            </div>
+            <div class="a-field">
+              <label class="a-label" for="layout">Розкладка</label>
+              <select class="a-select" id="layout" name="layout">
+                <option value="flat">Плоска табличка (у підставку)</option>
+                <option value="tent">Тейбл-тент: згин посередині</option>
+              </select>
+              <span class="a-hint" id="layout-hint"></span>
+            </div>
+            <fieldset class="a-field tt-fieldset">
+              <legend class="a-label">Шаблон</legend>
+              <div class="tt-choices" id="templates"></div>
+            </fieldset>
+            <fieldset class="a-field tt-fieldset">
+              <legend class="a-label">Акцентний колір</legend>
+              <div class="tt-swatches" id="accents"></div>
+            </fieldset>
+            <label class="a-check">
+              <input type="checkbox" id="marks" name="marks">
+              <span>Мітки різу і виліт 3 мм <span class="a-hint">— макет по центру аркуша А4</span></span>
+            </label>
+          </div>
+        </form>
+
+        <!-- права колонка: превʼю -->
+        <aside class="a-card tt-preview-card" aria-label="Превʼю таблички">
+          <div class="a-card-head">
+            <h2 class="a-h3">Превʼю</h2>
+            <span class="a-tag teal a-mono" id="size-tag">148×210 мм</span>
+          </div>
+          <div class="a-card-body">
+            <div class="a-note warn tt-note" id="warn" role="status" hidden></div>
+            <div class="tt-stage" id="stage"></div>
+            <p class="a-small tt-meta" id="meta"></p>
+          </div>
+          <div class="a-card-foot">
+            <div class="tt-actions">
+              <button class="a-btn ink" type="button" id="dl-svg">Скачати SVG</button>
+              <button class="a-btn sun" type="button" id="dl-png">Скачати PNG 300 dpi</button>
+              <button class="a-btn coral" type="button" id="print">Друк</button>
+            </div>
+            <p class="a-err" id="export-err" hidden></p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="a-section">
+        <h2 class="a-h2">Як надрукувати</h2>
+        <div class="a-grid">
+          <div class="a-step"><b>1</b><h3 class="a-h3">Заповніть</h3><p>Назва, логотип і до чотирьох QR-кодів. Превʼю оновлюється одразу.</p></div>
+          <div class="a-step"><b>2</b><h3 class="a-h3">Збережіть</h3><p>SVG — для друкарні, PNG 300 dpi — для будь-якого принтера.</p></div>
+          <div class="a-step"><b>3</b><h3 class="a-h3">Друкуйте</h3><p>У діалозі друку оберіть масштаб 100% — розмір сторінки вже правильний.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="a-wrap a-foot">
+      <a href="https://t.me/arvisstudio_bot">Зроблено в Arvis</a>
+    </footer>
+  </div>
+
+  <!-- сюди підставляється аркуш для друку -->
+  <div id="print-area" aria-hidden="true"></div>
+
+  <template id="block-tpl">
+    <fieldset class="tt-block">
+      <legend class="tt-block-head">
+        <label class="a-check"><input type="checkbox" data-k="enabled"><span class="a-mono tt-num"></span></label>
+      </legend>
+      <div class="tt-block-body">
+        <div class="tt-two">
+          <div class="a-field">
+            <label class="a-label">Тип</label>
+            <select class="a-select" data-k="type">
+              <option value="wifi">Wi-Fi</option>
+              <option value="google">Відгуки Google</option>
+              <option value="instagram">Instagram</option>
+              <option value="tips">Чайові</option>
+              <option value="url">Будь-яке посилання</option>
+            </select>
+          </div>
+          <div class="a-field">
+            <label class="a-label">Підпис</label>
+            <input class="a-input" data-k="caption" maxlength="40">
+          </div>
+        </div>
+        <div class="tt-two" data-show="wifi">
+          <div class="a-field">
+            <label class="a-label">Мережа (SSID)</label>
+            <input class="a-input" data-k="ssid" maxlength="32">
+          </div>
+          <div class="a-field">
+            <label class="a-label">Пароль</label>
+            <input class="a-input" data-k="password" maxlength="63">
+          </div>
+        </div>
+        <div class="a-field" data-show="wifi">
+          <label class="a-label">Шифрування</label>
+          <select class="a-select" data-k="security">
+            <option value="WPA">WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">Без пароля</option>
+          </select>
+        </div>
+        <div class="a-field" data-show="instagram">
+          <label class="a-label">Нікнейм або посилання</label>
+          <input class="a-input" data-k="handle" placeholder="@назва" maxlength="80">
+        </div>
+        <div class="a-field" data-show="google tips url">
+          <label class="a-label">Посилання</label>
+          <input class="a-input" data-k="url" inputmode="url" placeholder="https://" maxlength="300">
+        </div>
+        <p class="a-err" data-err hidden></p>
+      </div>
+    </fieldset>
+  </template>
+
+  <script src="js/qr.js"></script>
+  <script src="js/tent.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
