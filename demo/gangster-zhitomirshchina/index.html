@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gangster — ресторан у Житомирі: меню та бронь столика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Manrope:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --ink:#141210;--ink2:#1d1a17;--ink3:#27231f;
+  --cream:#f1e8da;--muted:#b3a693;--line:#3a332c;
+  --red:#a3262a;--red2:#bf3237;--brass:#c9a66b;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.1}
+h2{font-size:clamp(32px,6vw,48px);margin-bottom:14px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--muted);font-size:17px;max-width:560px}
+
+.demo{background:#000;color:#ddd;font-size:14px;line-height:1.4;padding:8px 16px;text-align:center}
+.demo b{color:#fff}.demo a{color:var(--brass);font-weight:700}
+
+header{position:sticky;top:0;z-index:20;background:rgba(20,18,16,.96);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:"Playfair Display",serif;font-weight:800;font-size:26px;text-decoration:none;letter-spacing:.5px}
+.logo i{color:var(--red2);font-style:normal}
+nav{display:none;gap:28px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:1.5px solid transparent;transition:background .2s,border-color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-line{border-color:rgba(241,232,218,.55);color:var(--cream)}.btn-line:hover{border-color:var(--cream)}
+.bar .btn{min-height:44px;padding:0 16px;font-size:15px}
+.bar .btn span{display:none}
+
+.hero{position:relative;min-height:calc(100svh - 100px);display:flex;align-items:flex-end;padding:0;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.25) 0%,rgba(20,18,16,.55) 45%,rgba(20,18,16,.97) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:56px;width:100%}
+.hero .place{color:var(--brass);font-weight:500;margin-bottom:8px}
+.hero h1{font-size:clamp(64px,17vw,150px);letter-spacing:-1px;margin-bottom:14px}
+.hero p.sub{font-size:19px;max-width:470px;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs button{font:inherit;font-weight:700;color:var(--muted);background:none;border:1.5px solid var(--line);border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.grid[hidden]{display:none}
+.dish{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.dish img{width:118px;height:118px;object-fit:cover;border-radius:var(--r)}
+.dish h3{font-size:22px;font-weight:600;margin-bottom:4px}
+.dish p{color:var(--muted);font-size:16px;line-height:1.45;margin-bottom:8px}
+.price{font-weight:700;color:var(--brass);font-size:18px}
+.note{margin-top:26px;color:var(--muted);font-size:16px;border-left:3px solid var(--red);padding-left:14px}
+
+.about{background:var(--ink2)}
+.about .wrap{display:grid;gap:32px}
+.about .pic{position:relative}
+.about .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.about p{font-size:18px;margin-bottom:16px;max-width:520px}
+.about p.muted{color:var(--muted);font-size:17px}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.gal img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
+.gal img:first-child{grid-column:span 2;aspect-ratio:16/10}
+
+.why{border-top:1px solid var(--line)}
+.why ol{list-style:none;display:grid;gap:0;margin-top:20px;counter-reset:w}
+.why li{counter-increment:w;display:grid;grid-template-columns:64px 1fr;gap:8px;padding:24px 0;border-bottom:1px solid var(--line)}
+.why li:before{content:"0" counter(w);font-family:"Playfair Display",serif;font-style:italic;font-size:30px;color:var(--red2);line-height:1}
+.why h3{font-size:23px;font-weight:600;margin-bottom:6px}
+.why p{color:var(--muted)}
+
+.rev{background:var(--cream);color:var(--ink)}
+.rev .lead{color:#5d5247}
+.quotes{display:grid;gap:14px;margin-top:26px}
+.q{border:1.5px dashed #c5b8a4;border-radius:var(--r);padding:24px}
+.q .mark{font-family:"Playfair Display",serif;font-size:52px;line-height:.6;color:var(--red);display:block;margin-bottom:6px}
+.q p{color:#7a6e61}
+.q .line{height:10px;border-radius:5px;background:#e3d7c5;margin-top:10px}
+.q .line.s{width:60%}
+
+.contacts .wrap{display:grid;gap:32px}
+.info{list-style:none;margin-top:22px}
+.info li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.info svg{width:24px;height:24px;flex:none;color:var(--brass);margin-top:2px}
+.info small{display:block;color:var(--muted);font-size:15px}
+.info a,.info strong{font-size:18px;font-weight:700;text-decoration:none}
+.info em{color:var(--muted);font-style:normal;font-size:15px}
+.map{border-radius:var(--r);overflow:hidden;min-height:340px;background:var(--ink3)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:grayscale(.4) contrast(1.05)}
+.contacts .cta{margin-top:26px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 110px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--cream)}
+
+.float{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;transform:translateY(140%);transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.float.show{transform:none}
+
+@media (min-width:760px){
+  .bar .btn span{display:inline}
+  nav{display:flex}
+  .grid{grid-template-columns:1fr 1fr;column-gap:40px}
+  .quotes{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .gal img:first-child{grid-row:span 2;aspect-ratio:auto}
+}
+@media (min-width:1000px){
+  section{padding:104px 0}
+  .about .wrap{grid-template-columns:1fr 1fr;align-items:center;gap:72px}
+  .contacts .wrap{grid-template-columns:1fr 1.15fr;gap:64px}
+  .why ol{grid-template-columns:repeat(3,1fr);gap:40px}
+  .why li{grid-template-columns:1fr;border-bottom:0;border-top:1px solid var(--line)}
+  .float{display:none}
+  footer{padding-bottom:30px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Це демо-сайт від <b>Arvis</b> — так може виглядати сайт «Gangster». <a href="https://t.me/arvisstudio_bot">Замовити</a></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Gangster<i>.</i></a>
+    <nav><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+    <a class="btn btn-red" href="tel:+380688887707" aria-label="Зателефонувати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Зателефонувати</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="../_photos/interior/cafe-bulbs.jpg" alt="Вечірній зал ресторану Gangster" fetchpriority="high">
+  <div class="wrap">
+    <p class="place">Ресторан · Житомир</p>
+    <h1>Gangster</h1>
+    <p class="sub">Ресторан у Житомирі. Подивіться меню та забронюйте столик одним дзвінком.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="tel:+380688887707"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Забронювати столик</a>
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Gangster%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Як дістатися</a>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <div>
+        <h2>Меню</h2>
+        <p class="lead">Страви на вечерю, десерти та кава — для зустрічі з друзями чи спокійного вечора вдвох.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="on" data-t="k" role="tab">Кухня</button>
+        <button data-t="d" role="tab">Десерти</button>
+        <button data-t="c" role="tab">Кава</button>
+      </div>
+    </div>
+
+    <div class="grid" id="t-k">
+      <article class="dish"><img src="../_photos/food/burger-2.jpg" alt="Бургер" loading="lazy"><div><h3>Бургер з яловичиною</h3><p>Соковита котлета, сир, свіжі овочі, булочка бріош</p><span class="price">235 ₴</span></div></article>
+      <article class="dish"><img src="../_photos/food/pizza-board.jpg" alt="Піца пепероні" loading="lazy"><div><h3>Піца Пепероні</h3><p>Томатний соус, моцарела, гостра ковбаска</p><span class="price">260 ₴</span></div></article>
+      <article class="dish"><img src="../_photos/food/pizza.jpg" alt="Піца Маргарита" loading="lazy"><div><h3>Піца Маргарита</h3><p>Моцарела, томати черрі, базилік</p><span class="price">220 ₴</span></div></article>
+      <article class="dish"><img src="../_photos/food/breakfast-egg.jpg" alt="Сніданок" loading="lazy"><div><h3>Сніданок</h3><p>Яєчня, тост, свіжа зелень</p><span class="price">165 ₴</span></div></article>
+    </div>
+    <div class="grid" id="t-d" hidden>
+      <article class="dish"><img src="../_photos/desserts/cheesecake.jpg" alt="Чізкейк" loading="lazy"><div><h3>Чізкейк</h3><p>Ніжний вершковий, на пісочній основі</p><span class="price">125 ₴</span></div></article>
+      <article class="dish"><img src="../_photos/desserts/chocolate-cake.jpg" alt="Шоколадний торт" loading="lazy"><div><h3>Шоколадний торт</h3><p>Насичений шоколадний бісквіт і крем</p><span class="price">130 ₴</span></div></article>
+    </div>
+    <div class="grid" id="t-c" hidden>
+      <article class="dish"><img src="../_photos/coffee/espresso.jpg" alt="Еспресо" loading="lazy"><div><h3>Еспресо</h3><p>Класична порція міцної кави</p><span class="price">45 ₴</span></div></article>
+      <article class="dish"><img src="../_photos/coffee/coffee-saucer.jpg" alt="Капучино" loading="lazy"><div><h3>Капучино</h3><p>Еспресо з молочною пінкою</p><span class="price">65 ₴</span></div></article>
+    </div>
+
+    <p class="note">Приклад меню — тут будуть ваші позиції з цінами.</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="pic"><img src="../_photos/interior/coffee-machines.jpg" alt="Бар ресторану" loading="lazy"></div>
+    <div>
+      <h2>Про нас</h2>
+      <p>Gangster — ресторан у Житомирі, куди приходять повечеряти, зустрітися з друзями чи відсвяткувати щось важливе.</p>
+      <p class="muted">Меню завжди під рукою на сайті, а столик можна забронювати заздалегідь — просто зателефонуйте, і ми все підготуємо до вашого приходу.</p>
+      <div class="gal">
+        <img src="../_photos/food/burger.jpg" alt="Бургер" loading="lazy">
+        <img src="../_photos/desserts/cheesecake-coffee.jpg" alt="Чізкейк і кава" loading="lazy">
+        <img src="../_photos/coffee/cappuccino-mug.jpg" alt="Капучино" loading="lazy">
+        <img src="../_photos/food/pizza.jpg" alt="Піца" loading="lazy">
+        <img src="../_photos/interior/cafe-counter.jpg" alt="Зал" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Чому до нас</h2>
+    <ol>
+      <li><div><h3>Бронь одним дзвінком</h3><p>Зателефонуйте — і столик чекатиме на вас у потрібний час.</p></div></li>
+      <li><div><h3>Повноцінна кухня</h3><p>Гарячі страви, десерти та кава — можна прийти на вечерю, а не лише на перекус.</p></div></li>
+      <li><div><h3>Для вечора з друзями</h3><p>Місце, де зручно зустрітися компанією, поговорити й не поспішати.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <h2>Відгуки</h2>
+    <p class="lead">Тут будуть відгуки ваших гостей.</p>
+    <div class="quotes">
+      <div class="q"><span class="mark">“</span><p>Відгук гостя</p><div class="line"></div><div class="line s"></div></div>
+      <div class="q"><span class="mark">“</span><p>Відгук гостя</p><div class="line"></div><div class="line s"></div></div>
+      <div class="q"><span class="mark">“</span><p>Відгук гостя</p><div class="line"></div><div class="line s"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div>
+      <h2>Контакти</h2>
+      <p class="lead">Телефонуйте, щоб забронювати столик або запитати про меню.</p>
+      <ul class="info">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><small>Телефон і бронь</small><a href="tel:+380688887707">+380 68 888 7707</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Адреса</small><strong>Житомир, Житомирщина</strong></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Години роботи</small><strong>Пн–Нд 8:00–21:00</strong> <em>(приклад)</em></div></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-red" href="tel:+380688887707">Зателефонувати</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Gangster%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener">Як дістатися</a>
+      </div>
+    </div>
+    <div class="map"><iframe src="https://maps.google.com/maps?q=Gangster%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80&output=embed" loading="lazy" title="Карта: Gangster, Житомир"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Gangster, Житомир</span>
+    <span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span>
+  </div>
+</footer>
+
+<a class="btn btn-red float" id="float" href="tel:+380688887707"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Зателефонувати</a>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    ['k','d','c'].forEach(function(t){document.getElementById('t-'+t).hidden=t!==b.dataset.t});
+  });
+});
+var f=document.getElementById('float');
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(e){f.classList.toggle('show',!e[0].isIntersecting)}).observe(document.querySelector('.hero'));
+}else{f.classList.add('show')}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3556046dccae470a8d703f119cfbdda8"}'></script>
+</body>
+</html>
