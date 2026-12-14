@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pulcinella — піца, кава та доставка в Малині</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Manrope:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--red:#b8321f;--red-d:#952614;--cream:#fbf4e8;--paper:#f4e9d6;--ink:#2a1c14;--muted:#6f5a4b;--olive:#5d6b3a;--line:#e3d4bb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+h2{font-size:clamp(32px,6vw,48px);margin-bottom:12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--muted);max-width:560px}
+.demo{background:#111;color:#ddd;font-size:14px;text-align:center;padding:8px 16px;line-height:1.4}
+.demo b{color:#fff}.demo a{color:#ffcf8a;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:rgba(251,244,232,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:28px;color:var(--red);text-decoration:none;margin-right:auto}
+.links{display:none;gap:28px}
+.links a{text-decoration:none;font-weight:600}
+.links a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-light{background:#fff;color:var(--ink)}.btn-light:hover{background:var(--paper)}
+.btn-line{border-color:#fff;color:#fff}.btn-line:hover{background:#fff;color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 16px}
+.nav .btn span{display:none}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,15,8,.15) 0%,rgba(30,15,8,.35) 40%,rgba(30,15,8,.85) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px;width:100%}
+.hero h1{font-size:clamp(60px,15vw,128px);font-style:italic;font-weight:800;letter-spacing:-1px}
+.hero p{font-size:19px;max-width:520px;margin:12px 0 28px;color:#f6ead8}
+.place{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#ffd9a8;margin-bottom:6px}
+.place svg{width:18px;height:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tabs{display:flex;gap:8px;margin:28px 0 32px;overflow-x:auto}
+.tab{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--cream)}
+.panel[hidden]{display:none}
+.pizza{display:grid;gap:28px}
+.pizza-ph{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.pizza-ph img{width:100%;height:100%;object-fit:cover}
+.list{list-style:none}
+.list li{padding:18px 0;border-bottom:1px dashed var(--line)}
+.row{display:flex;align-items:baseline;gap:10px}
+.row h3{font-size:22px}
+.row i{flex:1;border-bottom:2px dotted #cdb795;transform:translateY(-5px)}
+.price{font-weight:700;font-size:19px;color:var(--red);white-space:nowrap}
+.list p{color:var(--muted);font-size:16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.card h3{font-size:19px}
+.card .price{font-size:17px}
+.note{margin-top:28px;font-size:16px;color:var(--muted);font-style:italic}
+.about{background:var(--paper)}
+.about-g{display:grid;gap:32px;align-items:center}
+.about img{border-radius:18px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.about p{margin-bottom:14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.gal img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.why{background:var(--ink);color:var(--cream)}
+.why-g{display:grid;gap:28px;margin-top:28px}
+.why h3{font-size:24px;margin:14px 0 6px;color:#fff}
+.why p{color:#d6c6b1}
+.why svg{width:40px;height:40px;stroke:#f0a46c}
+.rev{text-align:center}
+.rev-box{margin:28px auto 0;max-width:640px;border:2px dashed var(--line);border-radius:18px;padding:40px 24px}
+.rev-box blockquote{font-family:"Playfair Display",serif;font-style:italic;font-size:24px;margin-bottom:12px}
+.rev-box p{color:var(--muted)}
+.contacts{background:var(--paper)}
+.c-g{display:grid;gap:32px}
+.c-list{list-style:none;margin:24px 0 28px}
+.c-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.c-list svg{width:24px;height:24px;flex:none;stroke:var(--red);margin-top:2px}
+.c-list a{font-weight:700;text-decoration:none}
+.c-list small{display:block;color:var(--muted);font-size:16px}
+.map{border-radius:18px;overflow:hidden;min-height:340px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+footer{background:#1d130d;color:#bba891;padding:36px 0 110px;font-size:16px}
+footer .logo{font-size:26px;color:#f0a46c;display:block;margin-bottom:8px}
+footer a{color:#fff}
+.sticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(40,15,5,.35);transform:translateY(140%);transition:transform .3s}
+.sticky.show{transform:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){
+.cards{grid-template-columns:repeat(4,1fr)}
+.gal{grid-template-columns:repeat(3,1fr)}
+.why-g{grid-template-columns:repeat(3,1fr)}
+.nav .btn span{display:inline}
+}
+@media(min-width:960px){
+section{padding:104px 0}
+.links{display:flex}
+.pizza{grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.pizza-ph{aspect-ratio:4/5;position:sticky;top:96px}
+.about-g{grid-template-columns:1fr 1fr;gap:72px}
+.c-g{grid-template-columns:1fr 1.3fr;gap:56px}
+.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}
+.gal img{aspect-ratio:auto}
+.gal img:first-child{grid-column:span 2;grid-row:span 2}
+.sticky{display:none}
+footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Це демо-сайт від <b>Arvis</b> — так може виглядати сайт «Pulcinella». <a href="https://t.me/arvisstudio_bot">Замовити</a></div>
+
+<header>
+<div class="wrap nav">
+<a class="logo" href="#top">Pulcinella</a>
+<nav class="links"><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+<a class="btn btn-red" href="tel:+380502035962" aria-label="Зателефонувати"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Зателефонувати</span></a>
+</div>
+</header>
+
+<section class="hero" id="top">
+<img src="../_photos/food/pizza.jpg" alt="Піца з черрі та розмарином">
+<div class="wrap">
+<div class="place"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Малин, Житомирщина</div>
+<h1>Pulcinella</h1>
+<p>Піца, кава та затишне кафе в Малині. Заходьте до нас або замовляйте доставку додому.</p>
+<div class="cta">
+<a class="btn btn-red" href="tel:+380502035962"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Замовити піцу</a>
+<a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Pulcinella%2C%20%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C" target="_blank" rel="noopener">Як дістатися</a>
+</div>
+</div>
+</section>
+
+<section id="menu">
+<div class="wrap">
+<h2>Меню</h2>
+<p class="lead">Піца на будь-який смак, а до неї — кава та десерти.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="p1">Піца</button>
+<button class="tab" role="tab" aria-selected="false" data-t="p2">Кава й десерти</button>
+</div>
+
+<div class="panel" id="p1">
+<div class="pizza">
+<div class="pizza-ph"><img src="../_photos/food/pizza-board.jpg" alt="Піца на дерев'яній дошці" loading="lazy"></div>
+<ul class="list">
+<li><div class="row"><h3>Маргарита</h3><i></i><span class="price">159 ₴</span></div><p>Томатний соус, моцарела, базилік</p></li>
+<li><div class="row"><h3>Пепероні</h3><i></i><span class="price">199 ₴</span></div><p>Томатний соус, моцарела, гостра салямі пепероні</p></li>
+<li><div class="row"><h3>Чотири сири</h3><i></i><span class="price">219 ₴</span></div><p>Вершковий соус, моцарела, дор блю, пармезан, гауда</p></li>
+<li><div class="row"><h3>Мисливська</h3><i></i><span class="price">209 ₴</span></div><p>Мисливські ковбаски, бекон, цибуля, мариновані огірки</p></li>
+<li><div class="row"><h3>Гавайська</h3><i></i><span class="price">189 ₴</span></div><p>Курка, ананас, моцарела, вершковий соус</p></li>
+</ul>
+</div>
+</div>
+
+<div class="panel" id="p2" hidden>
+<div class="cards">
+<div class="card"><img src="../_photos/coffee/coffee-saucer.jpg" alt="Капучино" loading="lazy"><h3>Капучино</h3><span class="price">45 ₴</span></div>
+<div class="card"><img src="../_photos/coffee/iced-latte.jpg" alt="Айс-лате" loading="lazy"><h3>Айс-лате</h3><span class="price">65 ₴</span></div>
+<div class="card"><img src="../_photos/desserts/cheesecake.jpg" alt="Чізкейк" loading="lazy"><h3>Чізкейк</h3><span class="price">85 ₴</span></div>
+<div class="card"><img src="../_photos/desserts/chocolate-cake.jpg" alt="Шоколадний торт" loading="lazy"><h3>Шоколадний торт</h3><span class="price">80 ₴</span></div>
+</div>
+</div>
+<p class="note">Приклад меню — тут будуть ваші позиції з цінами.</p>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="wrap about-g">
+<img src="../_photos/interior/cafe-bulbs.jpg" alt="Затишний зал кафе" loading="lazy">
+<div>
+<h2>Про нас</h2>
+<p>Pulcinella — піцерія та кафе в Малині, куди заходять на гарячу піцу й чашку кави.</p>
+<p>Можна посидіти з друзями в залі, а можна просто зателефонувати — і привеземо піцу додому, поки вона ще гаряча.</p>
+<a class="btn btn-red" href="tel:+380502035962" style="margin-top:12px">Замовити доставку</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Галерея</h2>
+<div class="gal">
+<img src="../_photos/food/pizza.jpg" alt="Піца" loading="lazy">
+<img src="../_photos/coffee/cappuccino-mug.jpg" alt="Капучино" loading="lazy">
+<img src="../_photos/interior/cafe-counter.jpg" alt="Зал кафе" loading="lazy">
+<img src="../_photos/food/pizza-board.jpg" alt="Піца на дошці" loading="lazy">
+<img src="../_photos/desserts/cheesecake-coffee.jpg" alt="Чізкейк і кава" loading="lazy">
+</div>
+</div>
+</section>
+
+<section class="why">
+<div class="wrap">
+<h2>Чому до нас</h2>
+<div class="why-g">
+<div><svg viewBox="0 0 24 24"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Доставка додому</h3><p>Не хочеться виходити — зателефонуйте, і піца приїде до вас.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 0-3 0-5 1-7z"/></svg><h3>Готуємо на замовлення</h3><p>Піцу печемо, коли ви її замовили, — тому вона гаряча й свіжа.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg><h3>Піца і кава разом</h3><p>Обід, перекус чи вечір з друзями — усе в одному місці.</p></div>
+</div>
+</div>
+</section>
+
+<section class="rev">
+<div class="wrap">
+<h2>Відгуки</h2>
+<div class="rev-box">
+<blockquote>«Тут будуть відгуки ваших гостей»</blockquote>
+<p>Додамо сюди справжні відгуки з Google та соцмереж.</p>
+</div>
+</div>
+</section>
+
+<section class="contacts" id="contacts">
+<div class="wrap c-g">
+<div>
+<h2>Контакти</h2>
+<ul class="c-list">
+<li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>Малин, Житомирська область</div></li>
+<li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><a href="tel:+380502035962">+380 50 203 5962</a><small>Замовлення та доставка</small></div></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>Пн–Нд 8:00–21:00 <small>(приклад)</small></div></li>
+</ul>
+<a class="btn btn-red" href="tel:+380502035962"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Зателефонувати</a>
+</div>
+<div class="map"><iframe src="https://maps.google.com/maps?q=%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&output=embed" loading="lazy" title="Карта: Малин"></iframe></div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span class="logo">Pulcinella</span>
+<p>Піца, кава та доставка · Малин</p>
+<p style="margin-top:14px">Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></p>
+</div>
+</footer>
+
+<a class="btn btn-red sticky" id="sticky" href="tel:+380502035962"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Зателефонувати</a>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.id!==t.dataset.t});
+})});
+var s=document.getElementById('sticky');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){s.classList.toggle('show',!e[0].isIntersecting)}).observe(document.getElementById('top'))}else{s.classList.add('show')}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3556046dccae470a8d703f119cfbdda8"}'></script>
+</body>
+</html>
