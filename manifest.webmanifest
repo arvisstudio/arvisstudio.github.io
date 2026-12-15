@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Arvis — сайти, боти, ШІ на замовлення",
+  "short_name": "Arvis",
+  "description": "Arvis — команда розробників і ШІ: сайти, Telegram-боти, ШІ-помічники, застосунки.",
+  "lang": "uk",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F0E6",
+  "theme_color": "#F4F0E6",
+  "icons": [
+    { "src": "brand/avatar-640.png", "sizes": "640x640", "type": "image/png", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
