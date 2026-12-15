@@ -1,0 +1,94 @@
+/* Піксель-Перукар — тільки те, чого немає в arvis.css: розкладка гри,
+   полотна-сітки, таймер, оверлей паузи. Кольори — лише змінні системи. */
+
+.pp-app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.pp-top { padding: 10px 0 6px; }
+.pp-main { flex: 1; display: flex; flex-direction: column; }
+.pp-screen { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 6px 0 10px; }
+.pp-foot { padding: 8px 0 12px; margin-top: 0; font-size: 13px; text-align: center; }
+
+.pp-grid, .pp-mini, .pp-cat, .pp-compare canvas {
+  image-rendering: pixelated; image-rendering: crisp-edges; display: block;
+  background: var(--a-sheet); border: var(--a-border);
+}
+
+/* ---------- старт ---------- */
+.pp-start { align-items: center; text-align: center; justify-content: center; }
+.pp-title { font-size: clamp(28px, 8.5vw, 56px); }
+.pp-rules { max-width: 460px; color: var(--a-muted); font-size: 15.5px; margin: 0; }
+.pp-cat { width: min(62vw, 240px, calc(100dvh - 470px)); min-width: 140px; aspect-ratio: 1; height: auto; box-shadow: var(--a-shadow); }
+.pp-start .a-btn { max-width: 320px; }
+.pp-best { margin: 0; }
+
+/* ---------- гра ---------- */
+.pp-hud { display: flex; align-items: center; gap: 10px; }
+.pp-timer { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pp-timer-bar { flex: 1; height: 16px; border: var(--a-border); background: var(--a-sheet); }
+.pp-timer-bar i { display: block; height: 100%; width: 100%; background: var(--a-teal); }
+.pp-timer.low .pp-timer-bar i { background: var(--a-coral); }
+.pp-timer span { font-weight: 700; font-size: 18px; min-width: 2.2ch; text-align: right; }
+.pp-sq { width: 48px; padding: 0; }
+.pp-sq svg { width: 16px; height: 16px; fill: var(--a-ink); }
+
+.pp-board { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+.pp-client { display: flex; gap: 12px; align-items: center; padding: 10px; box-shadow: var(--a-shadow-s); }
+.pp-mini { width: 64px; height: 64px; flex: none; }
+.pp-client-text { min-width: 0; }
+.pp-client-text .a-kicker, .pp-request { margin: 0; }
+.pp-request { font-size: 14px; color: var(--a-muted); line-height: 1.35; }
+
+.pp-stage { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pp-grid {
+  width: min(100%, calc(100vh - 372px)); width: min(100%, calc(100dvh - 372px)); min-width: 220px;
+  aspect-ratio: 1; height: auto; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none;
+}
+.pp-live { display: flex; gap: 16px; font-size: 13px; color: var(--a-muted); }
+.pp-live b { color: var(--a-ink); }
+.pp-live .pp-oops b { color: var(--a-coral); }
+.pp-hint { margin: 0; max-width: 480px; padding: 6px 12px; font-size: 13.5px; line-height: 1.35; }
+.pp-live[hidden], .pp-hint[hidden] { display: none; }
+
+.pp-overlay { position: fixed; inset: 0; z-index: 10; background: var(--a-paper); display: grid; place-items: center; padding: 20px; }
+.pp-dialog { width: min(100%, 360px); }
+.pp-stack { display: grid; gap: 12px; }
+
+/* ---------- підсумок ---------- */
+.pp-result .a-h2 { font-size: clamp(22px, 6vw, 34px); }
+.pp-result .a-kicker { margin: 0; }
+.pp-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+.pp-compare figure { margin: 0; text-align: center; }
+.pp-compare canvas { width: 100%; aspect-ratio: 1; height: auto; }
+.pp-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 520px; }
+.pp-stats .a-stat { padding: 8px 8px; border-bottom: 0; }
+.pp-stats .a-stat:last-child { border-right: 0; }
+.pp-stats .a-stat strong { font-size: 19px; }
+.pp-stats .a-stat span { font-size: 12.5px; }
+.a-stat strong.pp-stars { display: flex; gap: 2px; padding: 3px 0; }
+.pp-stars svg { width: 18px; height: 18px; stroke: var(--a-ink); stroke-width: 2; fill: var(--a-sheet); }
+.pp-stars svg.on { fill: var(--a-sun); }
+.pp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 520px; }
+.pp-actions .a-btn { padding: 10px 8px; font-size: 15px; }
+
+/* ---------- комп'ютер ---------- */
+@media (min-width: 760px) {
+  .pp-top { padding: 18px 0 8px; }
+  .pp-board { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
+  .pp-client { flex-direction: column; align-items: stretch; padding: 16px; box-shadow: var(--a-shadow); }
+  .pp-mini { width: 100%; height: auto; aspect-ratio: 1; }
+  .pp-client-text .a-h3 { font-size: 22px; }
+  .pp-request { font-size: 15.5px; }
+  .pp-grid { width: min(100%, calc(100vh - 260px), 560px); width: min(100%, calc(100dvh - 260px), 560px); }
+  #btn-done { max-width: 260px; align-self: flex-end; }
+  .pp-result { align-items: center; text-align: center; }
+  .pp-compare, .pp-stats, .pp-actions { width: 100%; }
+  .pp-result .a-stat strong.pp-stars { justify-content: center; }
+  .pp-cat { width: min(240px, calc(100dvh - 460px)); }
+}
+
+/* ---------- телефон боком (низький екран): сітка рахується від висоти, без прокрутки ---------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .pp-top { padding: 4px 0 2px; }
+  .pp-board { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .pp-grid { width: min(100%, calc(100vh - 190px)); width: min(100%, calc(100dvh - 190px)); min-width: 120px; }
+  .pp-cat { width: min(40vw, calc(100dvh - 300px)); min-width: 90px; }
+}
