@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Томос — кав'ярня та ресторан у Житомирі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe4;--paper:#fbf7f0;--ink:#2a1f18;--muted:#6f5e50;
+  --dark:#231a14;--accent:#b5562f;--accent-d:#96431f;--olive:#5d6142;--line:#e3d6c4;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(36px,7vw,54px);margin-bottom:18px}
+section{padding:72px 0}
+
+.demo{background:#000;color:#e9e2d8;font-size:14px;line-height:1.4;text-align:center;padding:9px 14px}
+.demo a{color:#fff;font-weight:600}
+
+header{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:700;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.links{display:none;gap:28px}
+.links a{text-decoration:none;font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-acc{background:var(--accent);color:#fff}
+.btn-acc:hover{background:var(--accent-d)}
+.btn-line{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-line:hover{background:#fff;color:var(--ink)}
+.btn-dark{border-color:var(--ink);color:var(--ink)}
+.btn-dark:hover{background:var(--ink);color:#fff}
+.nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+.nav .btn .t{display:none}
+
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;color:#fff;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,9,.25) 0%,rgba(20,13,9,.35) 40%,rgba(20,13,9,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px}
+.hero p.place{font-size:16px;opacity:.85;margin-bottom:8px}
+.hero h1{font-size:clamp(76px,22vw,150px);font-weight:600;line-height:.9;margin-bottom:18px}
+.hero .lead{font-size:19px;max-width:520px;margin-bottom:28px;opacity:.95}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+.intro{display:grid;gap:36px;align-items:center}
+.intro .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+.intro .ph img{width:100%;height:100%;object-fit:cover}
+.intro p{color:var(--muted);margin-bottom:14px;font-size:18px}
+.intro p.big{font-family:var(--serif);font-size:26px;line-height:1.3;color:var(--ink);font-style:italic}
+
+.menu{background:var(--paper)}
+.note{display:inline-block;background:#f1e3cf;color:var(--accent-d);font-size:15px;padding:8px 14px;border-radius:8px;margin-bottom:34px}
+.group{margin-bottom:44px}
+.group h3{font-size:30px;margin-bottom:18px;display:flex;align-items:center;gap:16px}
+.group h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.items{display:grid;gap:18px}
+.item{display:flex;gap:16px;align-items:center}
+.item img{width:104px;height:104px;border-radius:12px;object-fit:cover;flex:none}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.item h4{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15}
+.item .pr{font-weight:700;color:var(--accent);white-space:nowrap}
+.item p{color:var(--muted);font-size:16px;line-height:1.45;margin-top:4px}
+.gmenu{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;color:var(--muted)}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.gal .w{grid-column:span 2;aspect-ratio:16/10}
+
+.why{background:var(--olive);color:#f3ecdf}
+.why h2{color:#fff}
+.whys{display:grid;gap:30px;margin-top:20px}
+.why .n{font-family:var(--serif);font-size:44px;font-style:italic;color:#e7c79b;line-height:1}
+.why h3{font-size:28px;margin:6px 0 8px;color:#fff}
+.why p{opacity:.85}
+
+.rev{text-align:center}
+.rev .box{max-width:640px;margin:0 auto;border:1.5px dashed #cdb89c;border-radius:16px;padding:40px 24px}
+.rev q{display:block;font-family:var(--serif);font-size:28px;font-style:italic;line-height:1.3;margin-bottom:14px;quotes:"«" "»"}
+.rev p{color:var(--muted)}
+
+.contacts{background:var(--dark);color:#efe6da}
+.contacts h2{color:#fff}
+.cgrid{display:grid;gap:34px}
+.cl{list-style:none;display:grid;gap:22px;margin-bottom:28px}
+.cl li{display:flex;gap:14px;align-items:flex-start}
+.cl svg{width:24px;height:24px;flex:none;margin-top:3px;stroke:#e7c79b}
+.cl b{display:block;font-weight:600;color:#fff}
+.cl a{color:#fff;font-size:19px;font-weight:600;text-decoration:none}
+.cl small{opacity:.65;font-size:15px}
+.map{border-radius:14px;overflow:hidden;min-height:320px;background:#3a2d24}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.contacts .btn-line{border-color:rgba(255,255,255,.5)}
+
+footer{background:#17110d;color:#a99a89;font-size:15px;padding:28px 0 110px;text-align:center}
+footer a{color:#fff}
+
+.fab{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .3s}
+.fab.on{transform:none}
+
+@media(min-width:760px){
+  .wrap{padding:0 36px}
+  section{padding:104px 0}
+  .links{display:flex}
+  .nav{height:76px}
+  .nav .btn .t{display:inline}
+  .intro{grid-template-columns:1fr 1.05fr;gap:72px}
+  .items{grid-template-columns:1fr 1fr;gap:26px 48px}
+  .gal{grid-template-columns:repeat(4,1fr);gap:14px}
+  .gal .w{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .whys{grid-template-columns:repeat(3,1fr);gap:48px}
+  .cgrid{grid-template-columns:1fr 1.3fr;gap:60px;align-items:stretch}
+  .hero .wrap{padding-bottom:88px}
+  .fab{display:none}
+  footer{padding-bottom:28px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Це демо-сайт від <b>Arvis</b> — так може виглядати сайт «Томос». <a href="https://t.me/arvisstudio_bot">Замовити</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Томос<span>.</span></a>
+    <nav class="links"><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+    <a class="btn btn-acc" href="tel:+380689855560" aria-label="Зателефонувати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="t">Зателефонувати</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="../_photos/interior/cafe-bulbs.jpg" alt="Затишний вечірній зал">
+  <div class="wrap">
+    <p class="place">Кав'ярня та ресторан · Житомир</p>
+    <h1>Томос</h1>
+    <p class="lead">Кава, смачна кухня і столик, який чекає саме на вас. Телефонуйте — забронюємо.</p>
+    <div class="actions">
+      <a class="btn btn-acc" href="tel:+380689855560"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Забронювати столик</a>
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%BE%D0%BC%D0%BE%D1%81%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Як дістатися</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap intro">
+    <div class="ph"><img src="../_photos/interior/cafe-counter.jpg" alt="Зал і барна стійка" loading="lazy"></div>
+    <div>
+      <h2>Про нас</h2>
+      <p class="big">«Томос» — місце в Житомирі, куди заходять і на ранкову каву, і на неспішну вечерю.</p>
+      <p>Тут можна поснідати, зустрітися з друзями чи відсвяткувати подію в колі близьких. Столик краще забронювати заздалегідь — просто зателефонуйте нам.</p>
+      <p>Актуальне меню та бронювання також є на нашій сторінці в Google.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Меню</h2>
+    <p class="note">Приклад меню — тут будуть ваші позиції з цінами</p>
+
+    <div class="group">
+      <h3>Кава</h3>
+      <div class="items">
+        <div class="item"><img src="../_photos/coffee/cappuccino-mug.jpg" alt="Капучино" loading="lazy"><div><div class="row"><h4>Капучино</h4><span class="pr">55 ₴</span></div><p>Еспресо з ніжною молочною пінкою</p></div></div>
+        <div class="item"><img src="../_photos/coffee/iced-latte.jpg" alt="Айс-лате" loading="lazy"><div><div class="row"><h4>Айс-лате</h4><span class="pr">75 ₴</span></div><p>Холодна кава з молоком і льодом</p></div></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Кухня</h3>
+      <div class="items">
+        <div class="item"><img src="../_photos/food/breakfast-egg.jpg" alt="Сніданок" loading="lazy"><div><div class="row"><h4>Сніданок з яєчнею</h4><span class="pr">145 ₴</span></div><p>Яєчня, свіжий хліб і зелень</p></div></div>
+        <div class="item"><img src="../_photos/food/pizza.jpg" alt="Піца Маргарита" loading="lazy"><div><div class="row"><h4>Піца Маргарита</h4><span class="pr">195 ₴</span></div><p>Томати черрі, моцарела, розмарин</p></div></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Десерти</h3>
+      <div class="items">
+        <div class="item"><img src="../_photos/desserts/cheesecake.jpg" alt="Чізкейк" loading="lazy"><div><div class="row"><h4>Чізкейк</h4><span class="pr">95 ₴</span></div><p>Класичний, ніжний, вершковий</p></div></div>
+        <div class="item"><img src="../_photos/desserts/chocolate-cake.jpg" alt="Шоколадний торт" loading="lazy"><div><div class="row"><h4>Шоколадний торт</h4><span class="pr">90 ₴</span></div><p>Насичений шоколадний смак</p></div></div>
+      </div>
+    </div>
+
+    <div class="gmenu">
+      <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%BE%D0%BC%D0%BE%D1%81%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener">Меню і бронь у Google</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Атмосфера</h2>
+    <div class="gal">
+      <img class="w" src="../_photos/coffee/cappuccino-mug.jpg" alt="Капучино на столі" loading="lazy">
+      <img src="../_photos/coffee/latte-art.jpg" alt="Лате" loading="lazy">
+      <img src="../_photos/desserts/cheesecake-coffee.jpg" alt="Чізкейк і кава" loading="lazy">
+      <img src="../_photos/interior/coffee-machines.jpg" alt="Барна стійка" loading="lazy">
+      <img src="../_photos/food/pizza-board.jpg" alt="Піца" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Чому до нас</h2>
+    <div class="whys">
+      <div><div class="n">01</div><h3>Кава і кухня разом</h3><p>Зайти на капучино чи залишитися на повноцінний обід — обидва варіанти правильні.</p></div>
+      <div><div class="n">02</div><h3>Столик заздалегідь</h3><p>Бронюйте телефоном або через Google — і приходьте без очікування.</p></div>
+      <div><div class="n">03</div><h3>Для будь-якого приводу</h3><p>Ділова зустріч, побачення чи вечеря з родиною — знайдеться місце для всіх.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <h2>Відгуки</h2>
+    <div class="box">
+      <q>Тут будуть відгуки ваших гостей</q>
+      <p>Найтепліші слова відвідувачів «Томосу» — з Google та соцмереж.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Контакти</h2>
+      <ul class="cl">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Адреса</b>Житомир, Житомирщина</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Телефон і бронювання</b><a href="tel:+380689855560">+380 68 985 5560</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Години роботи</b>Пн–Нд 8:00–21:00 <small>(приклад)</small></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-acc" href="tel:+380689855560">Зателефонувати</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%BE%D0%BC%D0%BE%D1%81%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener">Як дістатися</a>
+      </div>
+    </div>
+    <div class="map"><iframe src="https://maps.google.com/maps?q=%D0%A2%D0%BE%D0%BC%D0%BE%D1%81%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80&amp;output=embed" title="Карта: Томос, Житомир" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Томос, Житомир · Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></div>
+</footer>
+
+<a class="btn btn-acc fab" id="fab" href="tel:+380689855560"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Зателефонувати</a>
+
+<script>
+(function(){var f=document.getElementById('fab'),h=document.getElementById('top');
+if(!('IntersectionObserver'in window)){f.classList.add('on');return}
+new IntersectionObserver(function(e){f.classList.toggle('on',!e[0].isIntersecting)}).observe(h);})();
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3556046dccae470a8d703f119cfbdda8"}'></script>
+</body>
+</html>
