@@ -5,404 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Окраєць — пекарня (концепт від Arvis)</title>
-<meta name="description" content="Концепт сайту пекарні від Arvis: одна ніч пекаря з 04:00 до 08:00. Прокрутка — це час: борошно, тісто, підйом, піч і ранок, коли за кнопкою «Хліб на ранок» сходить сонце.">
-<meta name="theme-color" content="#1f2a44">
+<meta name="description" content="Концепт сайту пекарні від Arvis: розклад печі в реальному часі — видно, що щойно спеклося, і можна відкласти хліб на себе.">
+<meta name="theme-color" content="#a9d6f5">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Окраєць — концепт сайту пекарні від Arvis">
-<meta property="og:description" content="Ніч пекаря: борошно з крапок стає тістом, тісто підходить, проходить крізь піч — і вранці хліб чекає на вас.">
+<meta property="og:description" content="Дивись, що зараз виходить з печі, і відклади теплий хліб на себе.">
 <meta property="og:url" content="https://arvisstudio.github.io/portfolio/pekarnya-okrayets/">
 <meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/pekarnya-okrayets-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mulish:wght@400;600;800&display=swap">
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }</script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="../engine/arvis-scroll.js">
-<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Commissioner:wght@400;600;700&display=swap">
 <style>
-:root { --night: #1f2a44; --wheat: #f7c548; --crust: #8a4b1f; --cream: #fff3d6; --red: #b01c31; --ember: #f08a24;
-  --bg: #1f2a44; --ink: #f7e7c4;
-  --serif: "Yeseva One", Georgia, serif; --sans: "Mulish", system-ui, sans-serif; }
+:root { --sky: #a9d6f5; --rye: #4a2c18; --wheat: #f2b632; --crust: #c8692a; --white: #fff; --mist: #eef7fd;
+  --disp: "Unbounded", "Arial Black", sans-serif; --sans: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
-body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--white); color: var(--rye); font: 400 17px/1.55 var(--sans); }
+img { display: block; max-width: 100%; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--wheat); outline-offset: 3px; }
-.concept { position: relative; z-index: 6; background: var(--wheat); color: #2d1b0e; font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
-.concept a { color: #2d1b0e; font-weight: 800; }
-#dots { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-header, main, section, footer { position: relative; }
-section > *, header > * { position: relative; z-index: 2; }
-.nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; z-index: 4; }
-.brand { font: 400 26px/1 var(--serif); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 2px solid currentColor; background: var(--wheat); color: #2d1b0e;
-  font: 800 16px/1 var(--sans); text-decoration: none; cursor: pointer; border-radius: 10px; }
-.nav .btn { background: transparent; color: var(--ink); min-height: 44px; padding: 0 14px; }
-h2 { font: 400 clamp(44px, 10vw, 120px)/.95 var(--serif); margin: 0 0 10px; }
-.lead { margin: 0; max-width: 30ch; font: 600 clamp(18px, 2vw, 22px)/1.4 var(--sans); }
-.pad { padding: 0 16px; }
-.time { display: inline-block; font: 800 14px/1 var(--sans); letter-spacing: .12em; background: var(--cream); color: #2d1b0e; padding: 5px 8px; margin-bottom: 10px; }
+:focus-visible { outline: 3px solid var(--crust); outline-offset: 3px; }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.concept { background: var(--rye); color: #fff; font-size: 14px; line-height: 1.4; text-align: center; padding: 8px 16px; }
+.concept a { color: var(--wheat); font-weight: 700; }
 
-/* годинник у куті: йде разом із прокруткою (04:00 → 08:00) */
-.clock { position: fixed; z-index: 5; right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); width: 54px; height: 54px; pointer-events: none; }
-.clock .h, .clock .m { transform-origin: 32px 32px; }
-.clock text { font: 800 11px/1 var(--sans); }
+header { background: var(--sky); position: sticky; top: 0; z-index: 20; border-bottom: 3px solid var(--rye); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.logo { font: 800 22px/1 var(--disp); text-decoration: none; }
+nav { display: none; gap: 26px; font-weight: 700; }
+nav a { text-decoration: none; } nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 3px solid var(--rye); border-radius: 16px; font: 700 17px/1 var(--sans); text-decoration: none; cursor: pointer; transition: transform .15s; background: var(--white); color: var(--rye); }
+.btn:active { transform: scale(.96); }
+.btn.rye { background: var(--rye); color: var(--white); }
+.btn.wheat { background: var(--wheat); }
+.bar .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
-/* межі розділів — лінії згину тіста */
-.fold { position: absolute; left: 0; right: 0; top: -22px; height: 44px; width: 100%; z-index: 2; pointer-events: none; }
-.fold path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 6 6; opacity: .5; }
+.hero { background: var(--sky); padding: 30px 0 64px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: center; }
+h1 { font: 800 clamp(40px, 11vw, 84px)/1.02 var(--disp); margin: 0 0 18px; letter-spacing: -.02em; }
+.lead { font-size: 19px; max-width: 27em; margin: 0 0 24px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.photo { position: relative; }
+.photo img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 32px; border: 3px solid var(--rye); }
+.hot { position: absolute; left: 14px; right: 14px; bottom: -34px; background: var(--white); border: 3px solid var(--rye); border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; }
+.hot .ring { flex: none; width: 54px; height: 54px; }
+.hot small { display: block; font-size: 14px; }
+.hot b { display: block; font: 800 18px/1.2 var(--disp); }
 
-/* 1. 04:00 — борошно */
-.hero { min-height: calc(100svh - 38px); display: grid; align-content: space-between; padding: 14px 0 28px; }
-h1 { font: 400 clamp(64px, 19vw, 250px)/.85 var(--serif); margin: 0; padding: 0 16px; }
-.hero .low { display: grid; gap: 14px; justify-items: start; padding: 0 16px; }
-.knead, .rise, .menu, .order, .info { padding: 18vh 0 16vh; }
-.knead, .rise { min-height: 130vh; }
-.knead .pad, .rise .pad { max-width: 560px; }
-/* 4. піч: розділ стає зевом печі */
-.oven { height: 240vh; }
-.oven .stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; display: grid; place-items: center; }
-.mouth { position: absolute; left: 50%; top: 56%; width: 64vmin; height: 52vmin; transform: translate(-50%, -50%) scale(calc(1 + var(--z, 0) * 9)); border-radius: 50% 50% 0 0 / 70% 70% 0 0; background: var(--ember); border: 10px solid #4a2a14; box-shadow: 0 0 0 16px #6b3d1c; }
-.mouth::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 14%; height: 8%; background: #ffd27a; border-radius: 99px; }
-.oven .label { position: absolute; top: 12vh; left: 16px; right: 16px; z-index: 3; opacity: calc(1 - var(--z, 0) * 3); color: #f7e7c4; }
-.oven .label h2 { display: inline-block; background: #2d1b0e; padding: 0 10px; }
-/* 5. меню */
-.goods { display: grid; gap: 34vh; padding: 12vh 0 20vh; }
-.item { display: grid; gap: 8px; max-width: 520px; padding: 0 16px; }
-.item small { font: 800 14px/1 var(--sans); letter-spacing: .12em; color: var(--red); background: var(--cream); justify-self: start; padding: 5px 8px; }
-.item h3 { font: 400 clamp(40px, 8vw, 96px)/.95 var(--serif); margin: 0; }
-.item p { margin: 0; max-width: 30ch; font-size: 18px; }
-.item .row { display: flex; gap: 12px; align-items: center; }
-.item b { font: 800 22px/1 var(--sans); }
-.add { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid currentColor; background: transparent; color: inherit; font: 800 15px/1 var(--sans); cursor: pointer; }
-.fly { position: fixed; z-index: 7; width: 34px; height: 22px; border-radius: 50% 50% 40% 40%; background: var(--crust); border: 2px solid #2d1b0e; pointer-events: none; }
-/* 6. 08:00 — сонце сходить за кнопкою */
-.order { overflow: hidden; overflow: clip; }
-.sun { position: absolute; left: 50%; bottom: 0; width: 70vmin; height: 70vmin; margin-left: -35vmin; border-radius: 50%; background: #ffcf3f; transform: translateY(calc(70% - var(--c, 0) * 60%)); z-index: 1; }
-.sheet { border: 2px solid #2d1b0e; border-radius: 14px; padding: 18px; display: grid; gap: 16px; max-width: 680px; background: #fff9ea; color: #2d1b0e; margin: 0 16px; }
-.line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px dashed #2d1b0e; min-height: 56px; }
-.line b { font-weight: 800; } .line small { display: block; opacity: .75; font-size: 15px; }
-.pm { display: inline-flex; gap: 8px; align-items: center; }
-.pm button { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #2d1b0e; background: transparent; font: 800 20px/1 var(--sans); cursor: pointer; color: #2d1b0e; }
-.pm output { min-width: 22px; text-align: center; font: 800 20px/1 var(--sans); }
-.when { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; }
-.when svg { width: 84px; height: 84px; }
-.when .hand { transform-origin: 42px 42px; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); }
-.times { display: flex; flex-wrap: wrap; gap: 8px; }
-.times button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 2px solid #2d1b0e; background: transparent; font: 700 15px/1 var(--sans); cursor: pointer; color: #2d1b0e; }
-.times button[aria-pressed="true"] { background: #2d1b0e; color: var(--wheat); }
-.res { display: grid; gap: 10px; }
-.res p { margin: 0; font: 800 clamp(20px, 2.5vw, 26px)/1.25 var(--sans); }
-.res small { opacity: .8; }
-.res .btn { justify-self: start; background: var(--red); border-color: var(--red); color: var(--cream); }
-.done { margin: 0; background: var(--wheat); padding: 12px 14px; border-radius: 10px; font-weight: 700; }
-.trio { display: grid; border-top: 1px dashed currentColor; max-width: 900px; margin: 0 16px; }
-.trio div { padding: 16px 0; border-bottom: 1px dashed currentColor; }
-.trio b { display: block; font: 400 26px/1.15 var(--serif); }
-footer { z-index: 2; padding: 18px 16px 96px; font-size: 15px; background: #2d1b0e; color: var(--cream); display: flex; flex-wrap: wrap; align-items: center; }
-.sticky { position: fixed; z-index: 6; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translate(-50%, 160%); transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); box-shadow: 4px 4px 0 #2d1b0e; color: #2d1b0e; border-color: #2d1b0e; }
-.sticky.on { transform: translate(-50%, 0); }
-.sticky svg { width: 24px; height: 24px; }
-.sticky.bump { animation: bump .4s ease; }
-@keyframes bump { 40% { transform: translate(-50%, -8px) scale(1.06); } }
-.crumb { position: fixed; z-index: 7; width: 6px; height: 6px; border-radius: 50%; background: #c58b4a; pointer-events: none; animation: crumb .8s ease-in forwards; }
-@keyframes crumb { to { transform: translate(var(--dx), 120px); opacity: 0; } }
-.steam { position: fixed; z-index: 7; width: 60px; height: 90px; pointer-events: none; animation: steam 1.4s ease-out forwards; }
-.steam path { fill: none; stroke: var(--cream); stroke-width: 4; stroke-linecap: round; }
-@keyframes steam { from { transform: translate(-50%, -20%); opacity: .9; } to { transform: translate(-50%, -110%); opacity: 0; } }
-.js .rise-in { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .7s cubic-bezier(.2, .8, .2, 1); }
-.js .rise-in.in { opacity: 1; transform: none; }
-@media (min-width: 900px) {
-  .nav, .pad, h1, .hero .low, .item { padding-left: 56px; padding-right: 56px; }
-  .sheet, .trio { margin: 0 56px; }
-  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .clock { right: 28px; bottom: 24px; width: 76px; height: 76px; }
-  footer { padding-left: 56px; padding-bottom: 40px; }
+.facts { background: var(--wheat); padding: 24px 0; border-block: 3px solid var(--rye); }
+.facts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.facts b { display: block; font: 800 17px/1.3 var(--disp); }
+.facts span { font-size: 15px; }
+
+section { padding: 76px 0; }
+h2 { font: 800 clamp(32px, 8vw, 58px)/1.05 var(--disp); margin: 0 0 12px; letter-spacing: -.02em; }
+.sub { margin: 0 0 28px; max-width: 34em; }
+
+.oven { background: var(--rye); color: var(--white); }
+.oven .sub { color: #f0d9c4; }
+.now-line { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 18px; color: var(--wheat); }
+.now-line i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--wheat); }
+.js .now-line i { animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.batches { list-style: none; margin: 0; padding: 0; }
+.batch { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 14px 0; border-top: 1px solid #6e4a31; }
+.batch time { font: 800 17px/1 var(--disp); }
+.batch b { display: block; font-weight: 700; font-size: 18px; }
+.batch small { color: #e5cdb6; font-size: 14px; }
+.state { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #6e4a31; }
+.batch.hotnow .state { background: var(--crust); }
+.batch.soon .state { background: var(--wheat); color: var(--rye); }
+.batch.done { opacity: .55; }
+.batch button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--wheat); background: transparent; color: var(--wheat); font: 700 15px/1 var(--sans); cursor: pointer; }
+.batch button:hover, .batch button.on { background: var(--wheat); color: var(--rye); }
+.batch.done button { visibility: hidden; }
+.oven-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.oven-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; }
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 50; transform: translate(-50%, 160%); width: min(460px, calc(100% - 32px)); background: var(--wheat); color: var(--rye); border: 3px solid var(--rye); border-radius: 18px; padding: 16px 18px; transition: transform .4s cubic-bezier(.3,1.3,.5,1); }
+.toast.show { transform: translate(-50%, 0); }
+
+.menu-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+.prices { list-style: none; margin: 0; padding: 0; }
+.prices li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 2px dotted #d7c3b2; font-size: 18px; }
+.prices li span:last-child { font-weight: 700; white-space: nowrap; }
+.menu-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 28px; border: 3px solid var(--rye); }
+.empty { border: 3px dashed #d7c3b2; border-radius: 22px; padding: 22px; margin-top: 22px; }
+.empty b { display: block; font: 800 18px/1.3 var(--disp); }
+
+footer { background: var(--sky); padding: 56px 0 40px; border-top: 3px solid var(--rye); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+footer h3 { font: 800 19px/1 var(--disp); margin: 0 0 10px; }
+footer p { margin: 0 0 6px; }
+.map { min-height: 180px; border: 3px dashed var(--rye); border-radius: 22px; display: grid; place-items: center; text-align: center; padding: 20px; background: var(--mist); }
+.credit { margin-top: 36px; padding-top: 18px; border-top: 2px solid #84b6d8; font-size: 15px; }
+
+@media (min-width: 760px) {
+  nav { display: flex; }
+  .hero { padding: 56px 0 90px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+  .hot { left: -40px; right: auto; width: 320px; }
+  .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oven-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 56px; align-items: start; }
+  .oven-grid img { position: sticky; top: 100px; }
+  .menu-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .foot-grid { grid-template-columns: 1fr 1fr 1.4fr; }
+  section { padding: 104px 0; }
 }
-@media (max-width: 699px) { .hero .low { padding-right: 72px; } }
-@media (prefers-reduced-motion: reduce) { .js .rise-in { opacity: 1; transform: none; transition: none; } .sticky, .when .hand { transition: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="concept">Концепт-сайт від <b>Arvis</b>: такого закладу немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
-<canvas id="dots" aria-hidden="true"></canvas>
-<svg class="clock" id="clock" viewBox="0 0 64 64" aria-hidden="true">
-  <circle cx="32" cy="32" r="29" fill="#fff3d6" stroke="#2d1b0e" stroke-width="3"/>
-  <path d="M32 6v5M58 32h-5M32 58v-5M6 32h5" stroke="#2d1b0e" stroke-width="2.5"/>
-  <path class="h" id="ch" d="M32 32V18" stroke="#2d1b0e" stroke-width="4" stroke-linecap="round"/>
-  <path class="m" id="cm" d="M32 32V10" stroke="#d7263d" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="32" cy="32" r="3" fill="#2d1b0e"/>
-  <text x="32" y="46" text-anchor="middle" fill="#2d1b0e" id="ct">04:00</text>
-</svg>
-<nav class="nav"><a class="brand" href="#top">Окраєць</a><a class="btn" href="#order">Хліб на ранок</a></nav>
 
-<header class="hero" id="top" data-sec="hero" data-bg="#1f2a44" data-ink="#f7e7c4">
-  <div><span class="time pad" style="margin-left:16px">04:00 · БОРОШНО</span><h1>Окраєць</h1></div>
-  <div class="low"><p class="lead">Одна ніч пекаря: гортай — і годинник у куті піде до ранку. Борошно з крапок збереться в тісто.</p><a class="btn" href="#order">Відкласти на ранок</a></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Окраєць</a>
+    <nav aria-label="Розділи"><a href="#oven">Розклад печі</a><a href="#menu">Ціни</a><a href="#visit">Контакти</a></nav>
+    <a class="btn rye" href="#oven">Відкласти хліб</a>
+  </div>
 </header>
 
-<main>
-  <section class="knead" id="knead" data-sec="knead" data-bg="#26335a" data-ink="#f7e7c4">
-    <svg class="fold" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C80 4 140 40 200 22s120-18 200 0"/></svg>
-    <div class="pad"><span class="time">05:00 · ЗАМІС</span><h2 class="rise-in">Місимо</h2><p class="lead rise-in">Тісто розтягується і складається — кожна межа розділу тут як лінія згину.</p></div>
-  </section>
-  <section class="rise" id="rise" data-sec="rise" data-bg="#3b3f5c" data-ink="#f7e7c4">
-    <svg class="fold" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C60 40 140 4 200 22s140 18 200 0"/></svg>
-    <div class="pad"><span class="time">06:00 · ПІДЙОМ</span><h2 class="rise-in">Як ми печемо</h2><p class="lead rise-in">Тісто відпочиває і підходить. Тут буде ваша історія: закваска, мука, години.</p></div>
-  </section>
-  <section class="oven" id="oven" data-sec="oven" data-bg="#2d1b0e" data-ink="#f7e7c4">
-    <div class="stick">
-      <div class="label pad"><span class="time">07:00 · ПІЧ</span><h2>У піч</h2></div>
-      <div class="mouth" aria-hidden="true"></div>
-    </div>
-  </section>
-  <section class="menu" id="menu" data-sec="menu" data-bg="#fbe3b0" data-ink="#2d1b0e">
-    <div class="pad"><span class="time">07:40 · ГОТОВО</span><h2>З печі</h2><p class="lead">Приклад цін — справжні поставить пекарня. Торкнись хліба — посипляться крихти, затримай палець — піде пара, проведи — розламаєш.</p></div>
-    <div class="goods" id="goods">
-      <div class="item" data-obj="0"><small>01 · ХЛІБ</small><h3>Житній на заквасці</h3><p>Хрустка скоринка, кисленький м'якуш.</p><div class="row"><b>55 ₴</b><button class="add" type="button" data-g="0">Додати</button></div></div>
-      <div class="item" data-obj="1"><small>02 · ВИПІЧКА</small><h3>Круасан</h3><p>Шари масла й тіста, хрусткий зверху.</p><div class="row"><b>45 ₴</b><button class="add" type="button" data-g="2">Додати</button></div></div>
-      <div class="item" data-obj="2"><small>03 · ДО ЧАЮ</small><h3>Бублик з маком</h3><p>З хрусткою спинкою.</p><div class="row"><b>25 ₴</b><button class="add" type="button" data-g="3">Додати</button></div></div>
-    </div>
-  </section>
-  <section class="order" id="order" data-sec="order" data-bg="#f7d98b" data-ink="#2d1b0e">
-    <div class="sun" aria-hidden="true"></div>
-    <div class="pad"><span class="time">08:00 · РАНОК</span><h2>Хліб на ранок</h2><p class="lead" style="margin-bottom:22px">Обираєте, що відкласти, і коли зайдете.</p></div>
-    <div class="sheet">
-      <div id="lines"></div>
-      <div class="when">
-        <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#fff3d6" stroke="#2d1b0e" stroke-width="3"/><path class="hand" id="wh" d="M42 42V24" stroke="#2d1b0e" stroke-width="5" stroke-linecap="round"/><path class="hand" id="wm" d="M42 42V12" stroke="#d7263d" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="42" r="3" fill="#2d1b0e"/></svg>
-        <div><b>Заберу завтра о</b><div class="times" id="times"></div></div>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Хліб, який ще теплий</h1>
+        <p class="lead">Печемо партіями з шостої ранку до вечора. На сайті видно, що щойно вийшло з печі, — відкладіть собі, поки не розібрали.</p>
+        <div class="cta"><a class="btn rye" href="#oven">Що зараз у печі</a><a class="btn" href="#menu">Ціни</a></div>
       </div>
-      <div class="res"><p id="res"></p><small>Приклад цін. Оплата — на місці.</small><button class="btn" type="button" id="go">Відкласти</button>
-        <p class="done" id="done" hidden>Це концепт: на справжньому сайті замовлення прийде в Telegram, і хліб чекатиме на полиці з вашим ім'ям.</p></div>
+      <div class="photo">
+        <img src="../../demo/_photos/bakery/bread-basket.jpg" alt="Кошик зі свіжим хлібом" fetchpriority="high">
+        <a class="hot" href="#oven" style="text-decoration:none">
+          <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="23" fill="none" stroke="#f2e2d2" stroke-width="6"/><circle id="ringArc" cx="27" cy="27" r="23" fill="none" stroke="#c8692a" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="40" transform="rotate(-90 27 27)"/></svg>
+          <span><small id="hotWhen">Щойно з печі</small><b id="hotName">Пшеничний на заквасці</b></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div><b>Щодня 7:00–20:00</b><span>Приклад розкладу</span></div>
+      <div><b>Тут буде ваша адреса</b><span>з кнопкою маршруту</span></div>
+      <div><b>Тут буде ваш номер</b><span>натискається з телефона</span></div>
+    </div>
+  </div>
+
+  <section class="oven" id="oven">
+    <div class="wrap oven-grid">
+      <div>
+        <h2>Розклад печі</h2>
+        <p class="sub">Кожна партія — у свій час. Натисніть «Відкласти», і буханець чекатиме на вас до кінця дня.</p>
+        <p class="now-line"><i></i><span id="clock">Зараз</span></p>
+        <ol class="batches" id="batches"></ol>
+      </div>
+      <img src="../../demo/_photos/desserts/croissants.jpg" alt="Круасани на деко" loading="lazy">
     </div>
   </section>
-  <section class="info" id="info" data-sec="info" data-bg="#fff3d6" data-ink="#2d1b0e">
-    <div class="pad"><h2 class="rise-in">Заходьте</h2></div>
-    <div class="trio rise-in"><div><b>Адреса</b>Тут буде ваша адреса і карта.</div><div><b>Телефон</b>Тут буде ваш номер.</div><div><b>Відгуки</b>Тут будуть відгуки ваших покупців.</div></div>
+
+  <section id="menu">
+    <div class="wrap menu-grid">
+      <div>
+        <h2>Ціни</h2>
+        <p class="sub">Приклад цін — справжні поставить пекарня.</p>
+        <ul class="prices" id="prices"></ul>
+      </div>
+      <div>
+        <img src="../../demo/_photos/bakery/bread-shelf.jpg" alt="Полиця з різним хлібом" loading="lazy">
+        <div class="empty"><b>Тут будуть відгуки ваших гостей</b>Підтягнемо їх із Google Карт — справжні, без вигадок.</div>
+      </div>
+    </div>
   </section>
 </main>
-<footer id="foot">Сайт зроблено командою&nbsp;<a href="https://arvisstudio.github.io">Arvis</a></footer>
-<a class="btn sticky" id="sticky" href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 13h-11zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Хліб на ранок</a>
 
-<script type="module">
-import { reduce, weak, calm, clamp, lerp, seg, smooth, sec, track, blendColors, reveal, createStage, run, stickyCTA, arvisCursor, haptic, setVar, S } from '../engine/arvis-scroll.js';
-const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-track(); reveal('.rise-in');
-stickyCTA($('#sticky'), $('#top'), $('#order'));
-arvisCursor($('#foot'));
+<footer id="visit">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Години</h3><p>Щодня 7:00–20:00</p><p style="font-size:14px">Приклад розкладу</p></div>
+      <div><h3>Контакти</h3><p>Тут буде ваш номер</p><p>Тут буде ваш Instagram</p><p style="margin-top:14px"><a class="btn rye" href="#oven">Відкласти хліб</a></p></div>
+      <div class="map">Тут буде ваша адреса і карта Google</div>
+    </div>
+    <p class="credit">Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-// ---------- хліб на ранок (працює і без 3D) ----------
-const GOODS = [['Житній на заквасці', 55, 1], ['Пшеничний батон', 40, 0], ['Круасан', 45, 2], ['Бублик з маком', 25, 0], ['Чіабата', 50, 0]];
-const TIMES = ['7:00', '7:30', '8:00', '8:30', '9:00', '10:00', '11:00'];
-let tsel = 2;
-$('#lines').innerHTML = GOODS.map(([n, p], i) => `<div class="line"><b>${n}<small>${p} ₴</small></b><span class="pm"><button type="button" data-i="${i}" data-d="-1" aria-label="Менше: ${n}">−</button><output id="g${i}">0</output><button type="button" data-i="${i}" data-d="1" aria-label="Більше: ${n}">+</button></span></div>`).join('');
-$('#times').innerHTML = TIMES.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === tsel}">${t}</button>`).join('');
-$('#lines').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const g = GOODS[+b.dataset.i]; g[2] = Math.max(0, Math.min(20, g[2] + +b.dataset.d)); sum(); };
-$('#times').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tsel = +b.dataset.i; $('#times').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); sum(); };
-$('#go').onclick = () => { $('#done').hidden = false; haptic(10); };
-function sum() {
-  let t = 0, n = 0;
-  GOODS.forEach(([, p, k], i) => { t += p * k; n += k; $('#g' + i).textContent = k; });
-  $('#res').textContent = n ? `${n} шт. · ${t} ₴ · заберу завтра о ${TIMES[tsel]}` : 'Додайте щось на полицю';
-  // стрілки годинника докручуються до обраного часу
-  const [h, m] = TIMES[tsel].split(':').map(Number);
-  $('#wh').style.transform = `rotate(${(h % 12 + m / 60) * 30}deg)`; $('#wm').style.transform = `rotate(${(h * 60 + m) * 6}deg)`;
-  $('#done').hidden = true;
+<script>
+const ITEMS = [
+  ["06:30", "Багет", "хрусткий, на сухій заквасці", 35],
+  ["07:30", "Круасани", "масло 82%, листкове тісто", 45],
+  ["09:00", "Пшеничний на заквасці", "печемо 45 хвилин на камені", 65],
+  ["10:30", "Житній з насінням", "соняшник, льон, кмин", 70],
+  ["12:00", "Фокача", "оливкова олія, розмарин", 60],
+  ["13:30", "Булочки з корицею", "до кави", 40],
+  ["15:00", "Чіабата", "велика пористість", 50],
+  ["16:30", "Пшеничний на заквасці", "друга партія", 65],
+  ["18:00", "Багет", "вечірня партія", 35]
+];
+const $ = s => document.querySelector(s);
+const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+const still = /still/.test(location.search);
+const realMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const night = () => still || realMin() < 6 * 60 || realMin() >= 20 * 60;
+const nowMin = () => night() ? 9 * 60 + 20 : realMin();
+const reserved = new Set();
+function draw() {
+  const n = nowMin();
+  let hot = null, next = null;
+  $("#batches").innerHTML = ITEMS.map(([t, name, d], i) => {
+    const age = n - mins(t);
+    let cls = "", state;
+    if (age < -45) state = "о " + t;
+    else if (age < 0) { cls = "soon"; state = `у печі, вийде за ${-age} хв`; next ??= i; }
+    else if (age < 90) { cls = "hotnow"; state = age < 5 ? "щойно з печі" : `теплий, спекли ${age} хв тому`; hot = i; }
+    else if (age < 300) state = "ще є на полиці";
+    else { cls = "done"; state = "розібрали"; }
+    return `<li class="batch ${cls}"><time>${t}</time><span><b>${name}</b><small>${d}</small><br><span class="state">${state}</span></span><button type="button" data-i="${i}" class="${reserved.has(i) ? "on" : ""}" aria-label="Відкласти: ${name}, партія о ${t}">${reserved.has(i) ? "Відкладено" : "Відкласти"}</button></li>`;
+  }).join("");
+  const h = n / 60 | 0, m = n % 60;
+  $("#clock").textContent = night() ? "Зараз піч відпочиває. Ось як розклад виглядає о 9:20" : `Зараз ${h}:${String(m).padStart(2, "0")}`;
+  const pick = hot ?? next;
+  if (pick != null) {
+    const age = n - mins(ITEMS[pick][0]);
+    $("#hotName").textContent = ITEMS[pick][1];
+    $("#hotWhen").textContent = age >= 0 ? (age < 5 ? "Щойно з печі" : `З печі ${age} хв тому`) : `У печі, вийде за ${-age} хв`;
+    $("#ringArc").style.strokeDashoffset = 144.5 * Math.min(1, Math.max(0, Math.abs(age) / 90));
+  } else { $("#hotName").textContent = "Піч відпочиває до ранку"; $("#hotWhen").textContent = "Перша партія о 06:30"; }
 }
-sum();
-// «Додати» в меню: буханка стрибає в паперовий пакет на липкій кнопці
-const sticky = $('#sticky');
-$('#goods').addEventListener('click', (e) => {
-  const b = e.target.closest('.add'); if (!b) return;
-  const g = GOODS[+b.dataset.g]; g[2] = Math.min(20, g[2] + 1); sum(); haptic(8);
-  b.textContent = 'Додано ✓'; setTimeout(() => { b.textContent = 'Додати'; }, 1200);
-  if (reduce) return;
-  const from = b.getBoundingClientRect(), to = sticky.getBoundingClientRect(), f = document.createElement('i');
-  f.className = 'fly'; f.style.left = from.left + 'px'; f.style.top = from.top + 'px'; document.body.appendChild(f);
-  const dx = to.left + to.width / 2 - from.left, dy = (sticky.classList.contains('on') ? to.top : innerHeight - 40) - from.top;
-  f.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 120}px) rotate(200deg)` }, { transform: `translate(${dx}px, ${dy}px) rotate(380deg) scale(.5)`, opacity: 0.2 }],
-    { duration: 700, easing: 'cubic-bezier(.3,.6,.4,1)' }).onfinish = () => { f.remove(); sticky.classList.remove('bump'); void sticky.offsetWidth; sticky.classList.add('bump'); };
+$("#prices").innerHTML = [...new Map(ITEMS.map(i => [i[1], i])).values()].map(([, n, , p]) => `<li><span>${n}</span><span>${p} ₴</span></li>`).join("");
+let tt;
+$("#batches").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i; reserved.add(i); draw();
+  const t = $("#toast");
+  t.innerHTML = `<b>Це концепт.</b> На справжньому сайті пекарня отримає в Telegram: «Відкласти ${ITEMS[i][1].toLowerCase()} з партії о ${ITEMS[i][0]}».`;
+  t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 4500);
 });
-
-// ---------- годинник у куті: 04:00 → 08:00 разом із прокруткою ----------
-const ch = $('#ch'), cm = $('#cm'), ct = $('#ct');
-let lastMin = -1;
-const MARKS = [['hero', 240], ['knead', 300], ['rise', 360], ['oven', 420], ['menu', 460], ['order', 480], ['info', 480]];
-function clock() {
-  let mins = 240;
-  for (let i = 0; i < MARKS.length; i++) {
-    const s = sec(MARKS[i][0]); if (!s.el) continue;
-    const r = s.el.getBoundingClientRect(), into = clamp((innerHeight * 0.5 - r.top) / Math.max(1, r.height));
-    if (r.top < innerHeight * 0.5) mins = MARKS[i][1] + (i + 1 < MARKS.length ? (MARKS[i + 1][1] - MARKS[i][1]) * into : 0);
-  }
-  mins = Math.round(calm ? 480 : Math.min(480, mins));
-  if (mins === lastMin) return; lastMin = mins;
-  const h = Math.floor(mins / 60), m = mins % 60;
-  ch.style.transform = `rotate(${(h % 12 + m / 60) * 30}deg)`; cm.style.transform = `rotate(${m * 6}deg)`;
-  ct.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-}
-
-// ---------- 3D у крапках (напівтон) ----------
-let THREE = null;
-try { THREE = await import('three'); } catch (e) { /* без 3D */ }
-const stage = createStage(THREE, $('#dots'), { antialias: false });
-let bake3 = null;
-if (stage) {
-  const { renderer } = stage;
-  renderer.toneMapping = THREE.NoToneMapping;
-  renderer.localClippingEnabled = true;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 3.2, 10.6); camera.lookAt(0, 0, 0);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
-  const key = new THREE.DirectionalLight(0xffffff, 2.8); key.position.set(-5, 6, 3); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(3, 2, 10); scene.add(fill);
-  const segs = weak ? 40 : 72;
-  // тісто: та сама сітка сфери морфиться в батон (однакова кількість вершин)
-  const ballG = new THREE.SphereGeometry(1, segs, segs / 2);
-  const loafPos = ballG.attributes.position.array.slice();
-  { const v = new THREE.Vector3();
-    for (let i = 0; i < loafPos.length; i += 3) {
-      v.set(loafPos[i], loafPos[i + 1], loafPos[i + 2]);
-      const s = v.x * 1.35 + v.z * 0.9, f = s - Math.floor(s) - 0.5;
-      const cut = v.y > 0.3 ? Math.exp(-f * f / 0.004) * 0.16 * Math.min(1, (v.y - 0.3) * 3) : 0;
-      v.multiplyScalar(1 - cut); v.x *= 1.6; v.y *= 0.98; if (v.y < -0.45) v.y = -0.45 - (v.y + 0.45) * 0.2;
-      loafPos[i] = v.x; loafPos[i + 1] = v.y; loafPos[i + 2] = v.z;
-    } }
-  ballG.morphAttributes.position = [new THREE.Float32BufferAttribute(loafPos, 3)];
-  // ліва і права половини (для розламу): та сама сітка, обрізана площиною x = 0
-  const L = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), Rr = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
-  const mkMat = (pl) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, clippingPlanes: [pl], side: THREE.DoubleSide });
-  const dough = new THREE.Group(); scene.add(dough);
-  const halfL = new THREE.Mesh(ballG, mkMat(L)), halfR = new THREE.Mesh(ballG, mkMat(Rr));
-  dough.add(halfL, halfR);
-  // м'якуш на зламі — світлий еліпс (у напівтоні це дрібні крапки)
-  const crumbM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x777777, roughness: 1, side: THREE.DoubleSide });
-  const crumbL = new THREE.Mesh(new THREE.CircleGeometry(1, 40), crumbM), crumbR = crumbL.clone();
-  crumbL.rotation.y = Math.PI / 2; crumbR.rotation.y = -Math.PI / 2; crumbL.scale.set(0.92, 0.95, 1); crumbR.scale.set(0.92, 0.95, 1);
-  halfL.add(crumbL); halfR.add(crumbR); crumbL.visible = crumbR.visible = false;
-  // борошно: 420 крупинок, що злітаються в кулю тіста
-  const FN = weak ? 240 : 420, flour = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.06, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 }), FN);
-  flour.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(flour);
-  const fl = [...Array(FN)].map((_, i) => { const a = i * 2.39996, y = 1 - (i / FN) * 2, r = Math.sqrt(1 - y * y); return { s: new THREE.Vector3((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 7, (Math.random() - 0.5) * 4), t: new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r) }; });
-  // меню: круасан і бублик (батон — це саме тісто)
-  function croissantG() {
-    const U = weak ? 80 : 140, Vn = weak ? 20 : 32, pos = [], idx = [];
-    for (let i = 0; i <= U; i++) {
-      const u = i / U, a = (u - 0.5) * 2.7, R0 = 1.25, c = [Math.sin(a) * R0, -Math.cos(a) * R0 + R0 * 0.7], n = [Math.sin(a), -Math.cos(a)];
-      const r = 0.62 * Math.pow(Math.sin(Math.PI * u), 0.75) * (1 + 0.14 * Math.cos(u * Math.PI * 2 * 6.5)) + 0.04;
-      for (let j = 0; j <= Vn; j++) { const v = j / Vn * Math.PI * 2; pos.push(c[0] + r * Math.cos(v) * n[0], c[1] + r * Math.cos(v) * n[1], r * Math.sin(v) * 0.85); }
-    }
-    for (let i = 0; i < U; i++) for (let j = 0; j < Vn; j++) { const a = i * (Vn + 1) + j, b = a + Vn + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
-  }
-  const plain = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 });
-  const croissant = new THREE.Mesh(croissantG(), plain), bagel = new THREE.Mesh(new THREE.TorusGeometry(1, 0.46, segs / 3, segs), plain);
-  bagel.rotation.x = -0.45; scene.add(croissant, bagel);
-  // напівтон: рендеримо в текстуру, у кожній клітинці — кружок, радіус від яскравості; колір — від сирого тіста до скоринки (uBake)
-  const rt = new THREE.WebGLRenderTarget(64, 64);
-  const post = new THREE.ShaderMaterial({
-    uniforms: { tMap: { value: rt.texture }, uRes: { value: new THREE.Vector2(64, 64) }, uCell: { value: 8 }, uBake: { value: 0 }, uRaw: { value: new THREE.Color('#f3e6c8') }, uCrust: { value: new THREE.Color('#5a2a0e') }, uGold: { value: new THREE.Color('#e0a04a') }, uDark: { value: new THREE.Color('#2d1b0e') } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-    fragmentShader: `varying vec2 vUv; uniform sampler2D tMap; uniform float uCell, uBake; uniform vec2 uRes; uniform vec3 uRaw, uCrust, uGold, uDark;
-      void main(){
-        vec2 cell = floor(gl_FragCoord.xy / uCell), res = uRes;
-        vec4 c = texture2D(tMap, (cell + .5) * uCell / res);
-        if (c.a < .4) discard;
-        float lum = dot(c.rgb, vec3(.3, .59, .11));
-        vec2 local = fract(gl_FragCoord.xy / uCell) - .5;
-        float r = .52 * sqrt(clamp(lum, 0., 1.));
-        if (length(local) > r) discard;
-        vec3 col = mix(uRaw, mix(uCrust, uGold, smoothstep(.2, .9, lum)), uBake);   // сире тісто → скоринка (тінь темна, світло золоте)
-        gl_FragColor = vec4(col, 1.);
-        #include <colorspace_fragment>
-      }`,
-    depthTest: false, depthWrite: false, transparent: true,
-  });
-  const quad = new THREE.Scene(), qcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  quad.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post));
-  let W = 1, H = 1;
-  stage.onResize = (w, h) => {
-    camera.aspect = w / h; camera.updateProjectionMatrix(); H = Math.tan(THREE.MathUtils.degToRad(15)) * camera.position.length(); W = H * camera.aspect;
-    const rw = Math.round(w * renderer.getPixelRatio()), rh = Math.round(h * renderer.getPixelRatio());
-    rt.setSize(rw, rh); post.uniforms.uRes.value.set(rw, rh);
-  };
-  // взаємодія з хлібом: дотик — крихти, утримання — пара, провести — розлам
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  let brk = 0, brkV = 0, brkGoal = 0, down = null, holdT = 0;
-  const hit = (x, y) => { ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight * 2 - 1)); ray.setFromCamera(ndc, camera); return dough.visible && ray.intersectObjects([halfL, halfR]).length > 0; };
-  const crumbs = (x, y) => { if (reduce) return; for (let i = 0; i < 10; i++) { const c = document.createElement('i'); c.className = 'crumb'; c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.setProperty('--dx', `${(Math.random() - 0.5) * 80}px`); document.body.appendChild(c); setTimeout(() => c.remove(), 850); } };
-  const steam = (x, y) => { if (reduce) return; const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 60 90'); s.setAttribute('class', 'steam'); s.innerHTML = '<path d="M20 90c-10-20 10-30 0-50s10-30 0-40"/><path d="M40 90c10-20-10-30 0-50s-10-30 0-40"/>'; s.style.left = x + 'px'; s.style.top = y + 'px'; document.body.appendChild(s); setTimeout(() => s.remove(), 1450); };
-  addEventListener('pointerdown', (e) => { if (hit(e.clientX, e.clientY)) { down = { x: e.clientX, y: e.clientY, t: performance.now() }; holdT = 0; } }, { passive: true });
-  addEventListener('pointermove', (e) => { if (down && Math.abs(e.clientX - down.x) > 60) { brkGoal = brkGoal ? 0 : 1; down = null; haptic(12); } }, { passive: true });
-  addEventListener('pointerup', (e) => { if (down && performance.now() - down.t < 300) crumbs(e.clientX, e.clientY); down = null; }, { passive: true });
-  addEventListener('pointercancel', () => { down = null; }, { passive: true });
-  const items = $$('.item'), ovenEl = $('#oven'), fm = new THREE.Matrix4(), fv = new THREE.Vector3();
-  let sObj = 0;
-  bake3 = (dt, t) => {
-    const step = dt || 0.016, phone = innerWidth < 700;
-    const hero = sec('hero'), knead = sec('knead'), rise = sec('rise'), oven = sec('oven'), menu = sec('menu');
-    // утримання пальця на хлібі — пара
-    if (down) { holdT += step; if (holdT > 0.45) { steam(down.x, down.y); holdT = -0.6; } }
-    // фази ночі
-    const gather = calm ? 1 : smooth(0.0, 0.7, clamp(scrollY / Math.max(1, hero.el.offsetHeight) + 0.15));   // борошно → куля
-    const kneadW = calm ? 0 : Math.sin(knead.c * Math.PI * 3) * smooth(0, 0.2, knead.raw) * (1 - smooth(0.8, 1, knead.c));
-    const proof = smooth(0.1, 0.8, rise.c);             // підйом 1 → 1,4 і куля → батон
-    const into = smooth(0.25, 0.7, oven.c);             // заходить у піч
-    const zoom = smooth(0.35, 0.85, oven.c);            // камера крізь зів
-    setVar(ovenEl, '--z', (calm ? 0 : zoom).toFixed(3));
-    const baked = smooth(0.0, 0.3, menu.raw);
-    post.uniforms.uBake.value = calm ? 1 : Math.max(smooth(0.5, 0.65, S.p), baked);
-    // клітинка растру: грубо вночі, дрібніше, коли хліб готовий
-    const cell = Math.round(lerp(weak ? 11 : 10, phone ? 5 : 6, Math.max(baked, smooth(0.4, 0.62, S.p))));
-    post.uniforms.uCell.value = cell * renderer.getPixelRatio();
-    const sc = phone ? Math.min(0.95, W / 2.4) : Math.min(1.35, H / 2.8);
-    // яка річ у меню ближче до центру екрана
-    let target = 0, best = 1e9;
-    items.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < best) { best = d; target = i; } });
-    const inMenu = menu.raw > 0.08 && menu.raw < 0.92;
-    sObj = calm ? target : lerp(sObj, inMenu ? target : 0, Math.min(1, step * 4));
-    // тісто/батон
-    const showDough = gather > 0.95 && (!inMenu || sObj < 0.5) && (zoom < 0.98 || inMenu);
-    halfL.morphTargetInfluences[0] = halfR.morphTargetInfluences[0] = inMenu ? 1 : proof;
-    const squash = 1 + kneadW * 0.35;
-    let dx = phone ? 0.05 * W : 0.4 * W, dy = phone ? 0.02 * H : -0.12 * H, ds = sc * (0.75 + proof * 0.4) * (1 + into * 0.15);
-    if (into > 0) { dx = lerp(dx, 0, into); dy = lerp(dy, -0.12 * H, into); }
-    if (inMenu) { dx = phone ? 0 : 0.42 * W; dy = phone ? 0.18 * H : -0.05 * H; ds = sc; }
-    dough.visible = showDough;
-    dough.position.set(dx, dy, 0); dough.scale.set(ds * squash, ds / squash, ds * (inMenu ? 1 : 1 / Math.sqrt(squash)));
-    dough.rotation.set(0.08, 0.55 + (calm ? 0 : t * 0.25 + scrollY * 0.0015), kneadW * 0.3);
-    // розлам: дві половини розходяться пружиною (0,3 с)
-    brkV += ((brkGoal - brk) * 260 - brkV * 22) * step; brk += brkV * step; if (calm) brk = brkGoal;
-    halfL.position.x = -brk * 0.45; halfR.position.x = brk * 0.45; halfL.rotation.z = brk * 0.15; halfR.rotation.z = -brk * 0.15;
-    crumbL.visible = crumbR.visible = brk > 0.03;
-    // борошно злітається
-    flour.visible = gather < 0.99 && !calm;
-    if (flour.visible) {
-      fl.forEach((f, i) => { const k = smooth(0, 1, clamp(gather * 1.3 - (i % 30) / 100)); fv.copy(f.t).multiplyScalar(0.75); fv.lerpVectors(f.s, fv, k).multiplyScalar(sc); fm.makeTranslation(fv.x + dx, fv.y + dy, fv.z); flour.setMatrixAt(i, fm); });
-      flour.instanceMatrix.needsUpdate = true;
-    }
-    // круасан і бублик у меню
-    [croissant, bagel].forEach((o, k) => { const d = (k + 1) - sObj, vis = inMenu ? Math.max(0, 1 - Math.abs(d)) : 0;
-      o.visible = vis > 0.02; o.scale.setScalar(sc * [1.3, 1.15][k] * (0.25 + 0.75 * vis));
-      o.position.set((phone ? 0 : 0.42 * W) + d * W * 0.9, (phone ? 0.18 * H : -0.05 * H) - Math.abs(d) * 0.5, 0);
-      o.rotation.y = 0.55 + (calm ? 0 : t * 0.35) + d * 1.5; if (k === 1) o.rotation.z = calm ? 0 : t * 0.4; });
-    const any = dough.visible || flour.visible || croissant.visible || bagel.visible;
-    stage.show(any);
-    if (!any) return;
-    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
-    renderer.setRenderTarget(null); renderer.clear(); renderer.render(quad, qcam);
-  };
-}
-
-run((dt, t) => {
-  blendColors();
-  clock();
-  setVar($('#order'), '--c', (calm ? 1 : sec('order').c).toFixed(3));
-  if (bake3) bake3(dt, t);
-});
+draw(); setInterval(draw, 60000);
 </script>
 </body>
 </html>

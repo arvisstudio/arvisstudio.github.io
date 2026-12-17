@@ -5,354 +5,240 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Темп — фітнес-клуб (концепт від Arvis)</title>
-<meta name="description" content="Концепт сайту фітнес-клубу від Arvis: одне тренування — розминка, сила, кардіо, відновлення. Лінія пульсу йде через увесь сайт, гиря гойдається від швидкості прокрутки, спідометр рахує твій темп.">
-<meta name="theme-color" content="#ff5a3c">
+<meta name="description" content="Концепт сайту фітнес-клубу від Arvis: розклад на тиждень із вільними місцями — обери заняття й займи місце за один дотик.">
+<meta name="theme-color" content="#ff6a13">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Темп — концепт сайту фітнес-клубу від Arvis">
-<meta property="og:description" content="Гортай швидше — пульс росте, гиря розгойдується. Розженись до 180 — і вона зробить повний оберт.">
+<meta property="og:description" content="Розклад, вільні місця й запис на заняття — з телефона, за один дотик.">
 <meta property="og:url" content="https://arvisstudio.github.io/portfolio/fitnes-temp/">
 <meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/fitnes-temp-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap">
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }</script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="../engine/arvis-scroll.js">
-<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,600;1,800;1,900&display=swap">
 <style>
-:root { --coral: #ff5a3c; --ink0: #12141a; --cream: #fff6ea; --sun: #ffcf3f; --calm: #bfe3d8;
-  --bg: #ff5a3c; --ink: #12141a;
-  --disp: "Dela Gothic One", "Arial Black", sans-serif; --sans: "Rubik", system-ui, sans-serif; }
+:root { --orange: #ff6a13; --ink: #1d1b20; --lilac: #cbbcff; --chalk: #f3f1ee; --white: #fff;
+  --f: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
-body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--chalk); color: var(--ink); font: 400 17px/1.55 var(--f); }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.concept { position: relative; z-index: 7; background: var(--ink0); color: var(--cream); font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
-.concept a { color: var(--sun); font-weight: 700; }
-#bell { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-header, main, section, footer { position: relative; }
-section > *, header > * { position: relative; z-index: 2; }
-.nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; z-index: 4; }
-.brand { font: 400 26px/1 var(--disp); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border: 3px solid var(--ink0); background: var(--ink0); color: var(--cream); font: 700 17px/1 var(--sans); text-decoration: none; cursor: pointer; position: relative; }
-.nav .btn { background: transparent; color: var(--ink); border-color: currentColor; min-height: 44px; padding: 0 16px; font-size: 15px; }
-.pad { padding: 0 16px; }
-h2 { font: 400 clamp(44px, 10vw, 128px)/.95 var(--disp); margin: 0; letter-spacing: -.02em; }
-.ecg-u { display: block; width: min(420px, 80vw); height: 26px; margin: 6px 0 14px; }
-.ecg-u path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--c, 0) * 2); }
-.lead { margin: 0; max-width: 30ch; font: 600 clamp(18px, 2.1vw, 23px)/1.35 var(--sans); }
-/* інтервальний таймер: номер розділу 3-2-1 */
-.num { position: absolute; right: 12px; top: 8vh; z-index: 1; font: 400 clamp(120px, 34vw, 380px)/1 var(--disp); color: transparent; -webkit-text-stroke: 3px currentColor; opacity: .35; transform: scale(calc(1.25 - var(--c, 0) * .35)); transform-origin: right top; pointer-events: none; }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.concept { background: var(--ink); color: #fff; font-size: 14px; line-height: 1.4; text-align: center; padding: 8px 16px; }
+.concept a { color: var(--lilac); font-weight: 600; }
+.it { font-style: italic; font-weight: 900; letter-spacing: -.02em; }
 
-/* рядки великих слів зі слідом */
-.rail { position: relative; z-index: 0; overflow: hidden; overflow: clip; white-space: nowrap; height: clamp(84px, 23vw, 280px); }
-.rail .w { position: absolute; left: 0; top: 0; font: 400 clamp(76px, 21vw, 260px)/1.05 var(--disp); letter-spacing: -.02em; will-change: transform; }
-.rail .w.ghost { color: transparent; -webkit-text-stroke: 2px currentColor; }
+header { background: var(--orange); position: sticky; top: 0; z-index: 20; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.logo { font: italic 900 28px/1 var(--f); text-decoration: none; letter-spacing: -.02em; }
+nav { display: none; gap: 26px; font-weight: 600; }
+nav a { text-decoration: none; } nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 14px; font: 600 17px/1 var(--f); text-decoration: none; cursor: pointer; transition: transform .15s; }
+.btn:active { transform: scale(.96); }
+.btn.ink { background: var(--ink); color: var(--white); }
+.btn.white { background: var(--white); color: var(--ink); }
+.btn.lilac { background: var(--lilac); color: var(--ink); }
+.bar .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
 
-/* 1. перший екран + спідометр темпу прокрутки */
-.hero { min-height: calc(100svh - 38px); display: grid; align-content: space-between; padding-bottom: 26px; }
-.speedo { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; padding: 0 16px; margin-top: 10px; }
-.speedo svg { width: 120px; height: 70px; }
-.speedo .needle { transform-origin: 60px 62px; transition: transform .15s linear; }
-.speedo b { font: 400 30px/1 var(--disp); display: block; }
-.speedo small { font-weight: 600; font-size: 15px; }
-.speedo.hot b { color: var(--cream); background: var(--ink0); padding: 4px 8px; display: inline-block; }
-.hero .low { display: grid; gap: 14px; justify-items: start; padding: 0 16px; }
+.hero { background: var(--orange); padding: 22px 0 0; overflow: hidden; }
+.big { font: italic 900 clamp(90px, 28vw, 330px)/.8 var(--f); letter-spacing: -.05em; margin: 0 0 0 -.04em; color: var(--ink); white-space: nowrap; }
+.js .big span { display: inline-block; animation: run .8s cubic-bezier(.2,.9,.3,1.2) both; }
+.js .big span:nth-child(2) { animation-delay: .07s; } .js .big span:nth-child(3) { animation-delay: .14s; } .js .big span:nth-child(4) { animation-delay: .21s; }
+@keyframes run { from { transform: translateX(60vw) skewX(-20deg); opacity: 0; } }
+.hero-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px 0 40px; }
+h1 { font: 600 clamp(26px, 6.4vw, 40px)/1.15 var(--f); margin: 0 0 12px; max-width: 15em; }
+.hero-row p { margin: 0 0 18px; max-width: 28em; font-size: 18px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.next { background: var(--ink); color: var(--white); border-radius: 22px; padding: 18px 20px; }
+.next small { color: var(--lilac); font-weight: 600; }
+.next b { display: block; font: italic 900 30px/1.05 var(--f); margin: 4px 0; }
 
-/* розділи тренування: кожен відкривається дугою від гирі */
-.stage { padding: 16vh 0 14vh; min-height: 110vh; clip-path: circle(calc(var(--r, 1) * 230vmax) at 70% 100%); }
-.stage.cardio { clip-path: none; }
-.strength { background: var(--ink0); color: var(--cream); }
-.zl { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 0; max-width: 560px; border-top: 2px solid currentColor; }
-.zl li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; padding: 16px 0; border-bottom: 2px solid currentColor; }
-.zl b { font: 400 20px/1.2 var(--disp); display: block; } .zl span { font: 400 26px/1 var(--disp); color: var(--sun); }
-/* 3. кардіо: розклад їде вбік, як стрічка доріжки */
-.cardio { height: 260vh; padding: 0; min-height: 0; }
-.cardio .stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; display: grid; align-content: center; gap: 18px; padding: 0 0 0; }
-.belt { display: flex; gap: 12px; padding: 0 16px; will-change: transform; }
-.day { flex: 0 0 auto; width: 210px; background: var(--cream); color: var(--ink0); border: 3px solid var(--ink0); padding: 14px; }
-.day b { display: block; font: 400 22px/1 var(--disp); margin-bottom: 8px; }
-.day li { list-style: none; padding: 6px 0; border-top: 1px solid #12141a33; font-weight: 600; }
-.day ul { margin: 0; padding: 0; }
-.track { height: 14px; margin: 0 16px; background: repeating-linear-gradient(90deg, var(--ink0) 0 18px, transparent 18px 30px); background-position-x: var(--bx, 0); border-top: 3px solid var(--ink0); border-bottom: 3px solid var(--ink0); }
-.recover { background: var(--calm); color: var(--ink0); }
-/* 5. підбір абонемента: пульс заспокоюється */
-.plan { padding: 14vh 0 12vh; background: var(--cream); color: var(--ink0); }
-.calc { display: grid; gap: 20px; max-width: 820px; margin: 20px 16px 0; }
-.calc h3 { margin: 0 0 10px; font: 700 15px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .08em; }
-.seg { display: flex; flex-wrap: wrap; gap: 8px; }
-.seg button { min-height: 48px; padding: 0 16px; border: 3px solid var(--ink0); background: transparent; color: var(--ink0); font: 700 16px/1 var(--sans); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--ink0); color: var(--sun); }
-.days { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; align-items: center; }
-.days input { width: 100%; min-height: 44px; accent-color: var(--coral); }
-.days svg { width: 110px; height: 40px; }
-.days svg path { fill: none; stroke: var(--coral); stroke-width: 3; }
-/* перемикач тренера — «блин на грифі» */
-.bar { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; font-weight: 700; background: none; border: 0; color: inherit; font: 700 16px/1 var(--sans); padding: 0; }
-.bar i { position: relative; width: 84px; height: 10px; background: #9aa0a6; border-radius: 4px; display: inline-block; }
-.bar i::after { content: ""; position: absolute; top: -15px; left: 0; width: 18px; height: 40px; background: var(--ink0); border-radius: 4px; transition: left .4s cubic-bezier(.3, 1.8, .5, 1); }
-.bar[aria-pressed="true"] i::after { left: 66px; background: var(--coral); }
-.out { background: var(--ink0); color: var(--cream); padding: 20px; display: grid; gap: 14px; cursor: pointer; }
-.out .name { font: 400 clamp(24px, 3.4vw, 36px)/1.1 var(--disp); color: var(--sun); }
-.nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.nums div { border: 2px solid var(--cream); padding: 10px 12px; white-space: nowrap; }
-.nums small { display: block; font-size: 14px; opacity: .85; white-space: normal; line-height: 1.25; margin-bottom: 4px; }
-.odo { display: inline-flex; font: 400 clamp(30px, 6vw, 58px)/1 var(--disp); height: 1em; overflow: hidden; vertical-align: bottom; }
-.odo i { display: block; font-style: normal; height: 1em; overflow: hidden; }
-.odo i span { display: block; transition: transform .9s cubic-bezier(.2, .9, .25, 1.15); }
-.odo i span b { display: block; height: 1em; font-weight: 400; }
-.unit { font: 700 18px/1 var(--sans); margin-left: 6px; }
-.fine { font-size: 14px; opacity: .8; margin: 0; }
-#go { justify-self: start; background: var(--coral); border-color: var(--coral); color: var(--ink0); }
-#go em { font-style: normal; background: var(--ink0); color: var(--sun); padding: 2px 6px; font-size: 14px; }
-.rep { position: absolute; right: 10px; top: -6px; font: 400 20px/1 var(--disp); color: var(--ink0); pointer-events: none; animation: rep .7s ease-out forwards; }
-@keyframes rep { to { transform: translateY(-34px); opacity: 0; } }
-.done { margin: 0; background: var(--sun); color: var(--ink0); padding: 12px 14px; font-weight: 600; }
-.info { padding: 12vh 0 14vh; }
-.cols { display: grid; border-top: 3px solid currentColor; max-width: 900px; margin: 0 16px; }
-.cols div { padding: 16px 0; border-bottom: 3px solid currentColor; }
-.cols b { display: block; font: 400 22px/1.2 var(--disp); }
-footer { z-index: 2; background: var(--ink0); color: var(--cream); padding: 18px 16px 110px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; }
-/* пульс через увесь сайт: смуга над липкою кнопкою */
-#ecg { position: fixed; z-index: 4; left: 0; right: 0; bottom: 74px; height: 44px; width: 100%; pointer-events: none; }
-#ecg path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
-.sticky { position: fixed; z-index: 5; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translate(-50%, 160%); transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); box-shadow: 4px 4px 0 var(--sun); }
-.sticky.on { transform: translate(-50%, 0); }
-.sticky svg { width: 22px; height: 22px; }
-@media (min-width: 900px) {
-  .nav, .pad, .speedo, .hero .low, .belt { padding-left: 56px; padding-right: 56px; }
-  .calc, .cols { margin-left: 56px; margin-right: 56px; }
-  .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .track { margin: 0 56px; }
-  .day { width: 260px; }
-  footer { padding-left: 56px; padding-bottom: 110px; }
+.facts { background: var(--ink); color: var(--white); padding: 22px 0; }
+.facts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.facts b { display: block; font-weight: 600; font-size: 18px; color: var(--lilac); }
+.facts span { color: #b9b4bf; font-size: 15px; }
+
+section { padding: 72px 0; }
+h2 { font: italic 900 clamp(44px, 12vw, 92px)/.92 var(--f); margin: 0 0 14px; letter-spacing: -.03em; }
+.sub { margin: 0 0 26px; max-width: 34em; }
+
+.days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+.day { flex: none; min-width: 58px; min-height: 64px; border-radius: 14px; border: 2px solid var(--ink); background: var(--white); font: 600 15px/1.2 var(--f); cursor: pointer; color: var(--ink); }
+.day b { display: block; font-size: 20px; }
+.day[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.types { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.type { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--white); font: 600 15px/1 var(--f); cursor: pointer; color: var(--ink); }
+.type[aria-pressed="true"] { background: var(--orange); }
+.cls { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; background: var(--white); border-radius: 20px; padding: 16px; margin-bottom: 10px; align-items: center; }
+.cls time { font: italic 900 22px/1 var(--f); grid-row: span 2; align-self: start; padding-top: 2px; }
+.cls h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.cls .meta { font-size: 14px; color: #625d68; }
+.cls .foot { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.spots { flex: 1 1 140px; }
+.spots .track { height: 8px; border-radius: 99px; background: var(--chalk); overflow: hidden; }
+.spots .fill { height: 100%; background: var(--ink); border-radius: 99px; transition: width .4s; }
+.spots small { font-size: 14px; }
+.cls.full .fill { background: #b9b4bf; }
+.join { min-height: 44px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--ink); background: var(--white); font: 600 15px/1 var(--f); cursor: pointer; color: var(--ink); }
+.join.on { background: var(--orange); border-color: var(--orange); }
+.join:disabled { opacity: .45; cursor: not-allowed; }
+.mine { margin: 18px 0 0; font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 50; transform: translate(-50%, 160%); width: min(460px, calc(100% - 32px)); background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 18px; transition: transform .4s cubic-bezier(.3,1.3,.5,1); }
+.toast.show { transform: translate(-50%, 0); }
+
+.plans { background: var(--lilac); }
+.plan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.plan { background: var(--white); border-radius: 22px; padding: 22px; }
+.plan.main { background: var(--ink); color: var(--white); }
+.plan h3 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+.plan .price { font: italic 900 46px/1 var(--f); margin: 8px 0; }
+.plan p { margin: 0; }
+.note { font-size: 15px; margin: 16px 0 0; }
+.empty { border: 2px dashed var(--ink); border-radius: 22px; padding: 22px; margin-top: 26px; }
+.empty b { display: block; font-size: 19px; font-weight: 600; }
+
+footer { background: var(--ink); color: var(--white); padding: 56px 0 40px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+footer h3 { font: italic 900 24px/1 var(--f); margin: 0 0 10px; color: var(--orange); }
+footer p { margin: 0 0 6px; color: #dcd8e0; }
+.map { min-height: 180px; border: 2px dashed #57525c; border-radius: 22px; display: grid; place-items: center; text-align: center; padding: 20px; color: #b9b4bf; }
+.credit { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a363f; font-size: 15px; color: #b9b4bf; }
+
+@media (min-width: 760px) {
+  nav { display: flex; }
+  .hero-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 48px; align-items: end; padding-bottom: 56px; }
+  .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cls { grid-template-columns: 80px minmax(0, 1fr) minmax(0, 220px) auto; padding: 18px 22px; }
+  .cls time { grid-row: auto; padding: 0; }
+  .cls .foot { display: contents; }
+  .spots { margin: 0; }
+  .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot-grid { grid-template-columns: 1fr 1fr 1.4fr; }
+  section { padding: 100px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .sticky, .bar i::after, .odo i span, .speedo .needle { transition: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="concept">Концепт-сайт від <b>Arvis</b>: такого закладу немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
-<canvas id="bell" aria-hidden="true"></canvas>
-<svg id="ecg" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"><path id="ecgp"/></svg>
-<nav class="nav"><a class="brand" href="#top">ТЕМП</a><a class="btn" href="#plan">Підібрати абонемент</a></nav>
 
-<header class="hero" id="top" data-sec="hero" data-bg="#ff5a3c" data-ink="#12141a">
-  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Темп — фітнес-клуб</h1>
-  <div>
-    <div class="rail" data-dir="-1" data-text="ТЕМП ТЕМП ТЕМП ТЕМП " aria-hidden="true"></div>
-    <div class="speedo" id="speedo"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62a50 50 0 0 1 100 0" fill="none" stroke="#12141a" stroke-width="8"/><path d="M85 19a50 50 0 0 1 25 43" fill="none" stroke="#fff6ea" stroke-width="8"/><path class="needle" id="needle" d="M60 62 22 52" stroke="#12141a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="62" r="6" fill="#12141a"/></svg>
-      <div><b id="bpm">60 bpm</b><small id="tempoTxt">Темп твоєї прокрутки. Розженись до 180!</small></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">ТЕМП</a>
+    <nav aria-label="Розділи"><a href="#timetable">Розклад</a><a href="#plans">Абонементи</a><a href="#visit">Контакти</a></nav>
+    <a class="btn ink" href="#timetable">Записатися</a>
   </div>
-  <div class="low"><p class="lead">Одне тренування від розминки до відновлення. Гортай швидше — пульс росте, гиря розгойдується.</p><a class="btn" href="#plan">Підібрати абонемент</a></div>
 </header>
 
-<main>
-  <section class="stage warm" id="warm" data-sec="warm" data-bg="#ffcf3f" data-ink="#12141a">
-    <span class="num" aria-hidden="true">3</span>
-    <div class="pad"><h2>Розминка</h2><svg class="ecg-u" viewBox="0 0 420 26" aria-hidden="true"><path pathLength="1" d="M0 16h120l10-12 10 22 10-14 8 4h262"/></svg><p class="lead">Суглоби, легке кардіо, розтяжка — 10 хвилин, щоб тіло встигло прокинутись.</p></div>
-  </section>
-  <section class="stage strength" id="strength" data-sec="strength" data-bg="#12141a" data-ink="#fff6ea">
-    <span class="num" aria-hidden="true">2</span>
-    <div class="rail" data-dir="1" data-text="СИЛА · ГИРІ · ШТАНГА · " aria-hidden="true"></div>
-    <div class="pad"><h2>Сила</h2><svg class="ecg-u" viewBox="0 0 420 26" aria-hidden="true"><path pathLength="1" d="M0 16h100l10-14 12 24 10-16 8 6h280"/></svg>
-      <ul class="zl"><li><span>01</span><div><b>Вільні ваги</b>Штанги, гантелі, гирі.</div></li><li><span>02</span><div><b>Тренажери</b>Для новачків — з підказками.</div></li><li><span>03</span><div><b>Функціональні</b>Канати, ящики, слайдери.</div></li></ul></div>
-  </section>
-  <section class="stage cardio" id="cardio" data-sec="cardio" data-bg="#ff5a3c" data-ink="#12141a">
-    <div class="stick">
-      <span class="num" aria-hidden="true" style="top:2vh">1</span>
-      <div class="pad"><h2>Кардіо</h2><svg class="ecg-u" viewBox="0 0 420 26" aria-hidden="true"><path pathLength="1" d="M0 16h80l10-14 10 24 10-18 8 8h302"/></svg><p class="lead">Розклад їде, як стрічка доріжки. Приклад розкладу.</p></div>
-      <div class="belt" id="belt"></div>
-      <div class="track" id="track" aria-hidden="true"></div>
-    </div>
-  </section>
-  <section class="stage recover" id="recover" data-sec="recover" data-bg="#bfe3d8" data-ink="#12141a">
-    <span class="num" aria-hidden="true">0</span>
-    <div class="pad"><h2>Відновлення</h2><svg class="ecg-u" viewBox="0 0 420 26" aria-hidden="true"><path pathLength="1" d="M0 16h160l6-6 6 10 6-6h242"/></svg><p class="lead">Тут усе сповільнюється: розтяжка, дихання, сауна. Тут буде опис ваших зон відпочинку.</p></div>
-  </section>
-  <section class="plan" id="plan" data-sec="plan" data-bg="#fff6ea" data-ink="#12141a">
-    <div class="pad"><h2>Ваш абонемент</h2><svg class="ecg-u" viewBox="0 0 420 26" aria-hidden="true"><path pathLength="1" d="M0 16h420"/></svg><p class="lead">Пульс заспокоюється — обирайте без поспіху.</p></div>
-    <div class="calc">
-      <div><h3>Мета</h3><div class="seg" id="goal"></div></div>
-      <div><h3>Разів на тиждень: <span id="dTxt">3</span></h3><div class="days"><input type="range" id="days" min="2" max="6" step="1" value="3" aria-label="Разів на тиждень"><svg viewBox="0 0 110 40" aria-hidden="true"><path id="mini"/></svg></div></div>
-      <div><h3>Коли зручно</h3><div class="seg" id="time"></div></div>
-      <div><h3>Тренер</h3><button class="bar" type="button" id="coach" aria-pressed="false"><i></i><span id="coachTxt">Сам</span></button></div>
-      <div class="out" id="out" title="Торкнись — гиря присяде">
-        <span class="name" id="name"></span>
-        <div class="nums"><div><small>Тренувань на місяць</small><span class="odo" id="o1"></span></div><div><small>Приклад ціни за місяць</small><span class="odo" id="o2"></span><span class="unit">₴</span></div></div>
-        <p class="fine">Приклад цін — справжні поставить клуб.</p>
-        <button class="btn" type="button" id="go">Хочу на пробне <em id="reps" hidden></em></button>
-        <p class="done" id="done" hidden>Це концепт: на справжньому сайті заявка прийде в Telegram, а адміністратор запросить на пробне тренування.</p>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="big" aria-hidden="true"><span>Т</span><span>Е</span><span>М</span><span>П</span></p>
+      <div class="hero-row">
+        <div>
+          <h1>Фітнес-клуб, де місце на занятті вже твоє</h1>
+          <p>Обери заняття в розкладі — і місце закріплене. Видно, скільки людей іде і скільки місць лишилось.</p>
+          <div class="cta"><a class="btn ink" href="#timetable">Розклад на тиждень</a><a class="btn white" href="#plans">Абонементи</a></div>
+        </div>
+        <a class="next" href="#timetable" style="text-decoration:none"><small id="nextWhen">Найближче заняття</small><b id="nextName">Функціональне</b><span id="nextSpots"></span></a>
       </div>
     </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div><b>Щодня 7:00–22:00</b><span>Приклад розкладу</span></div>
+      <div><b>Тут буде ваша адреса</b><span>з кнопкою маршруту</span></div>
+      <div><b>Тут буде ваш номер</b><span>натискається з телефона</span></div>
+    </div>
+  </div>
+
+  <section id="timetable">
+    <div class="wrap">
+      <h2>Розклад</h2>
+      <p class="sub">Оберіть день і натисніть «Іду» — місце ваше. Передумали — натисніть ще раз, і місце звільниться для когось іншого.</p>
+      <div class="days" id="days" role="group" aria-label="День тижня"></div>
+      <div class="types" id="types" role="group" aria-label="Тип заняття"></div>
+      <div id="list"></div>
+      <p class="mine" id="mine" aria-live="polite"></p>
+    </div>
   </section>
-  <section class="info" id="info" data-sec="info" data-bg="#ff5a3c" data-ink="#12141a">
-    <div class="pad"><h2>Де ми</h2></div>
-    <div class="cols" style="margin-top:20px"><div><b>Адреса</b>Тут буде ваша адреса і карта.</div><div><b>Телефон</b>Тут буде ваш номер.</div><div><b>Відгуки</b>Тут будуть відгуки ваших клієнтів.</div></div>
+
+  <section class="plans" id="plans">
+    <div class="wrap">
+      <h2>Абонементи</h2>
+      <p class="sub">Без вступних внесків і «акцій на сьогодні». Приклад цін — справжні поставить клуб.</p>
+      <div class="plan-grid">
+        <div class="plan"><h3>Разове</h3><div class="price">250 ₴</div><p>Спробувати будь-яке заняття.</p></div>
+        <div class="plan main"><h3>8 занять</h3><div class="price">1600 ₴</div><p>На місяць, будь-які групові заняття.</p></div>
+        <div class="plan"><h3>Безліміт</h3><div class="price">2400 ₴</div><p>Зал і всі групові заняття щодня.</p></div>
+      </div>
+      <div class="empty"><b>Тут будуть ваші тренери й відгуки</b>Фото, з чим допомагає кожен тренер, і відгуки з Google Карт — справжні, без вигадок.</div>
+    </div>
   </section>
 </main>
-<footer id="foot">Сайт зроблено командою&nbsp;<a href="https://arvisstudio.github.io">Arvis</a></footer>
-<a class="btn sticky" id="sticky" href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0h1v3H7V7z M6 10h12l1 10H5z" fill="currentColor"/></svg>Абонемент</a>
 
-<script type="module">
-import { reduce, weak, calm, clamp, lerp, seg, smooth, sec, track, blendColors, createStage, studioEnv, run, stickyCTA, arvisCursor, haptic, setVar, S } from '../engine/arvis-scroll.js';
-const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-track();
-stickyCTA($('#sticky'), $('#top'), $('#plan'));
-arvisCursor($('#foot'));
+<footer id="visit">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Години</h3><p>Щодня 7:00–22:00</p><p style="font-size:14px">Приклад розкладу</p></div>
+      <div><h3>Контакти</h3><p>Тут буде ваш номер</p><p>Тут буде ваш Instagram</p><p style="margin-top:14px"><a class="btn lilac" href="#timetable">Записатися</a></p></div>
+      <div class="map">Тут буде ваша адреса і карта Google</div>
+    </div>
+    <p class="credit">Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-// ---------- розклад-доріжка ----------
-const DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'], CL = [['Бокс', 'Розтяжка', 'Функціональне'], ['Сайкл', 'Кросфіт', 'Йога'], ['Біг-клуб', 'Бокс', 'Пілатес']];
-$('#belt').innerHTML = DAYS.map((d, i) => `<div class="day"><b>${d}</b><ul>${CL[i % 3].map((c, k) => `<li>${['8:00', '13:00', '19:00'][k]} · ${c}</li>`).join('')}</ul></div>`).join('');
-
-// ---------- слова зі слідом ----------
-const GH = weak ? 3 : 5;
-const rails = $$('.rail').map((r) => { const txt = r.dataset.text.repeat(3); r.innerHTML = [...Array(GH)].map(() => `<span class="w ghost">${txt}</span>`).join('') + `<span class="w">${txt}</span>`; return { r, dir: +r.dataset.dir, els: [...r.querySelectorAll('.w')], span: 0 }; });
-function railsFrame(slow) {
-  for (const R of rails) {
-    const rect = R.r.getBoundingClientRect(); if (rect.bottom < -50 || rect.top > innerHeight + 50) continue;
-    if (!R.span) R.span = R.els[0].offsetWidth / 3;
-    const span = R.span; let x = ((scrollY * 0.6 * R.dir) % span + span) % span - span; if (calm) x = -span * 0.1;
-    const lag = calm ? 0 : clamp(S.v * 0.09 * slow, -260, 260);
-    R.els.forEach((el, i) => {
-      if (i === GH) { el.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; return; }
-      const k = (GH - i) / GH;
-      el.style.transform = `translate3d(${(x - lag * k * R.dir * 0.8).toFixed(1)}px,0,0) skewX(${(-lag * 0.04 * R.dir).toFixed(1)}deg)`;
-      el.style.opacity = Math.abs(lag) < 2 ? 0 : (0.55 * (1 - k * 0.8)).toFixed(2);
-    });
-  }
+<script>
+const TYPES = { all: "Усі", power: "Сила", cardio: "Кардіо", mind: "Розтяжка", box: "Бокс" };
+const BASE = [
+  ["07:30", "Ранкова розминка", "mind", 45, 14], ["09:00", "Функціональне", "power", 55, 12], ["12:00", "Пілатес", "mind", 50, 10],
+  ["17:30", "Сайкл", "cardio", 45, 16], ["18:30", "Бокс для початківців", "box", 60, 12], ["19:30", "Штанга", "power", 60, 10], ["20:30", "Стретчинг", "mind", 45, 14]
+];
+const $ = s => document.querySelector(s);
+const seed = (d, i) => (d * 31 + i * 17 + 7) % 100;
+const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return d; });
+const WD = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+const classesFor = d => BASE.filter((_, i) => (i + d) % 7 !== 3).map((c, i) => { const cap = c[4]; const taken = Math.min(cap, Math.round(cap * (0.35 + seed(d, i) / 140))); return { id: `${d}-${c[0]}`, t: c[0], n: c[1], type: c[2], min: c[3], cap, taken }; });
+const st = { day: 0, type: "all", mine: new Set() };
+const isPast = (d, t) => d === 0 && (+t.slice(0, 2) * 60 + +t.slice(3)) <= new Date().getHours() * 60 + new Date().getMinutes();
+if (!classesFor(0).some(c => !isPast(0, c.t))) st.day = 1;
+$("#days").innerHTML = days.map((d, i) => `<button class="day" type="button" data-d="${i}" aria-pressed="${i === st.day}">${i === 0 ? "Сьог." : WD[d.getDay()]}<b>${d.getDate()}</b></button>`).join("");
+$("#types").innerHTML = Object.entries(TYPES).map(([k, n]) => `<button class="type" type="button" data-t="${k}" aria-pressed="${k === "all"}">${n}</button>`).join("");
+const left = c => c.cap - c.taken - (st.mine.has(c.id) ? 1 : 0);
+const word = n => n === 1 ? "місце" : n > 1 && n < 5 ? "місця" : "місць";
+function draw() {
+  const list = classesFor(st.day).filter(c => st.type === "all" || c.type === st.type);
+  $("#list").innerHTML = list.map(c => {
+    const l = left(c), on = st.mine.has(c.id), past = isPast(st.day, c.t);
+    const used = c.cap - l;
+    return `<div class="cls ${l <= 0 && !on ? "full" : ""}"><time>${c.t}</time><div><h3>${c.n}</h3><span class="meta">${TYPES[c.type]}, ${c.min} хв</span></div>
+      <div class="foot"><div class="spots"><div class="track"><div class="fill" style="width:${used / c.cap * 100}%"></div></div><small>${past ? "вже почалось" : l > 0 ? `лишилось ${l} ${word(l)} з ${c.cap}` : "місць немає"}</small></div>
+      <button class="join ${on ? "on" : ""}" type="button" data-id="${c.id}" ${(!on && l <= 0) || past ? "disabled" : ""} aria-pressed="${on}">${on ? "Іду ✓" : "Іду"}</button></div></div>`;
+  }).join("") || `<p>У цей день таких занять немає — оберіть інший день або «Усі».</p>`;
+  $("#mine").textContent = st.mine.size ? `Ви записані на заняття: ${st.mine.size}.` : "";
+  const up = classesFor(0).find(c => !isPast(0, c.t)) || classesFor(1)[0];
+  $("#nextName").textContent = up.n;
+  $("#nextWhen").textContent = (classesFor(0).find(c => !isPast(0, c.t)) ? "Сьогодні о " : "Завтра о ") + up.t;
+  $("#nextSpots").textContent = `лишилось ${up.cap - up.taken} ${word(up.cap - up.taken)}`;
 }
-
-// ---------- підбір абонемента ----------
-const GOAL = [['Схуднути', 'Кардіо'], ['Сила', 'Силовий'], ['Витривалість', 'Функціональний'], ['Просто рух', 'Вільний']];
-const TIME = [['Ранок', 0.85, 'ранковий'], ['День', 0.75, 'денний'], ['Вечір', 1, 'вечірній']];
-const st = { goal: 0, time: 2, days: 3, coach: false };
-const seg2 = (id, list, key) => { const box = $(id); box.innerHTML = list.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${st[key] === i}">${x[0]}</button>`).join('');
-  box.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; st[key] = +b.dataset.i; box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); calc(); }; };
-seg2('#goal', GOAL, 'goal'); seg2('#time', TIME, 'time');
-const daysEl = $('#days');
-daysEl.addEventListener('input', () => { st.days = +daysEl.value; calc(); });
-$('#coach').onclick = (e) => { st.coach = !st.coach; e.currentTarget.setAttribute('aria-pressed', st.coach); $('#coachTxt').textContent = st.coach ? 'З тренером +1600 ₴' : 'Сам'; haptic(8); calc(); };
-function odo(el, value, digits) {
-  const s = String(value).padStart(digits, ' ');
-  if (el.children.length !== digits) el.innerHTML = [...Array(digits)].map(() => `<i><span>${[...Array(10)].map((_, d) => `<b>${d}</b>`).join('')}<b> </b></span></i>`).join('');
-  [...s].forEach((c, i) => { el.children[i].firstChild.style.transform = `translateY(${-(c === ' ' ? 10 : +c)}em)`; });
-}
-// ціна: 2 р/тиж 700, 3 — 900, 4 — 1100, 5–6 — безліміт 1300 (приклад)
-const BASE = { 2: [8, 700], 3: [12, 900], 4: [16, 1100], 5: [0, 1300], 6: [0, 1300] };
-function calc() {
-  const [visits, base] = BASE[st.days];
-  const price = Math.round((base * TIME[st.time][1] + (st.coach ? 1600 : 0)) / 10) * 10;
-  $('#dTxt').textContent = st.days >= 5 ? `${st.days} (безліміт)` : st.days;
-  $('#name').textContent = `«${GOAL[st.goal][1]} ${TIME[st.time][2]}${visits ? ' ' + visits : ' безліміт'}»`;
-  odo($('#o1'), visits || 30, 2); odo($('#o2'), price, 4);
-  $('#done').hidden = true;
-}
-calc();
-let reps = 0, squat = 0;
-$('#go').onclick = (e) => { e.stopPropagation(); reps++; const r = $('#reps'); r.hidden = false; r.textContent = `×${reps}`;
-  const p = document.createElement('i'); p.className = 'rep'; p.textContent = '+1'; e.currentTarget.appendChild(p); setTimeout(() => p.remove(), 750);
-  $('#done').hidden = false; haptic(10); };
-$('#out').addEventListener('click', () => { squat = 1; haptic(6); });   // тап по картці — гиря присідає
-
-// ---------- пульс: смуга через увесь сайт ----------
-const ecg = $('#ecgp'), mini = $('#mini');
-let phase = 0;
-function beatY(x) { const f = x - Math.floor(x); return f < 0.06 ? -f * 40 : f < 0.1 ? -2.4 + (f - 0.06) * 260 : f < 0.14 ? 8 - (f - 0.1) * 300 : f < 0.18 ? -4 + (f - 0.14) * 100 : 0; }
-function drawEcg(dt, amp, rate) {
-  phase += (dt || 0) * rate;
-  let d = 'M0 22';
-  for (let x = 0; x <= 1000; x += 8) d += `L${x} ${(22 + beatY(x / 1000 * 3 - phase) * amp).toFixed(1)}`;
-  ecg.setAttribute('d', d);
-}
-function drawMini() { let d = 'M0 22'; for (let x = 0; x <= 110; x += 3) d += `L${x} ${(22 + beatY(x / 110 * st.days * 0.6) * 1.3).toFixed(1)}`; mini.setAttribute('d', d); }
-daysEl.addEventListener('input', drawMini); drawMini();
-
-// ---------- 3D-гиря ----------
-let THREE = null;
-try { THREE = await import('three'); } catch (e) { /* без 3D */ }
-const stage = createStage(THREE, $('#bell'));
-let bell3 = null;
-if (stage) {
-  const { renderer } = stage;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 0, 13);
-  scene.environment = studioEnv(THREE, renderer, 0x3a2a26, [[24, 4, '#ffffff', 5, 0, 13, 4], [4, 20, '#ffffff', 3.5, -13, 0, 4], [4, 20, '#ff5a3c', 3, 13, 0, 2], [10, 4, '#ffcf3f', 2, 0, -12, 6]]);
-  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-4, 6, 7); scene.add(key);
-  const segs = weak ? 40 : 72;
-  const pivot = new THREE.Group(); scene.add(pivot);
-  const bell = new THREE.Group(); pivot.add(bell);
-  const bodyG = new THREE.SphereGeometry(1, segs, segs / 2);
-  { const p = bodyG.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y < -0.82) p.setY(i, -0.82 - (y + 0.82) * 0.1); } bodyG.computeVertexNormals(); }
-  const iron = new THREE.MeshPhysicalMaterial({ color: 0x15161b, metalness: 0.35, roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.25 });
-  bell.add(new THREE.Mesh(bodyG, iron));
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.13, 16, 48, Math.PI * 1.12), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.18 }));
-  handle.position.y = 0.72; handle.rotation.z = -Math.PI * 0.06; bell.add(handle);
-  [-1, 1].forEach((s) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.36, 16), iron); c.position.set(s * 0.6, 0.78, 0); bell.add(c); });
-  const tc = document.createElement('canvas'); tc.width = tc.height = 256;
-  const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace;
-  const paint = () => { const g = tc.getContext('2d'); g.clearRect(0, 0, 256, 256); g.fillStyle = '#ff5a3c'; g.font = '400 150px "Dela Gothic One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('16', 128, 140); tex.needsUpdate = true; };
-  paint(); if (document.fonts) document.fonts.ready.then(paint);
-  bell.add(new THREE.Mesh(new THREE.SphereGeometry(1.006, 32, 16, Math.PI * 0.32, Math.PI * 0.36, Math.PI * 0.34, Math.PI * 0.36), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.5 })));
-  bell.position.y = -1.1;
-  let W = 1, H = 1;
-  stage.onResize = (w, h) => { camera.aspect = w / h; camera.updateProjectionMatrix(); H = Math.tan(THREE.MathUtils.degToRad(15)) * camera.position.z; W = H * camera.aspect; };
-  let ang = 0, angV = 0, prevV = 0, sq = 0, spin = 0, flip = 0;
-  bell3 = (dt, t, slow, flipGo, visible) => {
-    const step = dt || 0.016, v = calm ? 0 : clamp(S.v, -3000, 3000) / 1000 * slow;
-    const acc = (v - prevV) / step; prevV = v;
-    angV += (-ang * 18 - angV * 2.2 - acc * 0.9) * step; ang = clamp(ang + angV * step, -1.1, 1.1);
-    sq += ((Math.min(0.35, Math.abs(v) * 0.12)) - sq) * Math.min(1, step * 8);
-    // присідання від тапу по картці
-    squat = Math.max(0, squat - step * 2.4);
-    const sqz = sq + Math.sin(squat * Math.PI) * 0.3;
-    spin += step * (0.3 + Math.abs(v) * 1.5) * slow;
-    if (flipGo && flip === 0) flip = 0.0001;
-    if (flip > 0) { flip += step / 0.8; if (flip >= 1) flip = 0; }
-    // на телефоні гиря менша й біля правого краю — не закриває заголовки; у підборі — маленька в куті
-    const phone = innerWidth < 700, sc = phone ? Math.min(0.62, W / 3.3) : Math.min(1.5, H / 2.6);
-    const plan = sec('plan'), inPlan = smooth(0.0, 0.3, plan.raw), heroP = clamp(scrollY / Math.max(1, innerHeight * 0.8));
-    pivot.scale.setScalar(sc * lerp(1, phone ? 0.6 : 0.75, inPlan));
-    // телефон: гиря біля правого краю, у вільній смузі між заголовком і текстом; у формі — схована
-    const px0 = phone ? 0.84 : lerp(0.42, 0.6, heroP), py0 = phone ? lerp(-0.02, 0.18, heroP) : 0.42;
-    pivot.position.set(lerp(px0 * W, (phone ? 0.84 : 0.62) * W, inPlan), lerp(py0 * H, (phone ? 0.5 : 0.3) * H, inPlan), 0);
-    pivot.rotation.z = ang;
-    bell.rotation.set(flip > 0 ? flip * Math.PI * 2 : 0, -0.4 + spin * 0.4 + (calm ? 0 : Math.sin(t * 0.8) * 0.1), 0);
-    bell.scale.set(1 - sqz * 0.35, 1 + sq - Math.sin(squat * Math.PI) * 0.45, 1 - sqz * 0.35);
-    stage.show(visible);
-    if (visible) renderer.render(scene, camera);
-  };
-}
-
-// ---------- кадр ----------
-const needle = $('#needle'), bpmEl = $('#bpm'), tempo = $('#tempoTxt'), speedo = $('#speedo'), belt = $('#belt'), trackEl = $('#track');
-const stages = ['warm', 'strength', 'recover'].map((id) => $('#' + id));
-let bpmS = 60, hotUntil = 0, lastBpm = '';
-run((dt, t) => {
-  blendColors();
-  const rec = sec('recover'), plan = sec('plan'), cardio = sec('cardio');
-  // відновлення і підбір — усе сповільнюється
-  const slow = calm ? 0 : 1 - smooth(0.1, 0.5, rec.raw) * 0.7;
-  railsFrame(slow);
-  // темп прокрутки: 0–3000 px/с → 60–180 bpm
-  const bpm = calm ? 60 : 60 + clamp(S.speed / 3000) * 120 * slow;
-  bpmS = lerp(bpmS, bpm, 0.1);
-  const b = Math.round(bpmS) + ' bpm'; if (b !== lastBpm) { lastBpm = b; bpmEl.textContent = b; needle.style.transform = `rotate(${((bpmS - 60) / 120 * 150).toFixed(1)}deg)`; }
-  let flipGo = false;
-  if (bpmS > 176 && performance.now() > hotUntil) { hotUntil = performance.now() + 2500; flipGo = true; speedo.classList.add('hot'); tempo.textContent = 'Ти в темпі!'; haptic(20); }
-  if (hotUntil && performance.now() > hotUntil) { hotUntil = 0; speedo.classList.remove('hot'); tempo.textContent = 'Темп твоєї прокрутки. Розженись до 180!'; }
-  // розділи відкриваються дугою знизу
-  stages.forEach((el) => { const s = sec(el.id); setVar(el, '--r', (calm ? 1 : smooth(0.0, 0.32, s.raw)).toFixed(3)); });
-  // кардіо: вертикальна прокрутка рухає розклад убік (сам скрол не перехоплюємо)
-  const maxX = Math.max(0, belt.scrollWidth - innerWidth + 32), cx = calm ? 0 : -seg(cardio.raw, 0.25, 0.8) * maxX;
-  belt.style.transform = `translate3d(${cx.toFixed(1)}px,0,0)`; setVar(trackEl, '--bx', `${cx.toFixed(0)}px`);
-  // пульс: амплітуда від швидкості, у підборі — спокійний
-  const calmP = smooth(0.0, 0.4, plan.raw) * (1 - smooth(0.7, 1, plan.raw));
-  drawEcg(calm ? 0 : dt, lerp(0.6 + clamp(S.speed / 1500) * 1.6, 0.35, calmP) * slow + 0.15, lerp(1 + bpmS / 60, 0.8, calmP));
-  if (bell3) bell3(dt, t, slow || 0.3, flipGo, innerWidth < 700 ? plan.raw < 0.12 : plan.raw < 0.85);
+$("#days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b) return; st.day = +b.dataset.d; document.querySelectorAll(".day").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+$("#types").addEventListener("click", e => { const b = e.target.closest(".type"); if (!b) return; st.type = b.dataset.t; document.querySelectorAll(".type").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+let tt;
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest(".join"); if (!b) return;
+  const id = b.dataset.id, was = st.mine.has(id);
+  was ? st.mine.delete(id) : st.mine.add(id); draw();
+  const c = classesFor(+id.split("-")[0]).find(x => x.id === id);
+  const t = $("#toast");
+  t.innerHTML = was ? `Місце на «${c.n}» о ${c.t} звільнено.` : `<b>Це концепт.</b> На справжньому сайті місце на «${c.n}» о ${c.t} закріпиться за вами, а клуб нагадає в Telegram за годину.`;
+  t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 4500);
 });
+draw();
 </script>
 </body>
 </html>

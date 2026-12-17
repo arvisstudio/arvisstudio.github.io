@@ -5,440 +5,273 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Півоберта — СТО (концепт від Arvis)</title>
-<meta name="description" content="Концепт сайту СТО від Arvis: машина заїжджає зламаною, а виїжджає цілою. Колесо розбирається на деталі, кожна веде свій розділ, у калькуляторі вони збираються назад.">
-<meta name="theme-color" content="#ffcf3f">
+<meta name="description" content="Концепт сайту СТО від Arvis: натисни на машину там, де болить, — і побач орієнтовну ціну й час ремонту ще до приїзду.">
+<meta name="theme-color" content="#f5c400">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Півоберта — концепт сайту СТО від Arvis">
-<meta property="og:description" content="Колесо розбирається, камера пролітає крізь маточину, деталі ведуть розділи, а в калькуляторі збираються назад.">
+<meta property="og:description" content="Покажи на машині, що болить, — і знай ціну наперед. Запис на огляд за хвилину.">
 <meta property="og:url" content="https://arvisstudio.github.io/portfolio/sto-pivoberta/">
 <meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/sto-pivoberta-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }</script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="../engine/arvis-scroll.js">
-<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&display=swap">
 <style>
-:root { --y: #ffcf3f; --k: #12141a; --w: #fffdf5; --o: #ff5a3c; --g: #e9e4d6; --steel: #2c3e50;
-  --bg: #ffcf3f; --ink: #12141a;
-  --cond: "Oswald", "Arial Narrow", sans-serif; --sans: "IBM Plex Sans", system-ui, sans-serif; }
+:root { --yellow: #f5c400; --asphalt: #2a2c30; --asphalt2: #3a3d42; --concrete: #e7e4dc; --white: #fff; --red: #d6402a;
+  --disp: "Russo One", "Arial Black", sans-serif; --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
-body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--concrete); color: var(--asphalt); font: 400 17px/1.55 var(--sans); }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--o); outline-offset: 3px; }
-.concept { position: relative; z-index: 6; background: var(--k); color: var(--w); font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
-.concept a { color: var(--y); font-weight: 700; }
-#wheel { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-header, main, section, footer { position: relative; }
-section > *, header > * { position: relative; z-index: 2; }
-.nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 3px solid var(--k); position: relative; z-index: 4; }
-.brand { font: 700 24px/1 var(--cond); text-transform: uppercase; letter-spacing: .02em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-.brand svg { width: 26px; height: 26px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 3px solid var(--k); background: var(--k); color: var(--y);
-  font: 700 17px/1 var(--cond); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; cursor: pointer; }
-.nav .btn { min-height: 44px; padding: 0 14px; font-size: 15px; }
-h2 { font: 700 clamp(44px, 10vw, 128px)/.9 var(--cond); text-transform: uppercase; margin: 0 0 10px; }
-.lead { margin: 0; max-width: 32ch; font: 600 clamp(18px, 2vw, 22px)/1.4 var(--sans); }
-.pad { padding: 0 16px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+.concept { background: var(--asphalt); color: #fff; font-size: 14px; line-height: 1.4; text-align: center; padding: 8px 16px; }
+.concept a { color: var(--yellow); font-weight: 800; }
 
-/* 1. колесо: крути пальцем */
-.hero { min-height: calc(100svh - 110px); padding: 24px 0 28px; display: grid; align-content: space-between; touch-action: pan-y; cursor: grab; }
-h1 { font: 700 clamp(70px, 23vw, 300px)/.82 var(--cond); text-transform: uppercase; margin: 0; padding: 0 16px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0 16px; list-style: none; }
-.tags li { background: var(--k); color: var(--y); padding: 5px 10px; font: 500 15px/1.2 var(--cond); text-transform: uppercase; letter-spacing: .05em; }
-.spin-hint { margin: 10px 16px 0; display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 15px; background: var(--w); border: 2px solid var(--k); padding: 6px 10px; }
-.hero .low { padding: 0 16px; display: grid; gap: 14px; justify-items: start; }
-.hero .low p { background: var(--y); }
+header { background: var(--asphalt); color: var(--white); position: sticky; top: 0; z-index: 20; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 400 22px/1 var(--disp); text-decoration: none; }
+.logo svg { width: 30px; height: 30px; }
+nav { display: none; gap: 26px; font-weight: 600; }
+nav a { text-decoration: none; color: #c9c7c0; } nav a:hover { color: var(--yellow); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 3px solid var(--asphalt); border-radius: 10px; font: 800 17px/1 var(--sans); text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; box-shadow: 4px 4px 0 var(--asphalt); }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--asphalt); }
+.btn.dark { background: var(--asphalt); color: var(--yellow); }
+.btn.yellow { background: var(--yellow); color: var(--asphalt); }
+.btn.light { background: var(--white); color: var(--asphalt); }
+.bar .btn { min-height: 44px; padding: 0 16px; font-size: 15px; border-color: var(--yellow); box-shadow: none; }
 
-/* 2. розбирання: липка сцена, у кінці камера влітає в маточину — її край відкриває наступний розділ */
-.explode { height: 260vh; }
-.stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
-.stick h2 { position: absolute; left: 16px; right: 16px; top: 22px; font-size: clamp(34px, 7vw, 84px); }
-.hole { position: absolute; inset: 0; z-index: 3; background: var(--k); color: var(--y); clip-path: circle(calc(var(--m, 0) * 150vmax) at 50% 50%); display: grid; place-items: center; text-align: center; }
-.hole b { font: 700 clamp(28px, 7vw, 84px)/1.05 var(--cond); text-transform: uppercase; padding: 0 24px; }
+.hero { background: var(--yellow); padding: 34px 0 0; overflow: hidden; }
+h1 { font: 400 clamp(42px, 11vw, 74px)/1.02 var(--disp); margin: 0 0 18px; max-width: 11em; }
+.lead { font-size: 19px; max-width: 30em; margin: 0 0 26px; font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: end; }
+.car-wrap { position: relative; }
+.hero-sum { min-height: 50px; margin: 0 0 12px; font-weight: 800; font-size: 17px; }
+.hero-sum a { color: var(--asphalt); }
+.road { background: var(--asphalt); height: 54px; position: relative; }
+.road::after { content: ""; position: absolute; left: 0; right: 0; top: 25px; height: 5px; background: repeating-linear-gradient(90deg, var(--white) 0 46px, transparent 46px 86px); }
 
-/* 3. деталі: кожна веде свій розділ */
-.part { min-height: 105vh; padding: 14vh 0 10vh; }
-.part .head { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 0 16px; }
-.slot { width: 96px; height: 96px; border: 3px solid currentColor; display: grid; place-items: center; }
-.slot svg { width: 64px; height: 64px; opacity: var(--ico, 0); transform: scale(calc(.6 + var(--ico, 0) * .4)); }
-.part h2 { margin: 0; }
-.part ul { list-style: none; padding: 0 20px; margin: 26px 0 0; max-width: 620px; border-top: 3px solid currentColor; }
-.part li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 14px 4px 14px 0; border-bottom: 3px solid currentColor; font-weight: 600; }
-.part li b { font: 700 18px/1.2 var(--cond); white-space: nowrap; }
-.part .note { padding: 0 16px; margin: 12px 0 0; font-size: 15px; font-weight: 600; opacity: .9; }
-.part h2, .part li, .part .note { background: var(--bg); }
-.part .note { display: inline-block; margin-left: 16px; padding: 4px 6px; }
-.part ul, .part .head { position: relative; z-index: 3; }
+.facts { background: var(--asphalt); color: var(--white); padding: 4px 0 30px; }
+.facts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.facts b { display: block; font: 400 19px/1.25 var(--disp); color: var(--yellow); }
+.facts span { color: #c9c7c0; font-size: 15px; }
 
-/* 4. діагностика: жовта смуга сканера відкриває підписи «знос» */
-.diag { height: 200vh; }
-.diag .stick { display: grid; align-content: center; justify-items: center; gap: 18px; padding: 70px 16px 30px; }
-.scan { position: relative; width: min(520px, 92vw); aspect-ratio: 4 / 3; border: 3px solid currentColor; background: var(--w); overflow: hidden; }
-.scan svg.parts { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bar { position: absolute; top: 0; bottom: 0; width: 14px; left: calc(var(--s, 0) * 104% - 14px); background: var(--y); border-left: 3px solid var(--k); border-right: 3px solid var(--k); }
-.wear { position: absolute; z-index: 2; background: #12141a; color: #ffcf3f; border: 2px solid #ffcf3f; font: 700 15px/1.2 var(--cond); text-transform: uppercase; padding: 5px 8px; letter-spacing: .03em; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
-.wear.on { opacity: 1; transform: none; }
+section { padding: 72px 0; }
+h2 { font: 400 clamp(34px, 8.5vw, 62px)/1.02 var(--disp); margin: 0 0 12px; }
+.sub { margin: 0 0 28px; max-width: 34em; }
 
-/* 5. калькулятор */
-.calc { padding: 12vh 0 12vh; }
-.box { background: var(--w); color: var(--k); border: 3px solid var(--k); padding: 18px; display: grid; gap: 20px; max-width: 820px; margin: 0 16px; }
-.spot { height: 210px; background: #f3edda; border: 2px dashed var(--k); position: relative; }
-.spot small { position: absolute; left: 10px; bottom: 8px; font-size: 14px; font-weight: 600; }
-.box h3 { margin: 0 0 10px; font: 700 18px/1 var(--cond); text-transform: uppercase; letter-spacing: .04em; }
-.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 3px solid var(--k); }
-.seg button { min-height: 48px; font: 600 15px/1.15 var(--sans); border: 0; border-right: 3px solid var(--k); background: transparent; cursor: pointer; padding: 4px; color: var(--k); }
-.seg button:last-child { border-right: 0; }
-.seg button[aria-pressed="true"] { background: var(--k); color: var(--y); }
-.jobs { display: grid; gap: 6px; }
-.jobs label { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 50px; padding: 6px 10px; border: 2px solid var(--g); cursor: pointer; }
-.jobs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.bolt { width: 30px; height: 30px; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
-.jobs input:checked + .bolt { transform: rotate(90deg); }
-.jobs input:focus-visible + .bolt { outline: 3px solid var(--o); outline-offset: 2px; }
-.jobs label:has(input:checked) { border-color: var(--k); background: #fff3c7; }
-.jobs span { font-weight: 600; } .jobs em { font-style: normal; font-weight: 700; white-space: nowrap; }
-.miles { display: grid; gap: 8px; }
-.odo { display: inline-flex; gap: 2px; font: 700 30px/1 var(--cond); }
-.odo i { display: block; width: .72em; height: 1.1em; overflow: hidden; background: var(--k); color: var(--y); text-align: center; font-style: normal; }
-.odo i span { display: block; transition: transform .6s cubic-bezier(.2, .9, .25, 1.15); }
-.odo i span b { display: block; height: 1.1em; line-height: 1.1em; font-weight: 700; }
-input[type=range] { width: 100%; min-height: 44px; accent-color: var(--k); }
-.advice { margin: 0; font-weight: 600; font-size: 15px; }
-.res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; border-top: 3px solid var(--k); padding-top: 14px; }
-.res div { background: var(--y); padding: 12px; }
-.res small { display: block; font-weight: 600; font-size: 14px; }
-.res b { font: 700 clamp(28px, 4vw, 40px)/1.05 var(--cond); }
-.res .btn, .res .done, .res .fine { grid-column: 1 / -1; }
-.wrench { width: 24px; height: 24px; }
-.btn.go .wrench { animation: none; }
-.btn.go.turn .wrench { animation: turn .6s cubic-bezier(.3, 1.4, .5, 1); }
-@keyframes turn { to { transform: rotate(360deg); } }
-.shake { animation: shake .45s; }
-@keyframes shake { 20% { transform: translateX(-6px) rotate(-1deg); } 40% { transform: translateX(5px) rotate(1deg); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
-.fine { margin: 0; font-size: 14px; opacity: .8; }
-.done { margin: 0; background: #fff3c7; border: 2px solid var(--k); padding: 12px; font-weight: 600; }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
+.car { width: 100%; height: auto; display: block; overflow: visible; }
+.pin { cursor: pointer; }
+.pin circle.dot { fill: var(--white); stroke: var(--asphalt); stroke-width: 4; transition: fill .2s; }
+.pin text { font: 400 22px var(--disp); fill: var(--asphalt); pointer-events: none; }
+.pin.on circle.dot { fill: var(--red); }
+.pin.on text { fill: var(--white); }
+.pin:focus { outline: none; }
+.pin:focus-visible circle.dot { stroke: var(--red); stroke-width: 6; }
+.js .pin.on circle.dot { animation: tap .35s cubic-bezier(.3,1.8,.5,1); transform-box: fill-box; transform-origin: center; }
+@keyframes tap { 40% { transform: scale(1.35); } }
+.car-hint { font-weight: 800; margin: 0 0 6px; }
+.classes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.seg { position: relative; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 3px solid var(--asphalt); border-radius: 10px; font-weight: 800; cursor: pointer; background: var(--white); }
+.seg input:checked + label { background: var(--asphalt); color: var(--yellow); }
+.seg input:focus-visible + label { outline: 3px solid var(--red); outline-offset: 2px; }
+.works { list-style: none; margin: 0 0 18px; padding: 0; }
+.works li { border-bottom: 2px dashed #b9b5aa; }
+.works label { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; cursor: pointer; }
+.works input { position: absolute; opacity: 0; }
+.works .num { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--asphalt); display: grid; place-items: center; font: 400 16px/1 var(--disp); background: var(--white); }
+.works input:checked ~ .num { background: var(--red); color: var(--white); border-color: var(--red); }
+.works input:focus-visible ~ .num { outline: 3px solid var(--red); outline-offset: 3px; }
+.works b { display: block; font-weight: 800; }
+.works small { font-size: 14px; color: #5d5f63; }
+.works .cost { font-weight: 800; white-space: nowrap; }
+.bill { background: var(--asphalt); color: var(--white); border-radius: 18px; padding: 22px; }
+.bill .total { font: 400 clamp(30px, 8vw, 44px)/1.05 var(--disp); color: var(--yellow); margin: 4px 0 6px; }
+.bill p { margin: 0 0 16px; color: #c9c7c0; }
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 50; transform: translate(-50%, 160%); width: min(460px, calc(100% - 32px)); background: var(--white); color: var(--asphalt); border: 3px solid var(--asphalt); box-shadow: 6px 6px 0 var(--asphalt); border-radius: 14px; padding: 16px 18px; transition: transform .4s cubic-bezier(.3,1.3,.5,1); }
+.toast.show { transform: translate(-50%, 0); }
 
-/* 6. приїжджайте + колесо котиться підвалом */
-.info { padding: 12vh 0 10vh; }
-.cols { display: grid; border-top: 3px solid currentColor; max-width: 900px; margin: 0 16px; }
-.cols div { padding: 16px 0; border-bottom: 3px solid currentColor; }
-.cols b { display: block; font: 700 22px/1.2 var(--cond); text-transform: uppercase; }
-footer { z-index: 2; background: var(--k); color: var(--w); padding: 70px 16px 96px; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; overflow: hidden; overflow: clip; }
-.road { position: absolute; left: 0; right: 0; top: 6px; height: 60px; pointer-events: none; }
-.road .trail { fill: none; stroke: var(--y); stroke-width: 6; stroke-dasharray: 6 10; }
-.road .wheel2 { transform-box: fill-box; transform-origin: center; }
-.sticky { position: fixed; z-index: 5; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translate(-50%, 160%); transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); box-shadow: 4px 4px 0 var(--o); }
-.sticky.on { transform: translate(-50%, 0); }
-.js .rise { opacity: 0; transform: translateY(22px); transition: opacity .6s, transform .7s cubic-bezier(.2, .8, .2, 1); }
-.js .rise.in { opacity: 1; transform: none; }
-@media (min-width: 900px) {
-  .nav, .pad, h1, .tags, .hero .low, .part .head, .part ul, .part .note { padding-left: 48px; padding-right: 48px; }
-  .spin-hint { margin-left: 48px; }
-  .stick h2 { left: 48px; }
-  .box { margin: 0 48px; } .cols { margin: 0 48px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .part ul, .part .note { max-width: 720px; }
-  footer { padding-left: 48px; padding-bottom: 40px; }
+.how { background: var(--white); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 3px solid var(--asphalt); }
+.steps li::before { content: counter(s); font: 400 44px/1 var(--disp); color: var(--asphalt); background: var(--yellow); width: 64px; height: 64px; display: grid; place-items: center; border-radius: 10px; }
+.steps b { display: block; font: 400 21px/1.2 var(--disp); margin: 4px 0 4px; }
+.steps p { margin: 0; }
+.empty { border: 3px dashed #b9b5aa; border-radius: 18px; padding: 24px; margin-top: 40px; }
+.empty b { display: block; font: 400 22px/1.2 var(--disp); margin-bottom: 4px; }
+
+footer { background: var(--asphalt); color: var(--white); padding: 56px 0 40px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+footer h3 { font: 400 22px/1 var(--disp); margin: 0 0 10px; color: var(--yellow); }
+footer p { margin: 0 0 6px; color: #dedbd3; }
+.map { min-height: 180px; border: 3px dashed #63666b; border-radius: 18px; display: grid; place-items: center; text-align: center; padding: 20px; color: #c9c7c0; }
+.credit { margin-top: 36px; padding-top: 18px; border-top: 1px solid #4b4e54; font-size: 15px; color: #c9c7c0; }
+
+@media (min-width: 760px) {
+  nav { display: flex; }
+  .hero { padding-top: 60px; }
+  .hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; }
+  .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calc-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; }
+  .bill-col { position: sticky; top: 90px; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .steps li { grid-template-columns: minmax(0, 1fr); }
+  .foot-grid { grid-template-columns: 1fr 1fr 1.4fr; }
+  section { padding: 104px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .js .rise { opacity: 1; transform: none; transition: none; } .sticky, .bolt, .odo i span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="concept">Концепт-сайт від <b>Arvis</b>: такого закладу немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
-<canvas id="wheel" aria-hidden="true"></canvas>
-<nav class="nav"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="5"/><path d="M20 3a17 17 0 0 1 0 34Z" fill="currentColor"/></svg>Півоберта</a><a class="btn" href="#calc">Порахувати</a></nav>
 
-<header class="hero" id="top" data-sec="hero" data-bg="#ffcf3f" data-ink="#12141a">
-  <div>
-    <h1>Пів&shy;оберта</h1>
-    <ul class="tags"><li>шиномонтаж</li><li>гальма</li><li>ходова</li><li>розвал</li></ul>
-    <p class="spin-hint" id="hint"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6.2M4 18v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Крутни колесо пальцем — сильніше</p>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#f5c400" stroke-width="5"/><path d="M20 4a16 16 0 0 1 0 32z" fill="#f5c400"/><circle cx="20" cy="20" r="4" fill="#2a2c30"/></svg>Півоберта</a>
+    <nav aria-label="Розділи"><a href="#calc">Ціна ремонту</a><a href="#how">Як працюємо</a><a href="#visit">Контакти</a></nav>
+    <a class="btn yellow" href="#calc">Записатися</a>
   </div>
-  <div class="low"><p class="lead">Машина заїжджає зламаною, а виїжджає цілою. Гортай — розберемо колесо.</p><a class="btn" href="#calc">Порахувати ремонт</a></div>
 </header>
 
-<main>
-  <section class="explode" id="explode" data-sec="explode" data-bg="#ffcf3f" data-ink="#12141a" aria-label="Колесо розбирається">
-    <div class="stick">
-      <h2>Розбираємо</h2>
-      <div class="hole" id="hole" aria-hidden="true"><b>Крізь маточину —<br>до кожної деталі</b></div>
-    </div>
-  </section>
-
-  <section class="part" id="p-rim" data-sec="rim" data-bg="#12141a" data-ink="#ffcf3f">
-    <div class="head"><div class="slot" data-part="1"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="7" fill="currentColor"/><path d="M32 25V8M38 35l15 8M26 35l-15 8" stroke="currentColor" stroke-width="5"/></svg></div><h2>Диск</h2></div>
-    <ul><li>Балансування<b>від 400 ₴</b></li><li>Рихтування литого диска<b>від 700 ₴</b></li><li>Фарбування<b>від 1200 ₴</b></li></ul>
-    <p class="note">Приклад ціни — справжні поставить СТО.</p>
-  </section>
-  <section class="part" id="p-tire" data-sec="tire" data-bg="#fffdf5" data-ink="#12141a">
-    <div class="head"><div class="slot" data-part="0"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 24l6 2M8 40l6-2M56 24l-6 2M56 40l-6-2" stroke="currentColor" stroke-width="3"/></svg></div><h2>Шина</h2></div>
-    <ul><li>Шиномонтаж, 4 колеса<b>від 600 ₴</b></li><li>Латка проколу<b>від 200 ₴</b></li><li>Сезонне зберігання<b>від 800 ₴</b></li></ul>
-    <p class="note">Приклад ціни — справжні поставить СТО.</p>
-  </section>
-  <section class="part" id="p-brake" data-sec="brake" data-bg="#ff5a3c" data-ink="#12141a">
-    <div class="head"><div class="slot" data-part="2"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="6" fill="currentColor"/><path d="M44 10a26 26 0 0 1 12 18l-10 3a16 16 0 0 0-7-11z" fill="currentColor"/></svg></div><h2>Гальма</h2></div>
-    <ul><li>Колодки, одна вісь<b>від 500 ₴</b></li><li>Гальмівні диски, вісь<b>від 900 ₴</b></li><li>Прокачка рідини<b>від 450 ₴</b></li></ul>
-    <p class="note">Приклад ціни — справжні поставить СТО.</p>
-  </section>
-  <section class="part" id="p-susp" data-sec="susp" data-bg="#2c3e50" data-ink="#fffdf5">
-    <div class="head"><div class="slot" data-part="5"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24M20 56h24M22 14l20 6-20 6 20 6-20 6 20 6-20 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></div><h2>Підвіска</h2></div>
-    <ul><li>Діагностика ходової<b>від 300 ₴</b></li><li>Розвал-сходження<b>від 700 ₴</b></li><li>Заміна амортизатора<b>від 900 ₴</b></li></ul>
-    <p class="note">Приклад ціни — справжні поставить СТО.</p>
-  </section>
-
-  <section class="diag" id="diag" data-sec="diag" data-bg="#fffdf5" data-ink="#12141a">
-    <div class="stick">
-      <h2 style="position:static">Діагностика</h2>
-      <div class="scan" id="scan">
-        <svg class="parts" viewBox="0 0 400 300" aria-hidden="true">
-          <circle cx="150" cy="150" r="110" fill="#e9e4d6" stroke="#12141a" stroke-width="4"/><circle cx="150" cy="150" r="34" fill="#12141a"/>
-          <g stroke="#12141a" stroke-width="3"><path d="M150 60v20M150 220v20M60 150h20M220 150h20M86 86l14 14M200 200l14 14M214 86l-14 14M100 200l-14 14"/></g>
-          <path d="M235 75a110 110 0 0 1 30 150l-34-10a72 72 0 0 0-20-100z" fill="#ff5a3c" stroke="#12141a" stroke-width="4"/>
-          <rect x="300" y="40" width="34" height="220" rx="6" fill="#2c3e50" stroke="#12141a" stroke-width="4"/>
-          <path d="M306 70h22M306 100h22M306 130h22M306 160h22M306 190h22M306 220h22" stroke="#fffdf5" stroke-width="4"/>
-        </svg>
-        <div class="bar" aria-hidden="true"></div>
-        <span class="wear" data-x="0.2" style="left:6%;top:12%">Диск: биття</span>
-        <span class="wear" data-x="0.45" style="left:28%;top:70%">Колодки: стерлися</span>
-        <span class="wear" data-x="0.66" style="left:52%;top:8%">Супорт: закис</span>
-        <span class="wear" data-x="0.85" style="left:58%;top:84%">Амортизатор: потік</span>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>Знайте ціну ремонту ще до приїзду</h1>
+          <p class="lead">Покажіть на машині, що болить, — і побачите, скільки це коштує й скільки триває. Без «ну, подивимось».</p>
+          <div class="cta"><a class="btn dark" href="#calc">Порахувати ремонт</a><a class="btn light" href="#visit">Як доїхати</a></div>
+        </div>
+        <div class="car-wrap">
+          <p class="car-hint">Натисніть на машині, де болить</p>
+          <p class="hero-sum" id="heroSum" aria-live="polite">Цифри на машині — це рядки в розрахунку нижче.</p>
+          <svg class="car" viewBox="0 30 620 216" role="group" aria-label="Машина: натисніть на місце, що болить">
+            <path d="M34 196 L44 150 Q50 128 76 124 L168 112 Q196 72 246 58 L390 56 Q432 58 466 104 L548 116 Q584 122 590 150 L596 196 Z" fill="#fff" stroke="#2a2c30" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M190 112 Q214 80 250 72 L310 70 L310 112 Z M328 70 L388 70 Q420 74 444 108 L328 112 Z" fill="#cfe3ee" stroke="#2a2c30" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M318 116 L318 190" stroke="#2a2c30" stroke-width="4"/>
+            <rect x="560" y="132" width="26" height="16" rx="4" fill="#fff" stroke="#2a2c30" stroke-width="4"/>
+            <rect x="38" y="140" width="18" height="16" rx="4" fill="#d6402a" stroke="#2a2c30" stroke-width="4"/>
+            <g stroke="#2a2c30" stroke-width="6"><circle cx="150" cy="200" r="44" fill="#2a2c30"/><circle cx="150" cy="200" r="20" fill="#c9c7c0"/><circle cx="474" cy="200" r="44" fill="#2a2c30"/><circle cx="474" cy="200" r="20" fill="#c9c7c0"/></g>
+            <g id="pins"></g>
+          </svg>
+        </div>
       </div>
-      <p class="lead" style="text-align:center">Жовта смуга сканера йде разом з прокруткою — так ми шукаємо знос. Підписи — приклад.</p>
     </div>
-  </section>
+    <div class="road" aria-hidden="true"></div>
+  </div>
 
-  <section class="calc" id="calc" data-sec="calc" data-bg="#12141a" data-ink="#fffdf5">
-    <div class="pad"><h2>Калькулятор</h2><p class="lead" style="margin-bottom:22px">Відмічай роботи — деталі прилітають і збираються в колесо.</p></div>
-    <div class="box">
-      <div class="spot" id="spot"><small>ваше колесо</small></div>
-      <div><h3>Авто</h3><div class="seg" id="car"></div></div>
-      <div><h3>Роботи</h3><div class="jobs" id="jobs"></div></div>
-      <div class="miles"><h3>Пробіг</h3><div class="odo" id="odo" aria-hidden="true"></div><input type="range" id="km" min="0" max="300000" step="10000" value="90000" aria-label="Пробіг, кілометрів"><p class="advice" id="adv"></p></div>
-      <div class="res">
-        <div><small>Приклад ціни</small><b id="price">0 ₴</b></div>
-        <div><small>Займе приблизно</small><b id="time">—</b></div>
-        <p class="fine">Приклад ціни, запчастини окремо. Справжні ціни поставить СТО.</p>
-        <button class="btn go" type="button" id="go"><svg class="wrench" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z" fill="currentColor"/></svg>Розрахувати і записатися</button>
-        <p class="done" id="done" hidden>Це концепт: на справжньому сайті заявка прийде в Telegram, а майстер передзвонить і назве точну ціну.</p>
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div><b>Пн–Сб 8:00–19:00</b><span>Приклад розкладу</span></div>
+      <div><b>Тут буде ваша адреса</b><span>з кнопкою маршруту</span></div>
+      <div><b>Тут буде ваш номер</b><span>натискається з телефона</span></div>
+    </div>
+  </div>
+
+  <section id="calc">
+    <div class="wrap">
+      <h2>Що болить?</h2>
+      <p class="sub">Позначте роботи тут або на машині вгорі. Ціна рахується одразу.</p>
+      <div class="calc-grid">
+        <div>
+          <div class="classes" role="radiogroup" aria-label="Тип авто" id="classes"></div>
+          <ul class="works" id="works"></ul>
+        </div>
+        <div class="bill-col">
+          <div class="bill" aria-live="polite">
+            <div>Орієнтовно</div>
+            <div class="total" id="total">Оберіть роботу</div>
+            <p id="time">Натисніть на машину або на рядок у списку.</p>
+            <button class="btn yellow" type="button" id="go">Записатися на огляд</button>
+          </div>
+          <p style="font-size:14px;margin:12px 0 0;color:#5d5f63">Приклад цін — справжні поставить СТО. Точну суму майстер скаже після огляду, до початку робіт.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="info" id="info" data-sec="info" data-bg="#ffcf3f" data-ink="#12141a">
-    <div class="pad"><h2 class="rise">Приїжджайте</h2></div>
-    <div class="cols rise">
-      <div><b>Адреса</b>Тут буде ваша адреса і карта заїзду.</div>
-      <div><b>Телефон</b>Тут буде ваш номер.</div>
-      <div><b>Відгуки</b>Тут будуть відгуки ваших клієнтів.</div>
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Як це відбувається</h2>
+      <p class="sub">Чотири кроки, і на кожному ви знаєте, що далі.</p>
+      <ol class="steps">
+        <li><div><b>Запис</b><p>Обираєте роботу на сайті — ми передзвонюємо й пропонуємо час.</p></div></li>
+        <li><div><b>Огляд</b><p>Майстер дивиться машину при вас і показує, що знайшов.</p></div></li>
+        <li><div><b>Ціна</b><p>Називаємо точну суму. Без вашого «так» не починаємо.</p></div></li>
+        <li><div><b>Ремонт</b><p>Віддаємо машину і старі деталі, якщо хочете їх бачити.</p></div></li>
+      </ol>
+      <div class="empty"><b>Тут будуть відгуки ваших клієнтів</b>Підтягнемо їх із Google Карт — справжні, без вигадок.</div>
     </div>
   </section>
 </main>
-<footer id="foot">
-  <svg class="road" id="road" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path class="trail" id="trail" d="M1000 50H0"/></svg>
-  <svg id="w2" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" style="position:absolute;top:10px;left:0"><g class="wheel2" id="w2g"><circle cx="20" cy="20" r="18" fill="#12141a" stroke="#ffcf3f" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="none" stroke="#ffcf3f" stroke-width="3"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10" stroke="#ffcf3f" stroke-width="3"/></g></svg>
-  Сайт зроблено командою&nbsp;<a href="https://arvisstudio.github.io">Arvis</a>
+
+<footer id="visit">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h3>Години</h3><p>Пн–Сб 8:00–19:00</p><p>Нд — вихідний</p><p style="font-size:14px">Приклад розкладу</p></div>
+      <div><h3>Контакти</h3><p>Тут буде ваш номер</p><p>Тут буде ваш Viber</p><p style="margin-top:16px"><a class="btn yellow" href="#calc">Записатися</a></p></div>
+      <div class="map">Тут буде ваша адреса і карта Google</div>
+    </div>
+    <p class="credit">Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></p>
+  </div>
 </footer>
-<a class="btn sticky" id="sticky" href="#calc"><svg class="wrench" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z" fill="currentColor"/></svg>Порахувати</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module">
-import { reduce, weak, calm, clamp, lerp, seg, smooth, sec, track, blendColors, reveal, createStage, studioEnv, run, stickyCTA, arvisCursor, haptic, S } from '../engine/arvis-scroll.js';
-import { setVar } from '../engine/arvis-scroll.js';
-const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-track(); reveal();
-stickyCTA($('#sticky'), $('#top'), $('#calc'));
-arvisCursor($('#foot'));
-
-// ---------- калькулятор (працює і без 3D) ----------
-const CARS = [['Легкова', 1], ['Кросовер', 1.2], ['Бус', 1.4]];
-// [назва, ціна, хвилини, деталь колеса: 0 шина, 1 диск, 2 гальм. диск, 3 супорт, 4 маточина, 5 пружина]
-const JOBS = [['Шиномонтаж, 4 колеса', 600, 40, 0, 1], ['Балансування', 400, 30, 1, 1], ['Колодки, одна вісь', 500, 45, 3, 0], ['Гальмівні диски, вісь', 900, 70, 2, 0],
-  ['Діагностика ходової', 300, 30, 5, 0], ['Розвал-сходження', 700, 50, 4, 0], ['Заміна мастила', 350, 25, 4, 0]];
-const BOLT = '<svg class="bolt" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l11 6.5v13L15 28 4 21.5v-13z" fill="#ffcf3f" stroke="#12141a" stroke-width="2.5"/><path d="M9 15h12" stroke="#12141a" stroke-width="3" stroke-linecap="round"/></svg>';
-let car = 0;
-$('#car').innerHTML = CARS.map(([n], i) => `<button type="button" data-i="${i}" aria-pressed="${i === car}">${n}</button>`).join('');
-$('#jobs').innerHTML = JOBS.map(([n, p, , , on], i) => `<label><input type="checkbox" data-i="${i}"${on ? ' checked' : ''}>${BOLT}<span>${n}</span><em>від ${p} ₴</em></label>`).join('');
-$('#car').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; car = +b.dataset.i; $('#car').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); calc(); };
-$('#jobs').onchange = (e) => { if (e.target.checked) haptic(8); calc(); };
-const km = $('#km'), odo = $('#odo');
-odo.innerHTML = [...Array(6)].map(() => `<i><span>${[...Array(10)].map((_, d) => `<b>${d}</b>`).join('')}</span></i>`).join('');
-function miles() {
-  const v = +km.value, s = String(v).padStart(6, '0');
-  [...s].forEach((c, i) => { odo.children[i].firstChild.style.transform = `translateY(${-c * 1.1}em)`; });
-  $('#adv').textContent = v >= 150000 ? 'Великий пробіг — варто додати діагностику ходової.' : v >= 60000 ? 'Час перевірити колодки й диски.' : 'Свіже авто — вистачить сезонного шиномонтажу.';
+<script>
+const WORKS = [
+  ["diag", "Комп'ютерна діагностика", "мотор і помилки", 400, 0.5, 520, 132],
+  ["oil", "Мастило й фільтри", "заміна за 40 хвилин", 600, 0.7, 380, 208],
+  ["brake", "Гальма", "колодки, диски", 900, 1.5, 474, 200],
+  ["susp", "Ходова", "стук, тягне вбік", 1200, 2, 150, 136],
+  ["tyre", "Шиномонтаж", "4 колеса з балансуванням", 800, 1, 150, 200],
+  ["ac", "Кондиціонер", "заправка і перевірка", 900, 1, 300, 92],
+  ["light", "Електрика і світло", "фари, акумулятор", 500, 0.8, 578, 100]
+];
+const CLASSES = [["car", "Легкова", 1], ["suv", "Кросовер", 1.2], ["van", "Бус", 1.4]];
+const $ = s => document.querySelector(s);
+const st = { cls: 0, on: new Set() };
+const grn = n => Math.round(n / 50) * 50;
+$("#classes").innerHTML = CLASSES.map(([k, n], i) => `<span class="seg"><input type="radio" name="cls" id="cls-${k}" value="${i}"${i ? "" : " checked"}><label for="cls-${k}">${n}</label></span>`).join("");
+$("#works").innerHTML = WORKS.map(([k, n, d], i) => `<li><label><input type="checkbox" value="${k}" id="w-${k}"><span class="num">${i + 1}</span><span><b>${n}</b><small>${d}</small></span><span class="cost" data-k="${k}"></span></label></li>`).join("");
+$("#pins").innerHTML = WORKS.map(([k, n, , , , x, y], i) => `<g class="pin" data-k="${k}" tabindex="0" role="checkbox" aria-checked="false" aria-label="${n}"><circle cx="${x}" cy="${y}" r="32" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y + 8}" text-anchor="middle">${i + 1}</text></g>`).join("");
+function toggle(k, force) {
+  const on = force ?? !st.on.has(k);
+  on ? st.on.add(k) : st.on.delete(k);
+  draw();
 }
-km.addEventListener('input', miles); miles();
-let partsOn = new Set();
-function calc() {
-  let p = 0, t = 0; partsOn = new Set();
-  $('#jobs').querySelectorAll('input:checked').forEach((c) => { const j = JOBS[+c.dataset.i]; p += j[1]; t += j[2]; partsOn.add(j[3]); });
-  p = Math.round(p * CARS[car][1] / 10) * 10; t = Math.round(t * (1 + (CARS[car][1] - 1) / 2));
-  $('#price').textContent = `${p.toLocaleString('uk-UA')} ₴`;
-  $('#time').textContent = t ? (t >= 60 ? `${Math.floor(t / 60)} год ${t % 60 ? (t % 60) + ' хв' : ''}`.trim() : `${t} хв`) : '—';
-  $('#done').hidden = true;
+function draw() {
+  const m = CLASSES[st.cls][2];
+  let sum = 0, hrs = 0;
+  WORKS.forEach(([k, , , p, h]) => {
+    const on = st.on.has(k);
+    $(`#w-${k}`).checked = on;
+    const pin = $(`.pin[data-k="${k}"]`); pin.classList.toggle("on", on); pin.setAttribute("aria-checked", on);
+    $(`.cost[data-k="${k}"]`).textContent = "від " + grn(p * m) + " ₴";
+    if (on) { sum += p * m; hrs += h; }
+  });
+  $("#heroSum").innerHTML = st.on.size ? `Обрано ${st.on.size}: від ${grn(sum)} ₴. <a href="#calc">Дивитись розрахунок</a>` : "Цифри на машині — це рядки в розрахунку нижче.";
+  if (!st.on.size) { $("#total").textContent = "Оберіть роботу"; $("#time").textContent = "Позначте хоча б одну роботу."; return; }
+  $("#total").textContent = `${grn(sum)}–${grn(sum * 1.4)} ₴`;
+  const h = Math.ceil(hrs * 2) / 2;
+  $("#time").textContent = `${st.on.size} ${st.on.size === 1 ? "робота" : st.on.size < 5 ? "роботи" : "робіт"}, приблизно ${String(h).replace(".", ",")} год. ${h <= 3 ? "Можна почекати в нас з кавою." : "Краще залишити машину на день."}`;
 }
-calc();
-$('#go').onclick = (e) => {
-  const b = e.currentTarget;
-  if (!partsOn.size) { const j = $('#jobs'); j.classList.remove('shake'); void j.offsetWidth; j.classList.add('shake'); $('#time').textContent = 'оберіть роботу'; return; }
-  b.classList.remove('turn'); void b.offsetWidth; b.classList.add('turn');
-  $('#done').hidden = false; haptic(10);
-};
-
-// ---------- діагностика: смуга сканера ----------
-const scan = $('#scan'), wears = $$('.wear');
-function scanner(c) {
-  const s = calm ? 1 : seg(c, 0.2, 0.8);
-  setVar(scan, '--s', s.toFixed(3));
-  wears.forEach((w) => w.classList.toggle('on', s >= +w.dataset.x));
-}
-// ---------- підвал: колесо котиться і лишає слід ----------
-const trail = $('#trail'), w2 = $('#w2'), w2g = $('#w2g'), foot = $('#foot');
-function roll() {
-  const r = foot.getBoundingClientRect(), k = calm ? 1 : clamp((innerHeight - r.top) / Math.max(1, r.height + 60));
-  const W = foot.clientWidth, x = (1 - k) * (W - 44);
-  w2.style.transform = `translateX(${x.toFixed(1)}px)`; w2g.style.transform = `rotate(${(-x / 20 * 57.3).toFixed(1)}deg)`;
-  trail.style.strokeDashoffset = 0; trail.setAttribute('d', `M1000 50H${(x / W * 1000 + 20).toFixed(0)}`);
-}
-
-// ---------- 3D-колесо ----------
-let THREE = null;
-try { THREE = await import('three'); } catch (e) { /* без 3D */ }
-const stage = createStage(THREE, $('#wheel'), { onLost: () => $$('.slot').forEach((s) => setVar(s, '--ico', 1)) });
-let wheel3 = null;
-if (!stage) $$('.slot').forEach((s) => setVar(s, '--ico', 1));
-else {
-  const { renderer } = stage;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
-  camera.position.set(0, 0, 13);
-  scene.environment = studioEnv(THREE, renderer, 0x5c5546, [[24, 4, '#ffffff', 5, 0, 13, 4], [4, 20, '#fff2c0', 3, -13, 0, 4], [4, 20, '#ffffff', 3, 13, 0, -2], [12, 4, '#ffcf3f', 2, 0, -12, 6]]);
-  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-5, 6, 8); scene.add(key);
-  const segs = weak ? 40 : 72, V = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
-  const wheel = new THREE.Group(); scene.add(wheel);
-  const parts = [];
-  const part = (off) => { const g = new THREE.Group(); g.userData = { off, fly: 0, v: 0 }; wheel.add(g); parts.push(g); return g; };
-  // 0 шина
-  const tire = part(-1.6);
-  tire.add(new THREE.Mesh(new THREE.LatheGeometry(V([[1.2, -0.46], [1.62, -0.5], [1.84, -0.44], [1.96, -0.3], [1.98, 0.3], [1.84, 0.44], [1.62, 0.5], [1.2, 0.46]]), segs), new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: 0.78 })));
-  const grooveM = new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.9 });
-  [-0.2, 0, 0.2].forEach((y) => { const r = new THREE.Mesh(new THREE.TorusGeometry(1.985, 0.025, 6, segs), grooveM); r.rotation.x = Math.PI / 2; r.position.y = y; tire.add(r); });
-  // 1 диск зі спицями
-  const rim = part(0);
-  const metal = new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 1, roughness: 0.22 });
-  rim.add(new THREE.Mesh(new THREE.LatheGeometry(V([[1.22, -0.44], [1.32, -0.42], [1.24, -0.3], [1.18, 0.3], [1.3, 0.4], [1.2, 0.44], [1.1, 0.4], [1.12, -0.4]]), segs), metal));
-  const spokeG = new THREE.BoxGeometry(0.2, 0.12, 1.05);
-  for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(spokeG, metal), a = i / 5 * Math.PI * 2; s.position.set(Math.cos(a) * 0.66, 0.34, Math.sin(a) * 0.66); s.rotation.y = -a + Math.PI / 2; rim.add(s); }
-  // 2 гальмівний диск
-  const disc = part(1.4);
-  disc.add(new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.12, segs), new THREE.MeshStandardMaterial({ color: 0x9a9ca0, metalness: 0.9, roughness: 0.42 })));
-  const holeM = new THREE.MeshStandardMaterial({ color: 0x2a2a2c, roughness: 0.7 }), holeG = new THREE.CylinderGeometry(0.045, 0.045, 0.14, 8);
-  for (let i = 0; i < (weak ? 18 : 30); i++) { const h = new THREE.Mesh(holeG, holeM), a = i / (weak ? 18 : 30) * Math.PI * 2, r = 0.62 + (i % 3) * 0.12; h.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); disc.add(h); }
-  // 3 супорт
-  const cal = part(2.5);
-  cal.add(new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.5, 24, 1, false, -0.55, 1.1), new THREE.MeshPhysicalMaterial({ color: 0xff5a3c, roughness: 0.32, clearcoat: 1 })));
-  // 4 маточина
-  const hub = part(3.5);
-  hub.add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.42, 0.7, 32), metal));
-  for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 12), metal), a = i / 5 * Math.PI * 2 + 0.6; b.position.set(Math.cos(a) * 0.24, 0.3, Math.sin(a) * 0.24); hub.add(b); }
-  // 5 пружина підвіски (спіраль)
-  const spring = part(4.6);
-  { class Helix extends THREE.Curve { getPoint(t, out = new THREE.Vector3()) { const a = t * Math.PI * 2 * 6; return out.set(Math.cos(a) * 0.5, t * 2.2 - 1.1, Math.sin(a) * 0.5); } }
-    spring.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(), weak ? 120 : 220, 0.09, 8, false), new THREE.MeshPhysicalMaterial({ color: 0x2c3e50, roughness: 0.3, clearcoat: 1 }))); }
-  const PARTS_FOR = { rim: 1, tire: 0, brake: 2, susp: 5 };
-  let W = 1, H = 1;
-  stage.onResize = (w, h) => { camera.aspect = w / h; camera.updateProjectionMatrix(); H = Math.tan(THREE.MathUtils.degToRad(15)) * camera.position.z; W = H * camera.aspect; };
-  const fromScreen = (x, y) => [(x / innerWidth * 2 - 1) * W, -(y / innerHeight * 2 - 1) * H];
-
-  // крути колесо пальцем: інерція ×0,95 за кадр, понад 8 рад/с — деталі розлітаються і пружиною повертаються
-  let ang = 0, angV = 0, drag = null, burst = 0, burstV = 0;
-  const heroEl = $('#top');
-  heroEl.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, t: performance.now() }; }, { passive: true });
-  addEventListener('pointermove', (e) => { if (!drag) return; const now = performance.now(), dx = e.clientX - drag.x, dt = Math.max(8, now - drag.t) / 1000; angV = clamp(-dx / 60 / dt, -20, 20); ang -= dx / 60; drag = { x: e.clientX, t: now }; }, { passive: true });
-  addEventListener('pointerup', () => { drag = null; }, { passive: true });
-  addEventListener('pointercancel', () => { drag = null; }, { passive: true });
-
-  const wheelCv = $('#wheel'), spot = $('#spot'), hole = $('#hole'), slots = Object.fromEntries($$('.slot').map((s) => [s.dataset.part, s]));
-  const flyIn = parts.map(() => ({ v: 0, k: 0 }));
-  wheel3 = (dt, t) => {
-    const phone = innerWidth < 700, step = dt || 0.016;
-    const hero = sec('hero'), ex = sec('explode'), calcS = sec('calc');
-    // інерція і розліт від сильної прокрутки пальцем
-    if (!drag && !calm) { angV *= Math.pow(0.95, step * 60); ang += angV * step; }
-    if (Math.abs(angV) > 8 && burst < 0.5) { burstV = 6; $('#hint').textContent = 'Ого! Деталі розлетілись — і повернулись на місце'; haptic(15); }
-    burstV += (-burst * 260 - burstV * 18) * step; burst += burstV * step;   // пружина: жорсткість 260, згасання 18
-    if (calm) burst = 0;
-    const sc = phone ? Math.min(1, W / 1.9) : Math.min(1.25, H / 3.2);
-    // фази: перший екран → розбирання → політ у маточину → деталі по розділах → калькулятор
-    const e = calm ? 0.6 : smooth(0.05, 0.42, ex.c), fly = calm ? 0 : smooth(0.48, 0.86, ex.c);
-    setVar(hole, '--m', (calm ? 0 : smooth(0.62, 0.96, ex.c)).toFixed(3));
-    const toCalc = smooth(0.12, 0.3, calcS.raw);
-    let x = phone ? 0.22 * W : 0.38 * W, y = phone ? -0.42 * H : -0.12 * H, s = sc;
-    const enter = smooth(0, 0.5, ex.raw * 2);
-    x = lerp(x, 0, enter); y = lerp(y, -0.05 * H, enter);
-    s *= 1 + fly * 9;                                       // камера «влітає» в маточину: колесо росте, отвір — у центр екрана
-    let rx = Math.PI / 2 - 0.2 - 0.85 * enter, rz = -0.25 - 0.95 * e;
-    rx = lerp(rx, Math.PI / 2, fly); rz = lerp(rz, 0, fly);
-    const inParts = ex.c > 0.97 && toCalc === 0;
-    // у розділі «деталь»: одна деталь летить до свого значка і стає SVG-іконкою
-    let solo = -1, soloK = 0;
-    for (const [id, pi] of Object.entries(PARTS_FOR)) {
-      const sP = sec(id), k = seg(sP.raw, 0.04, 0.3);
-      setVar(slots[pi], '--ico', (calm ? 1 : smooth(0.28, 0.36, sP.raw)).toFixed(3));
-      if (solo < 0 && sP.raw > 0.01 && sP.raw < 0.35 && !calm) { solo = pi; soloK = k; }
-    }
-    wheel.visible = !inParts || solo >= 0 || toCalc > 0;
-    if (toCalc > 0) {
-      // калькулятор: колесо у віконці, деталі прилітають, коли відмічаєш роботу
-      const r = spot.getBoundingClientRect(), [wx, wy] = fromScreen(r.left + r.width / 2, r.top + r.height / 2);
-      x = lerp(0, wx, toCalc); y = lerp(-0.05 * H, wy, toCalc); s = lerp(sc, r.height / innerHeight * H * 0.44, toCalc);
-      rx = 1.1; rz = -0.4;
-    }
-    wheel.position.set(x, y, 0); wheel.scale.setScalar(s);
-    wheel.rotation.set(rx, 0, rz);
-    parts.forEach((g, i) => {
-      let off = g.userData.off * (e * (1 - fly)) + g.userData.off * burst * 0.8;
-      let vis = true, local = null;
-      if (inParts && toCalc === 0) {
-        vis = i === solo;
-        if (vis) {
-          const r = slots[i].getBoundingClientRect(), [tx, ty] = fromScreen(r.left + r.width / 2, r.top + r.height / 2);
-          local = [lerp(W * 0.55, tx, soloK), lerp(H * 0.45, ty, soloK), lerp(sc * 0.7, r.width / innerHeight * H * 0.42, soloK)];
-        }
-      }
-      if (toCalc > 0.5) {
-        // деталь прилітає з осі пружиною, коли робота відмічена
-        const want = partsOn.has(i) || i === 1 ? 1 : 0, f = flyIn[i];
-        f.v += ((want - f.k) * 200 - f.v * 16) * step; f.k += f.v * step; if (calm) f.k = want;
-        off = g.userData.off + (1 - f.k) * 4; vis = f.k > 0.02;
-      }
-      if (!local && toCalc <= 0.5 && i >= 4 && (e + burst < 0.15 || toCalc > 0)) vis = false;   // маточина й пружина ховаються в зібраному колесі
-      g.visible = vis;
-      if (local) {   // деталь окремо: власне положення на екрані
-        g.position.set(0, 0, 0);
-        g.matrixAutoUpdate = true;
-      } else g.position.set(0, off, 0);
-      g.userData.local = local;
-      g.rotation.y = ang + t * 0.2 * (calm ? 0 : 1) + S.v / 800;
-    });
-    if (inParts && solo >= 0 && parts[solo].userData.local) {
-      const [tx, ty, ts] = parts[solo].userData.local;
-      wheel.position.set(tx, ty, 0); wheel.scale.setScalar(ts); wheel.rotation.set(0.9, 0, -0.3);
-    }
-    wheelCv.style.zIndex = toCalc > 0.55 ? 4 : 1;   // у віконці калькулятора колесо — над панеллю (полотно без дотиків)
-    const on = wheel.visible && (hero.raw < 1 || ex.raw > 0) && calcS.raw < 0.75 && !(ex.c > 0.9 && ex.c <= 0.97);
-    stage.show(on);
-    if (on) renderer.render(scene, camera);
-  };
-}
-
-run((dt, t) => {
-  blendColors();
-  scanner(sec('diag').c);
-  roll();
-  if (wheel3) wheel3(dt, t);
+$("#pins").addEventListener("click", e => { const g = e.target.closest(".pin"); if (g) toggle(g.dataset.k); });
+$("#pins").addEventListener("keydown", e => { const g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(g.dataset.k); } });
+$("#works").addEventListener("change", e => toggle(e.target.value, e.target.checked));
+$("#classes").addEventListener("change", e => { st.cls = +e.target.value; draw(); });
+draw();
+let tt;
+$("#go").addEventListener("click", () => {
+  const t = $("#toast");
+  const list = WORKS.filter(w => st.on.has(w[0])).map(w => w[1].toLowerCase()).join(", ");
+  t.innerHTML = list ? `<b>Це концепт.</b> На справжньому сайті заявка «${list}» прийде майстру в Telegram, і він вам передзвонить.` : "Спершу оберіть хоча б одну роботу: натисніть на машину.";
+  t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 4500);
 });
 </script>
 </body>
