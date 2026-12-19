@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Фільварок — заміський ресторан, весілля та банкети</title>
+<meta name="description" content="Фільварок — заміський ресторан у Великих Кошарищах на Житомирщині. Весілля, банкети та сімейні свята.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --green:#22352b;--green-2:#2e4739;--cream:#f6f0e4;--paper:#fbf8f1;
+  --brass:#b98a4a;--brass-d:#9a6f35;--ink:#1f241f;--muted:#5d655c;--line:#e3d9c6;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);padding-bottom:84px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--green)}
+h2{font-size:clamp(36px,6vw,54px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:620px;font-size:18px}
+section{padding:72px 0}
+
+.demo{background:#111;color:#ddd;font-size:14px;text-align:center;padding:8px 14px;line-height:1.4}
+.demo b{color:#fff}
+.demo a{color:#e8c48d;font-weight:600}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.97);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--green);text-decoration:none;letter-spacing:.01em}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+.nav a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-brass{background:var(--brass);color:#fff}
+.btn-brass:hover{background:var(--brass-d)}
+.btn-line{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-line:hover{background:#fff;color:var(--green)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-2)}
+.top .btn{min-height:48px;padding:0 18px;font-size:15px}
+.top .btn span{display:none}
+
+.hero{position:relative;min-height:calc(100svh - 100px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,24,.25) 0%,rgba(20,30,24,.45) 45%,rgba(20,30,24,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:48px}
+.hero .place{font-size:16px;opacity:.9;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hero .place svg{width:18px;height:18px}
+.hero h1{color:#fff;font-size:clamp(64px,15vw,132px);font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+.hero p.sub{font-size:19px;max-width:520px;margin-bottom:28px;opacity:.95}
+.hero .acts{display:flex;flex-direction:column;gap:12px}
+
+.events{background:var(--green);color:var(--cream)}
+.events h2{color:#fff}
+.events .lead{color:#cfd6cc}
+.ev-grid{display:grid;gap:28px;margin-top:36px}
+.ev-photo{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.ev-photo img{width:100%;height:100%;object-fit:cover}
+.ev-list{list-style:none;display:grid;gap:0}
+.ev-list li{padding:20px 0;border-top:1px solid rgba(246,240,228,.18)}
+.ev-list li:last-child{border-bottom:1px solid rgba(246,240,228,.18)}
+.ev-list h3{color:#f1dcb7;font-size:28px;margin-bottom:4px}
+.ev-list p{color:#d7dcd3}
+.events .btn{margin-top:28px}
+
+.tabs{display:flex;gap:8px;margin:30px 0 26px;overflow-x:auto}
+.tab{font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.menu-grid[hidden]{display:none}
+.dish{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}
+.dish img{width:112px;height:112px;object-fit:cover;border-radius:12px}
+.dish h3{font-size:25px;margin-bottom:2px}
+.dish p{color:var(--muted);font-size:16px;line-height:1.45}
+.price{font-weight:700;color:var(--brass-d);margin-top:6px;font-size:17px}
+.note{margin-top:30px;padding:16px 18px;border-left:3px solid var(--brass);background:var(--cream);color:var(--muted);font-size:16px}
+
+.about{background:var(--cream)}
+.about-grid{display:grid;gap:32px;align-items:center}
+.about-photo{border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about p+p{margin-top:14px}
+.about .txt p{font-size:18px}
+
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:10px;aspect-ratio:1}
+.gallery .big{grid-column:span 2;aspect-ratio:16/10}
+
+.why{border-top:1px solid var(--line)}
+.why-grid{display:grid;gap:30px;margin-top:34px}
+.why-item svg{width:38px;height:38px;color:var(--brass);margin-bottom:12px}
+.why-item h3{font-size:28px;margin-bottom:6px}
+.why-item p{color:var(--muted)}
+
+.reviews{background:var(--cream)}
+.rv-grid{display:grid;gap:16px;margin-top:30px}
+.rv{border:1.5px dashed #d2c3a6;border-radius:14px;padding:26px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.rv q{font-family:var(--serif);font-size:24px;font-style:italic;color:#a8997d;quotes:"«" "»"}
+.rv span{font-size:15px;color:#a8997d;margin-top:14px}
+
+.contact-grid{display:grid;gap:34px;margin-top:30px}
+.c-list{list-style:none;display:grid;gap:22px}
+.c-list li{display:flex;gap:14px;align-items:flex-start}
+.c-list svg{width:24px;height:24px;color:var(--brass);flex:none;margin-top:3px}
+.c-list small{display:block;color:var(--muted);font-size:15px}
+.c-list a{font-weight:600;text-decoration:none;font-size:19px}
+.c-list .ex{color:var(--muted);font-size:15px}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:320px}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.contact .btn{margin-top:26px}
+
+footer{background:var(--green);color:#c9d1c6;padding:44px 0;font-size:16px}
+footer .wrap{display:flex;flex-direction:column;gap:12px}
+footer .logo{color:#fff}
+footer a{color:#f1dcb7}
+
+.callbar{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;transform:translateY(140%);transition:transform .3s ease}
+.callbar.on{transform:none}
+.callbar .btn{width:100%;box-shadow:0 6px 20px rgba(20,30,24,.3)}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .wrap{padding:0 32px}
+  section{padding:104px 0}
+  .nav{display:flex}
+  .top .btn span{display:inline}
+  .hero .acts{flex-direction:row}
+  .hero .wrap{padding-bottom:80px}
+  .ev-grid{grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .menu-grid{grid-template-columns:1fr 1fr;gap:30px 48px}
+  .about-grid{grid-template-columns:1fr 1.1fr;gap:64px}
+  .gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}
+  .gallery img{aspect-ratio:auto}
+  .gallery .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .why-grid{grid-template-columns:repeat(3,1fr);gap:48px}
+  .rv-grid{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:1fr 1.3fr;gap:56px}
+  footer .wrap{flex-direction:row;justify-content:space-between;align-items:center}
+  .callbar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Це демо-сайт від <b>Arvis</b> — так може виглядати сайт «Фільварок». <a href="https://t.me/arvisstudio_bot">Замовити</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="M10 4l2-2 2 2-2 2z"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-6"/><path d="M12 2l6 8h-3l4 6H5l4-6H6z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18"/><path d="M5 9v11M19 9v11"/><path d="M8 5c0-1.7 1.8-3 4-3s4 1.3 4 3"/><path d="M12 5v4"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Фільварок</a>
+    <nav class="nav"><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+    <a class="btn btn-green" href="tel:+380501873581" aria-label="Зателефонувати"><svg><use href="#i-phone"/></svg><span>Зателефонувати</span></a>
+  </div>
+</header>
+
+<section class="hero" id="hero" style="padding:0">
+  <img src="../_photos/interior/cafe-bulbs.jpg" alt="Затишний вечірній зал ресторану з теплими лампами">
+  <div class="wrap">
+    <div class="place"><svg><use href="#i-pin"/></svg>Великі Кошарища, Житомирщина</div>
+    <h1>Фільварок</h1>
+    <p class="sub">Заміський ресторан для весіль, банкетів і теплих сімейних свят.</p>
+    <div class="acts">
+      <a class="btn btn-brass" href="tel:+380501873581"><svg><use href="#i-phone"/></svg>Зателефонувати</a>
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Великі+Кошарища,+Житомирська+область" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Як дістатися</a>
+    </div>
+  </div>
+</section>
+
+<section class="events">
+  <div class="wrap ev-grid">
+    <div>
+      <h2>Свято за містом</h2>
+      <p class="lead">Весілля, ювілей чи банкет — у «Фільварку» є місце, щоб зібрати всіх рідних і друзів подалі від міської метушні.</p>
+      <ul class="ev-list" style="margin-top:28px">
+        <li><h3>Весілля</h3><p>Головний день — у залі, де буде просторо і гостям, і музикантам.</p></li>
+        <li><h3>Банкети та ювілеї</h3><p>Дні народження, хрестини, корпоративи — для великої та малої компанії.</p></li>
+      </ul>
+      <a class="btn btn-brass" href="tel:+380501873581"><svg><use href="#i-phone"/></svg>Обговорити свято</a>
+    </div>
+    <div class="ev-photo"><img src="../_photos/desserts/cake-pink.jpg" alt="Святковий торт" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Меню</h2>
+    <p class="lead">Заїхати пообідати, випити кави з десертом чи замовити торт до свята.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="kitchen">Кухня</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="sweet">Кава та десерти</button>
+    </div>
+    <div class="menu-grid" id="kitchen">
+      <div class="dish"><img src="../_photos/food/pizza.jpg" alt="Піца з томатами черрі" loading="lazy"><div><h3>Піца з томатами черрі</h3><p>Тонке тісто, моцарела, розмарин</p><div class="price">185 ₴</div></div></div>
+      <div class="dish"><img src="../_photos/food/burger.jpg" alt="Бургер" loading="lazy"><div><h3>Бургер з яловичиною</h3><p>Котлета, свіжі овочі, фірмовий соус</p><div class="price">195 ₴</div></div></div>
+      <div class="dish"><img src="../_photos/food/breakfast-egg.jpg" alt="Яєчня з хлібом і зеленню" loading="lazy"><div><h3>Сільський сніданок</h3><p>Яєчня, хліб, зелень</p><div class="price">140 ₴</div></div></div>
+    </div>
+    <div class="menu-grid" id="sweet" hidden>
+      <div class="dish"><img src="../_photos/coffee/cappuccino-mug.jpg" alt="Капучино" loading="lazy"><div><h3>Капучино</h3><p>Еспресо і ніжна молочна пінка</p><div class="price">55 ₴</div></div></div>
+      <div class="dish"><img src="../_photos/desserts/cheesecake-coffee.jpg" alt="Чізкейк з ягодами" loading="lazy"><div><h3>Чізкейк з ягодами</h3><p>Вершковий, з ягідним соусом</p><div class="price">95 ₴</div></div></div>
+      <div class="dish"><img src="../_photos/desserts/chocolate-cake.jpg" alt="Шоколадний торт" loading="lazy"><div><h3>Шоколадний торт</h3><p>Шматочок до кави</p><div class="price">90 ₴</div></div></div>
+    </div>
+    <p class="note">Приклад меню — тут будуть ваші позиції з цінами.</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo"><img src="../_photos/interior/cafe-counter.jpg" alt="Зал ресторану" loading="lazy"></div>
+    <div class="txt">
+      <h2>Про нас</h2>
+      <p>«Фільварок» — заміський ресторан у Великих Кошарищах на Житомирщині. Сюди приїжджають, щоб відсвяткувати по-справжньому: з довгим столом, музикою і без поспіху.</p>
+      <p>Ми приймаємо весілля, банкети та родинні свята. Зателефонуйте — розкажемо про зал, меню і все, що потрібно для вашого дня.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Атмосфера</h2>
+    <div class="gallery">
+      <img class="big" src="../_photos/interior/cafe-bulbs.jpg" alt="Вечірній зал" loading="lazy">
+      <img src="../_photos/desserts/cake-pink.jpg" alt="Святковий торт" loading="lazy">
+      <img src="../_photos/food/pizza-board.jpg" alt="Піца на дошці" loading="lazy">
+      <img src="../_photos/interior/coffee-machines.jpg" alt="Барна стійка" loading="lazy">
+      <img src="../_photos/coffee/latte-art.jpg" alt="Лате" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Чому до нас</h2>
+    <div class="why-grid">
+      <div class="why-item"><svg><use href="#i-tree"/></svg><h3>За містом</h3><p>Тиша, простір і свіже повітря — свято не схоже на звичайний вечір у місті.</p></div>
+      <div class="why-item"><svg><use href="#i-rings"/></svg><h3>Весілля та банкети</h3><p>Ресторан, створений для великих подій і великих компаній.</p></div>
+      <div class="why-item"><svg><use href="#i-table"/></svg><h3>Усе обговоримо</h3><p>Один дзвінок — і ви знаєте про зал, меню й дату свого свята.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <h2>Відгуки</h2>
+    <p class="lead">Тут будуть відгуки ваших гостей.</p>
+    <div class="rv-grid">
+      <div class="rv"><q>Місце для відгуку молодят</q><span>Ім’я гостя</span></div>
+      <div class="rv"><q>Місце для відгуку про банкет</q><span>Ім’я гостя</span></div>
+      <div class="rv"><q>Місце для відгуку про кухню</q><span>Ім’я гостя</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacts">
+  <div class="wrap">
+    <h2>Контакти</h2>
+    <div class="contact-grid">
+      <div>
+        <ul class="c-list">
+          <li><svg><use href="#i-pin"/></svg><div><small>Адреса</small>с. Великі Кошарища, Житомирщина</div></li>
+          <li><svg><use href="#i-phone"/></svg><div><small>Телефон</small><a href="tel:+380501873581">+380 50 187 3581</a></div></li>
+          <li><svg><use href="#i-clock"/></svg><div><small>Години роботи</small>Пн–Нд 8:00–21:00 <span class="ex">(приклад)</span></div></li>
+        </ul>
+        <a class="btn btn-green" href="tel:+380501873581"><svg><use href="#i-phone"/></svg>Зателефонувати</a>
+      </div>
+      <div class="map"><iframe src="https://maps.google.com/maps?q=Великі+Кошарища,+Житомирська+область&output=embed" loading="lazy" title="Фільварок на карті"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Фільварок</span>
+    <span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span>
+  </div>
+</footer>
+
+<div class="callbar" id="callbar"><a class="btn btn-brass" href="tel:+380501873581"><svg><use href="#i-phone"/></svg>Зателефонувати</a></div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){
+      var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.dataset.t).hidden=!on;
+    });
+  });
+});
+var bar=document.getElementById('callbar');
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting)}).observe(document.getElementById('hero'));
+}else{bar.classList.add('on')}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3556046dccae470a8d703f119cfbdda8"}'></script>
+</body>
+</html>
