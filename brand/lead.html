@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Карточка клиента — Arvis</title>
+<!-- Карточка клиента для менеджера (бот снимает её Chrome'ом, 1080×1350): «🙋 Дай клиента».
+     Параметры: n — название, k — кто это, c — город, ph/ig — есть телефон / Instagram (1/0), d — демо готово (1/0),
+     t — paid | barter, m — имя менеджера, no — номер клиента у менеджера. Текст ставится через textContent. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arvis.css">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: var(--a-paper); }
+  body { font-family: var(--a-sans); color: var(--a-ink); }
+  .page { position: absolute; inset: 0; padding: 64px 72px; display: flex; flex-direction: column; gap: 28px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 16px; font: 800 44px/1 var(--a-head); }
+  .logo svg { width: 64px; height: 64px; }
+  .who { font: 700 30px/1 var(--a-sans); background: var(--a-sun); border: 4px solid var(--a-ink); border-radius: 999px; padding: 14px 26px; }
+  .name { background: var(--a-sheet); border: 5px solid var(--a-ink); border-radius: 40px; box-shadow: 12px 12px 0 var(--a-ink);
+          padding: 44px 48px 48px; position: relative; }
+  .name small { display: block; font: 500 30px/1.2 var(--a-sans); color: var(--a-muted); margin-bottom: 18px; }
+  #n { font: 800 96px/1.04 var(--a-head); letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
+  .stamp { position: absolute; right: -26px; top: -30px; transform: rotate(8deg); background: var(--a-coral); color: #fff;
+           font: 800 30px/1 var(--a-head); padding: 18px 24px; border: 4px solid var(--a-ink); border-radius: 18px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fact { border: 4px solid var(--a-ink); border-radius: 28px; padding: 24px 28px; background: var(--a-sheet); }
+  .fact b { display: block; font: 500 24px/1.2 var(--a-sans); color: var(--a-muted); margin-bottom: 10px; }
+  .fact span { font: 700 36px/1.15 var(--a-sans); }
+  .fact.good { background: var(--a-teal); }
+  .fact.bad { background: var(--a-coral); color: #fff; }
+  .fact.bad b, .fact.good b { color: inherit; opacity: .8; }
+  .kp { background: var(--a-ink); color: var(--a-paper); border-radius: 32px; padding: 30px 36px; }
+  .kp b { display: block; font: 500 24px/1.2 var(--a-sans); color: var(--a-sun); margin-bottom: 10px; }
+  .kp span { font: 700 38px/1.2 var(--a-sans); }
+  ol { list-style: none; padding: 0; margin: auto 0 0; display: grid; gap: 14px; counter-reset: s; }
+  ol li { counter-increment: s; display: flex; align-items: center; gap: 20px; font: 500 32px/1.2 var(--a-sans); }
+  ol li::before { content: counter(s); flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+                  background: var(--a-sun); border: 4px solid var(--a-ink); font: 800 26px/1 var(--a-head); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <span class="logo"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#12141a" stroke-width="13"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg>arvis</span>
+    <span class="who" id="who">клиент</span>
+  </div>
+  <div class="name">
+    <span class="stamp">нет сайта</span>
+    <small id="meta">кафе · город</small>
+    <h1 id="n">Название</h1>
+  </div>
+  <div class="facts">
+    <div class="fact" id="f-contact"><b>Как связаться</b><span id="contact">—</span></div>
+    <div class="fact" id="f-demo"><b>Демо-сайт</b><span id="demo">—</span></div>
+    <div class="fact"><b>Где нашли</b><span>карта города, сайта в карточке нет</span></div>
+    <div class="fact"><b>Что делать, если не отвечают</b><span>позвонить или взять следующего</span></div>
+  </div>
+  <div class="kp"><b>Что предлагаем</b><span id="kp">Сайт за 2 000 грн</span></div>
+  <ol>
+    <li>Найди номер в Telegram, Viber или WhatsApp</li>
+    <li>Отправь готовое сообщение из бота</li>
+    <li>Нажми кнопку под карточкой: так засчитается</li>
+  </ol>
+</div>
+<script>
+  const p = new URLSearchParams(location.search), g = k => (p.get(k) || '').trim();
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  set('n', g('n') || 'Без названия');
+  set('meta', [g('k'), g('c')].filter(Boolean).join(' · '));
+  set('who', (g('m') ? g('m') + ' · ' : '') + 'клиент №' + (g('no') || '1'));
+  const contact = [g('ph') === '1' ? 'телефон' : '', g('ig') === '1' ? 'Instagram' : ''].filter(Boolean).join(' + ');
+  set('contact', contact || 'только карта');
+  const demo = g('d') === '1';
+  set('demo', demo ? 'готов, ссылка в боте' : 'покажем пример');
+  document.getElementById('f-demo').classList.add(demo ? 'good' : 'bad');
+  document.getElementById('f-contact').classList.add(contact ? 'good' : 'bad');
+  set('kp', g('t') === 'barter' ? 'Сайт бесплатно — за отметку в сторис и отзыв' : 'Сайт за 2 000 грн — демо уже готово, доделаем под них');
+  if (g('t') !== 'barter' && !demo) set('kp', 'Сайт за 2 000 грн — покажем, как он будет выглядеть');
+  // длинное название — меньше кегль, чтобы влезло в 3 строки
+  const h = document.getElementById('n');
+  const fit = () => { let s = 96; h.style.fontSize = s + 'px'; while (h.scrollHeight > 3.3 * s && s > 48) { s -= 4; h.style.fontSize = s + 'px'; } };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else fit();
+</script>
+</body>
+</html>
