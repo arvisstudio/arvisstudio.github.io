@@ -4,84 +4,135 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>Карточка клиента — Arvis</title>
-<!-- Карточка клиента для менеджера (бот снимает её Chrome'ом, 1080×1350): «🙋 Дай клиента».
-     Параметры: n — название, k — кто это, c — город, ph/ig — есть телефон / Instagram (1/0), d — демо готово (1/0),
-     t — paid | barter, m — имя менеджера, no — номер клиента у менеджера. Текст ставится через textContent. -->
+<!-- Карточка клиента для менеджера (бот снимает её Chrome'ом локально, 1080×1350): «🙋 Дай клиента».
+     21.12 — по образцу карточки заказа Довеземо: цветная волна сверху, тёмный низ, чипы, крупный номер, порядок мессенджеров.
+     Параметры: n — название, k — кто это, c — город, p — номер («067 123 45 67»), pk — mobile|city|foreign|"" , pl — чей номер,
+     ig — есть Instagram (1/0), d — демо готово (1/0), t — paid|barter, m — имя менеджера, no — номер клиента у менеджера.
+     Текст ставится через textContent. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="arvis.css">
 <style>
-  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: var(--a-paper); }
-  body { font-family: var(--a-sans); color: var(--a-ink); }
-  .page { position: absolute; inset: 0; padding: 64px 72px; display: flex; flex-direction: column; gap: 28px; }
-  .top { display: flex; justify-content: space-between; align-items: center; }
-  .logo { display: flex; align-items: center; gap: 16px; font: 800 44px/1 var(--a-head); }
-  .logo svg { width: 64px; height: 64px; }
-  .who { font: 700 30px/1 var(--a-sans); background: var(--a-sun); border: 4px solid var(--a-ink); border-radius: 999px; padding: 14px 26px; }
-  .name { background: var(--a-sheet); border: 5px solid var(--a-ink); border-radius: 40px; box-shadow: 12px 12px 0 var(--a-ink);
-          padding: 44px 48px 48px; position: relative; }
-  .name small { display: block; font: 500 30px/1.2 var(--a-sans); color: var(--a-muted); margin-bottom: 18px; }
-  #n { font: 800 96px/1.04 var(--a-head); letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
-  .stamp { position: absolute; right: -26px; top: -30px; transform: rotate(8deg); background: var(--a-coral); color: #fff;
-           font: 800 30px/1 var(--a-head); padding: 18px 24px; border: 4px solid var(--a-ink); border-radius: 18px; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .fact { border: 4px solid var(--a-ink); border-radius: 28px; padding: 24px 28px; background: var(--a-sheet); }
-  .fact b { display: block; font: 500 24px/1.2 var(--a-sans); color: var(--a-muted); margin-bottom: 10px; }
-  .fact span { font: 700 36px/1.15 var(--a-sans); }
-  .fact.good { background: var(--a-teal); }
-  .fact.bad { background: var(--a-coral); color: #fff; }
-  .fact.bad b, .fact.good b { color: inherit; opacity: .8; }
-  .kp { background: var(--a-ink); color: var(--a-paper); border-radius: 32px; padding: 30px 36px; }
-  .kp b { display: block; font: 500 24px/1.2 var(--a-sans); color: var(--a-sun); margin-bottom: 10px; }
-  .kp span { font: 700 38px/1.2 var(--a-sans); }
-  ol { list-style: none; padding: 0; margin: auto 0 0; display: grid; gap: 14px; counter-reset: s; }
-  ol li { counter-increment: s; display: flex; align-items: center; gap: 20px; font: 500 32px/1.2 var(--a-sans); }
-  ol li::before { content: counter(s); flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-                  background: var(--a-sun); border: 4px solid var(--a-ink); font: 800 26px/1 var(--a-head); }
+  :root { --line: #2c2f3a; --soft: #9a9daa; --tg: #2aabee; --vb: #7360f2; --wa: #25d366; }
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: var(--a-ink); }
+  body { font-family: var(--a-sans); color: var(--a-paper); }
+  .hero { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: var(--a-sun); overflow: hidden; }
+  .hero svg.wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bar { position: absolute; left: 64px; right: 64px; top: 52px; display: flex; justify-content: space-between; align-items: center; }
+  .mark { width: 92px; height: 92px; border-radius: 24px; background: var(--a-ink); display: grid; place-items: center; }
+  .mark svg { width: 62px; height: 62px; }
+  .word { font: 800 64px/1 var(--a-head); color: var(--a-ink); letter-spacing: -0.02em; }
+  .page { position: absolute; left: 64px; right: 64px; top: 360px; bottom: 56px; display: flex; flex-direction: column; gap: 26px; }
+  .for { font: 700 30px/1 var(--a-sans); color: var(--a-sun); }
+  #n { font: 800 88px/1.02 var(--a-head); margin: -6px 0 0; letter-spacing: -0.02em; overflow-wrap: anywhere; color: #fff; }
+  #meta { font: 500 32px/1.2 var(--a-sans); color: var(--soft); margin-top: -10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 12px; border: 3px solid var(--line); border-radius: 999px; padding: 12px 22px;
+          font: 700 26px/1 var(--a-sans); color: #fff; }
+  .chip i { width: 16px; height: 16px; border-radius: 50%; background: var(--a-teal); }
+  .chip.no i { background: var(--a-coral); }
+  .box { border: 3px solid var(--line); border-radius: 30px; padding: 26px 30px; display: flex; gap: 26px; align-items: center; }
+  .ico { flex: none; width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: #1d2029; }
+  .ico svg { width: 40px; height: 40px; }
+  .box small { display: block; font: 500 24px/1.2 var(--a-sans); color: var(--soft); margin-bottom: 6px; }
+  .box b { display: block; font: 700 34px/1.2 var(--a-sans); color: #fff; }
+  .box em { display: block; font: 500 24px/1.25 var(--a-sans); color: var(--soft); font-style: normal; margin-top: 4px; }
+  .phone { border: 5px solid var(--a-sun); padding: 28px 30px; }
+  .phone .ico { width: 104px; height: 104px; border-radius: 50%; background: var(--a-sun); }
+  .phone .ico svg { width: 52px; height: 52px; }
+  #p { font: 800 66px/1 var(--a-head); color: var(--a-sun); letter-spacing: 0; white-space: nowrap; }
+  #pl { font: 500 26px/1.25 var(--a-sans); color: #fff; margin-top: 10px; display: block; }
+  .route small { display: block; font: 500 24px/1.2 var(--a-sans); color: var(--soft); margin-bottom: 14px; }
+  .steps { display: flex; align-items: center; gap: 10px; }
+  .st { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 22px; padding: 20px 8px;
+        font: 700 28px/1 var(--a-sans); color: #fff; white-space: nowrap; }
+  .st span { font: 800 22px/1 var(--a-head); width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,.22); display: grid; place-items: center; }
+  .st.tg { background: var(--tg); } .st.vb { background: var(--vb); } .st.wa { background: var(--wa); color: var(--a-ink); }
+  .st.ig { background: var(--a-coral); }
+  .st.skip { border: 3px dashed var(--a-coral); color: var(--a-coral); padding: 17px 8px; }
+  .arr { color: var(--soft); font: 700 30px/1 var(--a-sans); }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font: 500 26px/1.2 var(--a-sans); color: var(--soft); }
+  .foot b { color: var(--a-sun); font-weight: 700; }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="top">
-    <span class="logo"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#12141a" stroke-width="13"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg>arvis</span>
-    <span class="who" id="who">клиент</span>
+<div class="hero">
+  <svg class="wave" viewBox="0 0 1080 330" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 190 C180 120 300 250 520 190 C720 135 860 60 1080 120 L1080 330 L0 330 Z" fill="#ff5a3c"/>
+    <path d="M0 250 C220 200 360 300 600 240 C800 190 930 170 1080 210 L1080 330 L0 330 Z" fill="#12c2b0"/>
+    <path d="M0 300 C240 270 420 330 660 296 C840 270 960 280 1080 290 L1080 330 L0 330 Z" fill="#12141a"/>
+  </svg>
+  <div class="bar">
+    <span class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#f4f0e6" stroke-width="13"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg></span>
+    <span class="word">arvis</span>
   </div>
-  <div class="name">
-    <span class="stamp">нет сайта</span>
-    <small id="meta">кафе · город</small>
-    <h1 id="n">Название</h1>
-  </div>
-  <div class="facts">
-    <div class="fact" id="f-contact"><b>Как связаться</b><span id="contact">—</span></div>
-    <div class="fact" id="f-demo"><b>Демо-сайт</b><span id="demo">—</span></div>
-    <div class="fact"><b>Где нашли</b><span>карта города, сайта в карточке нет</span></div>
-    <div class="fact"><b>Что делать, если не отвечают</b><span>позвонить или взять следующего</span></div>
-  </div>
-  <div class="kp"><b>Что предлагаем</b><span id="kp">Сайт за 2 000 грн</span></div>
-  <ol>
-    <li>Найди номер в Telegram, Viber или WhatsApp</li>
-    <li>Отправь готовое сообщение из бота</li>
-    <li>Нажми кнопку под карточкой: так засчитается</li>
-  </ol>
 </div>
+
+<div class="page">
+  <div class="for" id="for">Клиент №1</div>
+  <h1 id="n">Название</h1>
+  <div id="meta">кафе, город</div>
+  <div class="chips" id="chips"></div>
+
+  <div class="box">
+    <span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="24" rx="4" fill="none" stroke="#ffcf3f" stroke-width="4"/><path d="M4 14h32" stroke="#ffcf3f" stroke-width="4"/><path d="M14 36h12" stroke="#ffcf3f" stroke-width="4" stroke-linecap="round"/></svg></span>
+    <div><small>Что предложить</small><b id="kp">Сайт за 2 000 грн</b><em id="kp2"></em></div>
+  </div>
+
+  <div class="box phone">
+    <span class="ico"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M17 6c2 0 3 1 4 3l3 7c1 2 0 4-1 5l-3 3c2 5 6 9 11 11l3-3c1-1 3-2 5-1l7 3c2 1 3 2 3 4v6c0 3-2 5-5 5C24 48 4 28 4 11c0-3 2-5 5-5z" fill="#12141a"/></svg></span>
+    <div><div id="p">нет номера</div><span id="pl"></span></div>
+  </div>
+
+  <div class="route">
+    <small id="rt">Куда писать — строго по порядку</small>
+    <div class="steps" id="steps"></div>
+  </div>
+
+  <div class="foot"><span>Нашли на карте города, сайта нет</span><b id="lead">ведёт менеджер</b></div>
+</div>
+
 <script>
   const p = new URLSearchParams(location.search), g = k => (p.get(k) || '').trim();
-  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  const $ = id => document.getElementById(id);
+  const set = (id, v) => { $(id).textContent = v; };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
   set('n', g('n') || 'Без названия');
-  set('meta', [g('k'), g('c')].filter(Boolean).join(' · '));
-  set('who', (g('m') ? g('m') + ' · ' : '') + 'клиент №' + (g('no') || '1'));
-  const contact = [g('ph') === '1' ? 'телефон' : '', g('ig') === '1' ? 'Instagram' : ''].filter(Boolean).join(' + ');
-  set('contact', contact || 'только карта');
-  const demo = g('d') === '1';
-  set('demo', demo ? 'готов, ссылка в боте' : 'покажем пример');
-  document.getElementById('f-demo').classList.add(demo ? 'good' : 'bad');
-  document.getElementById('f-contact').classList.add(contact ? 'good' : 'bad');
-  set('kp', g('t') === 'barter' ? 'Сайт бесплатно — за отметку в сторис и отзыв' : 'Сайт за 2 000 грн — демо уже готово, доделаем под них');
-  if (g('t') !== 'barter' && !demo) set('kp', 'Сайт за 2 000 грн — покажем, как он будет выглядеть');
-  // длинное название — меньше кегль, чтобы влезло в 3 строки
-  const h = document.getElementById('n');
-  const fit = () => { let s = 96; h.style.fontSize = s + 'px'; while (h.scrollHeight > 3.3 * s && s > 48) { s -= 4; h.style.fontSize = s + 'px'; } };
+  set('meta', [g('k'), g('c')].filter(Boolean).join(', '));
+  set('for', 'Клиент №' + (g('no') || '1') + ' на сегодня');
+  set('lead', g('m') ? 'ведёт ' + g('m') : 'ведёт менеджер');
+
+  const kind = g('pk'), demo = g('d') === '1', ig = g('ig') === '1', msg = kind === 'mobile' || kind === 'foreign';
+  const chips = [['нет сайта', 'no'], [msg ? 'мессенджеры есть' : (kind === 'city' ? 'городской номер' : 'без номера'), msg ? '' : 'no']];
+  if (ig) chips.push(['Instagram есть', '']);
+  chips.push([demo ? 'демо готово' : 'демо будет позже', demo ? '' : 'no']);
+  for (const [t, c] of chips) { const ch = el('span', 'chip ' + c); ch.append(el('i'), document.createTextNode(t)); $('chips').append(ch); }
+
+  if (g('t') === 'barter') { set('kp', 'Сайт бесплатно'); set('kp2', 'взамен — отметка в сторис и отзыв'); }
+  else { set('kp', 'Сайт за 2 000 грн'); set('kp2', demo ? 'демо уже сделали — покажи им ссылку из бота' : 'покажи пример из портфолио'); }
+
+  if (g('p')) set('p', g('p'));
+  set('pl', msg ? (g('pl') || 'номер') + ' — ищи в мессенджерах'
+               : kind === 'city' ? 'городской — мессенджеров у него нет' : '');
+
+  const steps = $('steps');
+  const step = (cls, no, text) => { const s = el('div', 'st ' + cls); if (no) s.append(el('span', '', no)); s.append(document.createTextNode(text)); return s; };
+  const arrow = () => el('span', 'arr', '→');
+  if (msg) {
+    steps.append(step('tg', '1', 'Telegram'), arrow(), step('vb', '2', 'Viber'), arrow(), step('wa', '3', 'WhatsApp'), arrow(), step('skip', '', 'не пиши'));
+  } else if (ig) {
+    set('rt', 'Мессенджеров нет — пиши в Instagram');
+    steps.append(step('ig', '1', 'Instagram'), arrow(), step('skip', '', 'нет ответа — следующий'));
+  } else {
+    set('rt', 'Писать некуда');
+    steps.append(step('skip', '', 'жми «Следующий клиент»'));
+  }
+
+  // длинное название — меньше кегль, максимум 2 строки
+  const h = $('n');
+  const fit = () => { let s = 88; h.style.fontSize = s + 'px'; while (h.scrollHeight > 2.2 * s && s > 44) { s -= 4; h.style.fontSize = s + 'px'; } };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else fit();
 </script>
 </body>

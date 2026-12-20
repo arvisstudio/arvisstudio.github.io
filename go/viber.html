@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Открываю Viber…</title>
+<!-- Кнопка «💜 Viber» из бота Arvis: Telegram не пускает ссылки viber:// в кнопки, поэтому бот ведёт сюда,
+     а страница сразу открывает чат в Viber. Номер — после #, он не уходит на сервер. -->
+<link rel="icon" href="../brand/favicon.svg">
+<style>
+  :root { --paper: #f4f0e6; --ink: #12141a; --viber: #7360f2; --sun: #ffcf3f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--paper); color: var(--ink);
+         font: 500 18px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+  main { width: min(420px, 100%); background: #fff; border: 3px solid var(--ink); border-radius: 28px; box-shadow: 8px 8px 0 var(--ink);
+         padding: 28px 24px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .num { font: 800 34px/1.1 ui-monospace, Consolas, monospace; letter-spacing: .02em; margin: 14px 0 20px; user-select: all; }
+  a.btn, button { display: block; width: 100%; border: 3px solid var(--ink); border-radius: 18px; padding: 16px; font: 700 19px/1 inherit;
+                  text-decoration: none; cursor: pointer; margin-top: 12px; }
+  a.btn { background: var(--viber); color: #fff; }
+  button { background: var(--sun); color: var(--ink); }
+  a.btn:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  p { margin: 18px 0 0; color: #5a5d66; font-size: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Открываю чат в Viber…</h1>
+  <div class="num" id="num">—</div>
+  <a class="btn" id="open" href="#">Открыть Viber</a>
+  <button type="button" id="copy">Скопировать номер</button>
+  <p id="hint">Не открылось — скопируй номер и найди его в Viber сам. Нет его там — вернись в бота и жми «🟢 WhatsApp».</p>
+</main>
+<script>
+  const d = (location.hash.slice(1).match(/\d{9,15}/) || [''])[0];
+  const num = document.getElementById('num'), open = document.getElementById('open');
+  if (d) {
+    num.textContent = d.startsWith('380') && d.length === 12
+      ? '0' + d.slice(3, 5) + ' ' + d.slice(5, 8) + ' ' + d.slice(8, 10) + ' ' + d.slice(10) : '+' + d;
+    open.href = 'viber://chat?number=%2B' + d;
+    setTimeout(() => { location.href = open.href; }, 300);
+  } else {
+    num.textContent = 'нет номера';
+    open.hidden = true;
+  }
+  document.getElementById('copy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(num.textContent.replace(/\s/g, '')); e.target.textContent = 'Скопировано ✓'; }
+    catch { e.target.textContent = 'Выдели номер и скопируй'; }
+  });
+</script>
+</body>
+</html>
