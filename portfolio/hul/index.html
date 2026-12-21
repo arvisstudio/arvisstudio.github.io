@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гул — колонка, у якій звук видно</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: чорна магнітна рідина підстрибує шипами під музику, яку ви складаєте самі.">
+<meta property="og:title" content="Гул — колонка, у якій звук видно">
+<meta property="og:description" content="Концепт-сайт від Arvis: увімкніть бочку й бас, і рідина затанцює.">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/hul-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff6fb1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root { --fg: #14060d; --bg: #ff6fb1; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #ff6fb1; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--bg); color: var(--fg); font: 400 18px/1.5 Rubik, system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.plate { background: #14060d; color: #fff; font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
+.plate a { color: #ffd21f; font-weight: 700; }
+header { position: absolute; inset: 0 0 auto; z-index: 3; }
+main { position: relative; z-index: 2; }
+section { height: 170svh; }
+.t { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 20px 28px; }
+h1, h2 { margin: 0; font-weight: 900; letter-spacing: -.03em; line-height: .98; text-wrap: balance; }
+h1, h2 { font-size: clamp(35px, 10vw, 46px); }
+p { margin: 14px 0 0; max-width: 30em; text-wrap: pretty; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 18px; padding: 0 26px; border: 0; border-radius: 16px; background: var(--fg); color: var(--bg); font: 700 18px/1 Rubik, sans-serif; text-decoration: none; cursor: pointer; transition: border-radius .25s; }
+.btn:hover { border-radius: 28px; }
+.pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; width: min(100%, 440px); }
+.pads button { position: relative; min-height: 72px; padding: 12px 16px; border: 3px solid var(--fg); border-radius: 18px; background: none; color: inherit; font: 700 19px/1.1 Rubik, sans-serif; text-align: left; cursor: pointer; transition: border-radius .2s, transform .1s; }
+.pads button:active { transform: scale(.96); }
+.pads button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-radius: 36px; padding-left: 26px; }
+.pick { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.pick button { width: 58px; height: 58px; border: 4px solid var(--fg); border-radius: 50%; cursor: pointer; transition: border-radius .25s; }
+.pick button[aria-pressed=true] { border-radius: 16px; box-shadow: inset 0 0 0 4px var(--bg); }
+#cn { font-weight: 700; }
+footer { position: relative; z-index: 2; background: #14060d; color: #fff; padding: 14px 20px; font-size: 16px; display: flex; flex-wrap: wrap; gap: 0 28px; }
+footer span, footer a.l { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 900px) {
+  body { font-size: 20px; }
+  .t { justify-content: center; padding: 60px 0 0 5vw; width: 42vw; max-width: 660px; }
+  p { max-width: 23em; }
+  section:first-child .t { justify-content: flex-end; padding-bottom: 7vh; }
+  h1, h2 { font-size: clamp(48px, 4.7vw, 78px); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><div class="plate">Концепт-сайт від <b>Arvis</b>: такої марки немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div></header>
+
+<main id="top">
+  <section><div class="t">
+    <h1>Звук, який видно</h1>
+    <p>Це магнітна рідина. Проведіть поруч рукою, і вона потягнеться до вас.</p>
+    <button class="btn" data-play>Увімкнути звук</button>
+  </div></section>
+  <section><div class="t">
+    <h2>Вона живе в колонці</h2>
+    <p>Під скляним куполом стоїть магніт. Музика міняє його силу сотні разів на секунду, і рідина встигає за кожною нотою.</p>
+  </div></section>
+  <section><div class="t">
+    <h2>Зіграйте їй щось</h2>
+    <p>Вмикайте по одному або все разом. Помилитися неможливо: доріжки самі потрапляють у ритм.</p>
+    <div class="pads" id="pads" role="group" aria-label="Доріжки"></div>
+  </div></section>
+  <section><div class="t">
+    <h2>Один колір на все</h2>
+    <p>Корпус зливається зі стіною, і видно лише музику. Зараз це <span id="cn">полуниця</span>.</p>
+    <div class="pick" id="pick" role="group" aria-label="Колір колонки"></div>
+  </div></section>
+  <section><div class="t">
+    <h2>Ваш сайт теж може зазвучати</h2>
+    <p>Рідину, колонку й музику створює код: жодного відео, фото чи запису. Це зробила студія Arvis.</p>
+    <a class="btn" href="https://t.me/arvisstudio_bot" target="_blank" rel="noopener">Написати в Telegram</a>
+  </div></section>
+</main>
+<footer><span>Сайт зроблено командою&nbsp;<a href="https://arvisstudio.github.io">Arvis</a></span><a class="l" href="../">Інші роботи</a></footer>
+
+<script type="module">
+import { mountStage, damp, smooth } from '../3d/stage.js';
+const $ = (id) => document.getElementById(id), STILL = /still/.test(location.search), PI = Math.PI;
+const secs = [...document.querySelectorAll('section')];
+const LOOK = [['полуниця', '#ff6fb1'], ['лимон', '#ffd11a'], ['м\'ята', '#2fd3a0'], ['морква', '#ff6a21'], ['хмара', '#eeeae4']];
+let look = 0;
+/* r — розмір краплі, s — чи є колонка, z — наближення, many — скільки колонок навколо */
+const KEY = [
+  { r: 1, s: 0, z: 1, many: 0, tilt: 0, w: 1, bg: '#ff6fb1' },
+  { r: 0, s: 1, z: 1, many: 0, tilt: .1, w: 0, bg: '#ffd11a' },
+  { r: 0, s: 1, z: 1.34, many: 0, tilt: .02, w: 0, bg: '#ff5a1f' },
+  { r: 0, s: 1, z: 1, many: 0, tilt: .16, w: 0 },
+  { r: 0, s: 1, z: .56, many: 1, tilt: .42, w: 0 },
+];
+/* скільки місця над заголовком: на телефоні предмет не має права зайти на текст */
+const heads = secs.map((s) => s.querySelector('h1, h2')), foot = document.querySelector('footer'), room = (i) => (heads[i].offsetTop - Math.max(0, innerHeight - foot.getBoundingClientRect().top)) / innerHeight;
+function where() {
+  const y = scrollY + innerHeight / 2; let i = 0;
+  for (let k = 0; k < secs.length; k++) if (secs[k].offsetTop <= y) i = k;
+  const x = (y - secs[i].offsetTop) / secs[i].offsetHeight - .5, a = Math.abs(x), d = .2;
+  return Math.min(KEY.length - 1, Math.max(0, a < d ? i : i + Math.sign(x) * (a - d) / (.5 - d) * .5));
+}
+
+/* ---------- музика: чотири доріжки в одному ритмі, усе синтезує браузер ---------- */
+const TR = ['Бочка', 'Бас', 'Тарілка', 'Мелодія'], on = [false, false, false, false], BPM = 112, ST = 60 / BPM / 4;
+let ac, an, out, bins, step = 0, nextT = 0, timer = 0, noise; const hit = [];
+const BASS = [36, 0, 0, 36, 0, 0, 39, 0, 41, 0, 0, 41, 0, 34, 0, 0], LEAD = [72, 0, 0, 75, 0, 79, 0, 0, 77, 0, 75, 0, 0, 70, 0, 0], hz = (m) => 440 * 2 ** ((m - 69) / 12);
+function boot() {
+  if (ac) return; ac = new AudioContext(); out = ac.createDynamicsCompressor(); an = ac.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .55; bins = new Uint8Array(an.frequencyBinCount);
+  const g = ac.createGain(); g.gain.value = .75; out.connect(g).connect(an); an.connect(ac.destination);
+  noise = ac.createBuffer(1, ac.sampleRate * .3, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+const env = (t, a, len) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len); g.connect(out); return g; };
+function play(i, t, s) {
+  if (i === 0 && s % 4 === 0) { const o = ac.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(44, t + .11); o.connect(env(t, .95, .34)); o.start(t); o.stop(t + .36); hit.push([t, 0]); }
+  if (i === 1 && BASS[s]) { const o = ac.createOscillator(), f = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = hz(BASS[s] + 12); f.type = 'lowpass'; f.Q.value = 7; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(140, t + .22); o.connect(f).connect(env(t, .38, .3)); o.start(t); o.stop(t + .32); hit.push([t, 1]); }
+  if (i === 2 && s % 4 !== 0) { const o = ac.createBufferSource(), f = ac.createBiquadFilter(); o.buffer = noise; f.type = 'highpass'; f.frequency.value = 7500; o.connect(f).connect(env(t, s % 4 === 2 ? .3 : .11, s % 4 === 2 ? .12 : .045)); o.start(t); o.stop(t + .14); hit.push([t, 2]); }
+  if (i === 3 && LEAD[s]) { for (const [k, a] of [[1, .15], [2.005, .06], [.5, .08]]) { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = hz(LEAD[s]) * k; o.connect(env(t, a, .46)); o.start(t); o.stop(t + .5); } hit.push([t, 3]); }
+}
+function pump() { if (document.hidden) { nextT = ac.currentTime + .1; return; } while (nextT < ac.currentTime + .12) { for (let i = 0; i < 4; i++) if (on[i]) play(i, nextT, step % 16); nextT += ST; step++; } }
+function sync() {
+  const any = on.some(Boolean);
+  if (any) { boot(); ac.resume(); if (!timer) { nextT = ac.currentTime + .06; step = 0; timer = setInterval(pump, 30); } } else if (timer) { clearInterval(timer); timer = 0; }
+  [...$('pads').children].forEach((b, i) => b.setAttribute('aria-pressed', on[i])); document.querySelector('[data-play]').textContent = any ? 'Вимкнути звук' : 'Увімкнути звук';
+}
+TR.forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', false); b.onclick = () => { on[i] = !on[i]; sync(); }; $('pads').append(b); });
+document.querySelector('[data-play]').onclick = () => { const v = !on.some(Boolean); on.fill(v); sync(); };
+/* сила кожної доріжки зараз; без звуку рідина тихо дихає сама */
+const lev = [0, 0, 0, 0];
+function listen(t, dt) {
+  const live = timer && ac; for (let i = 0; i < 4; i++) lev[i] *= Math.exp(-dt * [6.5, 5.5, 13, 4.2][i]);
+  if (live) { const now = ac.currentTime - (ac.outputLatency || 0); while (hit.length && hit[0][0] <= now) { lev[hit[0][1]] = 1; hit.shift(); } }
+  else { hit.length = 0; const b = t * 1.15 % 1; lev[0] = Math.max(lev[0], .55 * Math.exp(-b * 5)); lev[3] = Math.max(lev[3], .3 + .25 * Math.sin(t * 1.3)); }
+}
+
+const model = {
+  create(THREE, { weak, renderer, scene, camera }) {
+    renderer.toneMapping = THREE.LinearToneMapping;
+    const phone = innerWidth < 900, root = new THREE.Group();
+    scene.children.filter((o) => o.isLight).forEach((l) => { l.visible = false; });
+    const srgb = (h) => new THREE.Color(h).convertLinearToSRGB(), bg = srgb(KEY[0].bg);
+
+    /* ---------- рідина: куля, вкрита шипами. Кожна вершина знає свій найближчий шип ---------- */
+    const fib = (n) => Array.from({ length: n }, (_, i) => { const y = 1 - (i + .5) / n * 2, r = Math.sqrt(1 - y * y), a = i * 2.399963; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
+    function blobGeo(det, n) {
+      const seeds = fib(n), ico = new THREE.IcosahedronGeometry(1, det), p = ico.attributes.position, m = p.count, S = new Float32Array(m * 3), D = new Float32Array(m * 2);
+      for (let i = 0; i < m; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); let a = -2, b = -2, k = 0; for (let j = 0; j < n; j++) { const q = seeds[j], d = x * q[0] + y * q[1] + z * q[2]; if (d > a) { b = a; a = d; k = j; } else if (d > b) b = d; }
+        S.set(seeds[k], i * 3); D[i * 2] = Math.acos(Math.min(1, a)); D[i * 2 + 1] = Math.acos(Math.min(1, b)); }
+      ico.setAttribute('seed', new THREE.BufferAttribute(S, 3)); ico.setAttribute('near', new THREE.BufferAttribute(D, 2)); ico.deleteAttribute('uv'); return ico;
+    }
+    const REFL = `
+      uniform vec3 bg; vec3 lampOnly; float box(vec2 p, vec2 c, vec2 s, float e) { vec2 d = abs(p - c) - s; return smoothstep(e, -e, max(d.x, d.y)); }
+      vec3 room(vec3 r) {                                             // студія: стіни кольору сторінки, вікна й лампи
+        vec3 lin = pow(bg, vec3(2.2)); vec3 c = lin * mix(.12, .95, smoothstep(-.75, .75, r.y));
+        c += lin * .5 * smoothstep(.2, 1., -r.z);
+        float f = max(r.z, .001); vec2 q = r.xy / (abs(r.z) + .35);
+        vec3 wl = c; c = vec3(0.); float win = box(q, vec2(-1.05, .95), vec2(.46, .5), .03) * step(-.2, r.z); win *= 1. - .85 * (box(q, vec2(-1.05, .95), vec2(.022, .6), .012) + box(q, vec2(-1.05, .95), vec2(.6, .022), .012));
+        c += vec3(1., .98, .94) * 3.6 * win;
+        c += vec3(1.) * 2.6 * box(q, vec2(1.5, .2), vec2(.1, 1.15), .03) * step(-.3, r.z);
+        c += vec3(1., .96, .9) * 1.3 * smoothstep(.82, .95, r.y);
+        c += lin * .5 * smoothstep(-.55, -.95, r.y);
+        c *= smoothstep(-.35, .1, r.y); lampOnly = c; return c + wl; }`;
+    const VERT = (inst) => `
+      attribute vec3 seed; attribute vec2 near; ${inst ? 'attribute vec4 spot;' : ''} uniform float t, amp, base; uniform vec4 lv, mag; varying vec3 N, W; varying float H;
+      float wob(vec3 d) { return .055 * sin(d.x * 3.1 + t * 1.3) + .05 * sin(d.y * 3.7 - t * 1.1 + d.z * 2.) + .035 * sin(d.z * 5.3 + t * 1.9 + d.x * 2.4); }
+      void main() {
+        float ph = ${inst ? 'spot.w' : '0.'}; vec4 L = lv; ${inst ? 'L *= .62 + .55 * sin(ph * 2.4 + t * 3.2);' : ''}
+        vec3 d = normalize(position); float a = near.x, b = near.y, f = clamp(2. * a / (a + b), 0., 1.);
+        /* скільки сили в цього шипа */
+        float ring = .5 + .5 * sin(acos(clamp(seed.y, -1., 1.)) * 7. - t * 5.), rnd = fract(sin(dot(seed, vec3(12.9, 78.2, 37.7))) * 4375.5);
+        float pow_ = .1 + L.x * (.75 + .35 * seed.y) + L.y * (.35 + .55 * ring) + L.z * step(.62, rnd) * .8 + L.w * (.12 + .5 * smoothstep(.1, .95, sin(seed.x * 3. + t * 1.4) * cos(seed.z * 3. - t)));
+        float m = mag.w * exp((dot(seed, normalize(mag.xyz)) - 1.) * 5.5); pow_ += m * 1.7; pow_ = 1.75 * (1. - exp(-pow_ / 1.35));
+        float h = amp * pow_ * .5, sh = pow(1. - f, 1.9), sl = 1.9 * pow(1. - f, .9) * 2. / (a + b);
+        float w = wob(d) * (1. + L.x * 1.2), e = .02; vec3 t1 = normalize(cross(d, vec3(.31, .9, .2))), t2 = cross(d, t1);
+        vec3 grad = t1 * (wob(normalize(d + t1 * e)) - w) / e + t2 * (wob(normalize(d + t2 * e)) - w) / e;
+        float pull = m * .16, r = base * (1. + w + pull) + h * sh; vec3 to = seed - d * dot(seed, d); to /= max(length(to), 1e-4);
+        vec3 n = normalize(d - (to * h * sl * smoothstep(0., .02, a) + grad * base) / r); vec3 P = d * r; P.y *= mix(1., .94, step(.0, -d.y));
+        H = sh * min(1., pow_) ; vec4 wp = ${inst ? 'vec4(P * spot.z * 1. + vec3(spot.x, 0., spot.y), 1.)' : 'vec4(P, 1.)'}; wp = modelMatrix * wp; W = wp.xyz; N = normalize(mat3(modelMatrix) * n); gl_Position = projectionMatrix * viewMatrix * wp; }`;
+    const FRAG = `varying vec3 N, W; varying float H; uniform float glassy; ${REFL}
+      void main() { vec3 n = normalize(N), v = normalize(cameraPosition - W); float nv = clamp(dot(n, v), 0., 1.); vec3 r = reflect(-v, n);
+        float F = pow(1. - nv, 3.); float ao = mix(.35, 1., smoothstep(.0, .3, H)) * mix(.6, 1., smoothstep(-.9, .2, n.y));
+        vec3 al = room(r), wl2 = al - lampOnly; vec3 l1 = normalize(vec3(-.55, .8, .75)), l2 = normalize(vec3(.95, .12, .5)), l3 = normalize(vec3(-.8, -.35, .35)); vec3 hv = normalize(l1 + v), hr = normalize(l2 + v), hb = normalize(l3 + v);
+        float g1 = pow(max(dot(n, hv), 0.), 260.) * 7. + pow(max(dot(n, hv), 0.), 26.) * .16, g2 = pow(max(dot(n, hr), 0.), 90.) * 1.6, g3 = pow(max(dot(n, hb), 0.), 40.) * .28;
+        vec3 c = vec3(.0025) + wl2 * (.003 + .085 * F * F) * ao + lampOnly * (.16 + .5 * F) * ao + (vec3(1., .98, .95) * (g1 + g2) + pow(bg, vec3(2.2)) * g3 * 2.) * mix(.5, 1., ao); c = c / (1. + c * .1);
+        gl_FragColor = vec4(pow(c, vec3(1. / 2.2)), 1.); }`;
+    const U = { t: { value: 0 }, amp: { value: 1 }, base: { value: 1 }, lv: { value: new THREE.Vector4() }, mag: { value: new THREE.Vector4(0, 0, 1, 0) }, bg: { value: bg }, glassy: { value: 0 } };
+    const blob = new THREE.Mesh(blobGeo(weak ? 34 : phone ? 46 : 74, phone ? 96 : 118), new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT(false), fragmentShader: FRAG })); blob.frustumCulled = false; root.add(blob);
+
+    /* ---------- колонка: корпус і купол, той самий колір, що й стіна ---------- */
+    const rig = new THREE.Group(); root.add(rig);
+    const lathe = (pts, s = 128) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), phone ? 72 : s);
+    const round = (r, y0, y1, k) => { const p = [[0, y0]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * PI / 2; p.push([r - k + Math.sin(a) * k, y0 + k - Math.cos(a) * k]); } for (let i = 0; i <= 10; i++) { const a = i / 10 * PI / 2; p.push([r - k + Math.cos(a) * k, y1 - k + Math.sin(a) * k]); } return p; };
+    const SHELL = (inst) => ({ uniforms: { ...U, grille: { value: 1 } }, vertexShader: `${inst ? 'attribute vec4 spot;' : ''} varying vec3 N, W, O; void main() { O = position; vec4 wp = modelMatrix * vec4(${inst ? 'position * spot.z + vec3(spot.x, 0., spot.y)' : 'position'}, 1.); W = wp.xyz; N = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `varying vec3 N, W, O; uniform float grille, t; uniform vec4 lv; ${REFL}
+        void main() { vec3 n = normalize(N), v = normalize(cameraPosition - W); float a = atan(O.z, O.x), side = smoothstep(.5, .9, 1. - abs(n.y)) * grille;
+          /* решітка: круглі отвори рядами, тінь у кожному */
+          vec2 g = vec2(a * 128. / 6.28318, O.y / .0745); g.x += .5 * mod(floor(g.y), 2.); vec2 c0 = fract(g) - .5; float band = smoothstep(-2.42, -2.36, O.y) * smoothstep(-1.28, -1.34, O.y), px = fwidth(g.y) * .9;
+          float hole = smoothstep(.31 + px, .31 - px, length(c0)) * band * side, inner = smoothstep(.31, .1, length(c0 + vec2(0., .1)));
+          vec3 lin = pow(bg, vec3(2.2)); vec3 L = normalize(vec3(-.55, .75, .62)); float dif = max(0., dot(n, L)), wrap = max(0., dot(n, L) * .5 + .5);
+          vec3 c = lin * (.26 + .74 * wrap * wrap + .22 * dif + .1 * n.y); float F = .04 + .5 * pow(1. - max(dot(n, v), 0.), 4.);
+          c += room(reflect(-v, n)) * F * .32 * (1. - hole); c = mix(c, lin * lin * (.05 + .22 * inner), hole * .93);
+          c *= mix(.62, 1., smoothstep(-2.72, -2.3, O.y)); float lip = smoothstep(.9, 1., n.y) * smoothstep(1.32, .8, length(O.xz)); c *= 1. - .72 * lip;
+          gl_FragColor = vec4(pow(c, vec3(1. / 2.2)), 1.); }` });
+    const bodyG = lathe([...round(1.42, -2.72, -1.02, .2).slice(0, -1), [1.2, -1.02], [1.17, -1.06], [.42, -1.06], [.27, -.98], [.2, -.8], [.18, -.4], [0, -.4]]);
+    const box = new THREE.Mesh(bodyG, new THREE.ShaderMaterial(SHELL(false))); rig.add(box);
+    const knob = new THREE.Mesh(lathe(round(.17, -.05, .06, .03), 48), new THREE.ShaderMaterial({ ...SHELL(false) })); knob.material.uniforms.grille = { value: 0 }; knob.rotation.x = PI / 2; knob.position.set(0, -1.85, 1.42); rig.add(knob); knob.visible = false;
+    const domeP = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * (PI * .5); domeP.push([Math.cos(a) * 1.2, .06 + Math.sin(a) * 1.22]); } domeP.unshift([1.2, -1.04], [1.2, -.6]);
+    const domeM = (inst) => new THREE.ShaderMaterial({ uniforms: { ...U, k: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.FrontSide,
+      vertexShader: SHELL(inst).vertexShader, fragmentShader: `varying vec3 N, W, O; uniform float k; ${REFL} void main() { vec3 n = normalize(N), v = normalize(cameraPosition - W); float f = pow(1. - abs(dot(n, v)), 3.); vec3 q = room(reflect(-v, n)) - pow(bg, vec3(2.2)) * .5; vec3 c = max(q, 0.) * (.16 + .75 * f) + vec3(.35) * pow(f, 2.2); gl_FragColor = vec4(pow(max(c, 0.), vec3(1. / 1.7)) * k, (.04 + .38 * f) * k); }` });
+    const domeG = lathe(domeP), dome = new THREE.Mesh(domeG, domeM(false)); dome.renderOrder = 5; rig.add(dome);
+
+    /* гурт: ще колонки довкола, кожна танцює зі своїм запізненням */
+    const spots = []; for (let j = -3; j <= 5; j++) for (let i = -5; i <= 5; i++) { if ((!i && !j) || i * 3.7 + (j & 1 ? 1.85 : 0) < (phone ? -99 : -3.4) || (phone && j < 0)) continue; spots.push(i * 3.7 + (j & 1 ? 1.85 : 0), -j * 3.3, 1, Math.hypot(i * 1.1, j) ); }
+    const inst = (g) => { const q = new THREE.InstancedBufferGeometry(); q.index = g.index; for (const n in g.attributes) q.setAttribute(n, g.attributes[n]); q.setAttribute('spot', new THREE.InstancedBufferAttribute(new Float32Array(spots), 4)); q.instanceCount = spots.length / 4; return q; };
+    const crowd = new THREE.Group(); root.add(crowd); const lowB = blobGeo(weak || phone ? 13 : 20, 74), low = (p, n) => new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, y)), n);
+    const cb = new THREE.Mesh(inst(lowB), new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT(true), fragmentShader: FRAG })), cs = new THREE.Mesh(inst(low([...round(1.42, -2.72, -1.02, .2).filter((_, i) => i % 3 === 0), [1.2, -1.02], [0, -1.06]], 40)), new THREE.ShaderMaterial(SHELL(true))), cd = new THREE.Mesh(inst(low(domeP.filter((_, i) => i % 3 === 0 || i < 2 || i === domeP.length - 1), 36)), domeM(true));
+    for (const m of [cs, cb, cd]) { m.frustumCulled = false; crowd.add(m); } cd.renderOrder = 4;
+
+    /* ---------- стіна: колір, світло, велике слово, м'які тіні ---------- */
+    const wc = document.createElement('canvas'); wc.width = 2048; wc.height = 820; const wt = new THREE.CanvasTexture(wc); wt.anisotropy = 4;
+    const paint = () => { const x = wc.getContext('2d'); x.clearRect(0, 0, 2048, 820); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '400 400px "Rubik Mono One"'; const k = 2010 / x.measureText('ГУЛ').width; x.font = `400 ${400 * k}px "Rubik Mono One"`; x.fillText('ГУЛ', 1024, 800); wt.needsUpdate = true; };
+    paint(); document.fonts.load('400 100px "Rubik Mono One"', 'ГУЛ').then(paint);
+    const WU = { bg: { value: bg }, tex: { value: wt }, asp: { value: 1 }, w: { value: 1 }, wy: { value: .5 }, sh: { value: new THREE.Vector4(.5, .5, .2, .2) }, fl: { value: new THREE.Vector4(.5, .2, .3, 0) }, puls: { value: 0 }, t: U.t };
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: WU, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 1., 1.); }',
+      fragmentShader: `varying vec2 v; uniform vec3 bg; uniform sampler2D tex; uniform float asp, w, wy, puls, t; uniform vec4 sh, fl; float h(vec2 p) { return fract(sin(dot(p, vec2(12.98, 78.23))) * 43758.5); }
+        void main() { vec2 p = vec2((v.x - sh.x) * asp, v.y - sh.y); float d = length(p); vec3 c = bg * mix(1.05, .84, smoothstep(.2, 1.2, d));
+          vec2 q = vec2((v.x - .5) * (1. - puls * .035) + .5, (v.y - wy) * 2.4976 / asp); float m = (q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1.) ? texture2D(tex, q).a : 0.; c = mix(c, min(vec3(1.), bg * 1.02 + .24), m * w);
+          /* світло з вікна на стіні */
+          vec2 s = mat2(.94, .34, -.2, .98) * (p - vec2(-.42, .2)); float win = smoothstep(.36, .3, abs(s.x)) * smoothstep(.3, .24, abs(s.y)) * smoothstep(.006, .022, abs(s.x)) * smoothstep(.006, .022, abs(s.y - .02)); c = mix(c, min(vec3(1.), c * 1.07 + .06), win * .75);
+          vec2 o = (v - sh.xy - vec2(.05 / asp, -.05)) / sh.zw; c *= 1. - .34 * exp(-dot(o, o) * 1.25);
+          vec2 f = (v - fl.xy) / vec2(fl.z, fl.z * asp * .2); c *= 1. - .5 * fl.w * exp(-dot(f, f) * 1.6);
+          gl_FragColor = vec4(c + (h(v * 917. + fract(t)) - .5) * .016, 1.); }` }));
+    wall.frustumCulled = false; wall.renderOrder = -10; root.add(wall);
+
+    const cur = { r: 1, s: 0, z: 1, many: 0, tilt: 0, w: 1 }, A = new THREE.Color(), B = new THREE.Color(), at3 = new THREE.Vector3(), mg = new THREE.Vector3(0, 0, 1); let wNow = 0, first = true, css0 = '', pull = 0, last = [0, 0], ax = 0, ay = 0;
+    return { object: root, update({ t, dt, mx, my, viewW, viewH, reduce }) {
+      const inst_ = STILL || reduce || first; first = false; const go = (x, y, l) => (inst_ ? y : damp(x, y, l, dt));
+      wNow = go(wNow, where(), 7); const i = Math.min(KEY.length - 2, Math.floor(wNow)), f = smooth(0, 1, wNow - i), a = KEY[i], b = KEY[i + 1]; for (const k in cur) cur[k] = a[k] + (b[k] - a[k]) * f;
+      A.copy(srgb(a.bg || LOOK[look][1])).lerp(B.copy(srgb(b.bg || LOOK[look][1])), f); bg.lerp(A, inst_ ? 1 : 1 - Math.exp(-9 * dt));
+      const css = `rgb(${[bg.r, bg.g, bg.b].map((q) => Math.round(q * 255))})`; if (css !== css0) { css0 = css; document.body.style.setProperty('--bg', css); }
+      if (STILL) { lev[0] = .5; lev[1] = .3; lev[2] = .22; lev[3] = .5; } else listen(t, dt);
+      U.t.value = STILL ? 2.2 : t; U.lv.value.set(...lev);
+
+      const desk = innerWidth >= 900, free = room(i) + (room(i + 1) - room(i)) * f; let k = (desk ? Math.min(1, viewW / 8) : Math.min(viewW / 3.7, viewH * .5 / 4.4)) * (desk ? cur.z : Math.min(cur.z, 1.02)), hero = cur.r; if (!desk) k = Math.min(k, free * viewH / (4.4 + 2.2 * cur.many));
+      const px = desk ? viewW * .215 : 0, py = desk ? 0 : viewH * .2; const up = desk ? .82 : .8;
+      const sc = k * (1 + (desk ? .14 : .12) * hero); root.position.set(0, 0, 0);
+      const y0 = Math.max(desk ? -99 : (viewH * (.525 - free) + (2.8 + .5 * cur.many) * k) * (1 - hero) - 9 * hero, py + up * k * (1 - hero) * (cur.z > 1 ? .55 : 1) + (cur.many * (desk ? .1 : -.6)) * k); const tilt = cur.tilt + (reduce ? 0 : my * .1);
+      for (const g of [blob, rig, crowd]) { g.position.set(px, y0, 0); g.rotation.set(tilt, mx * .16, 0); }
+      const fill = 1 - .36 * (1 - hero); blob.scale.setScalar(sc); U.base.value = .98 * fill - .02 * (1 - hero); U.amp.value = hero * .95 + (1 - hero) * .56;
+      const come = 1 - cur.s; rig.scale.setScalar(k); rig.visible = cur.s > .01; box.position.y = -come * 5.5; dome.position.y = come * 6; dome.material.uniforms.k.value = smooth(.3, 1, cur.s);
+      crowd.scale.setScalar(k); crowd.visible = cur.many > .02; crowd.position.y -= (1 - cur.many) * viewH * 1.5;
+
+      /* магніт іде за пальцем */
+      const X = mx * viewW - px, Y = -my * viewH - y0, near = Math.exp(-Math.max(0, Math.hypot(X, Y) - 1.2 * sc) * .55); const moved = Math.abs(mx - last[0]) + Math.abs(my - last[1]); last = [mx, my]; ax = Math.min(1, ax * Math.exp(-dt * .5) + moved * 6);
+      at3.set(X, Y, 1.5 * sc).normalize(); mg.lerp(at3, inst_ ? 1 : 1 - Math.exp(-8 * dt)); pull = go(pull, ax * near * (hero > .5 ? 1 : .6), 6); if (STILL) { mg.set(-.6, .55, .6).normalize(); pull = .55 * hero; }
+      U.mag.value.set(mg.x, mg.y, mg.z, pull);
+      WU.asp.value = viewW / viewH; WU.w.value = cur.w; WU.wy.value = desk ? .41 : .42; WU.puls.value = lev[0]; const cy = (1 - hero) * -1.1 * k;
+      WU.sh.value.set(.5 + px / viewW, .5 + (y0 + cy) / viewH, (1.6 + .2 * hero) * sc / viewW, (1.5 + .5 * (1 - hero)) * sc / viewH); WU.fl.value.set(.5 + px / viewW + .01, .5 + (y0 - 2.72 * k) / viewH, 2 * k / viewW, cur.s * (1 - cur.many));
+    } };
+  },
+};
+LOOK.forEach(([n, c], i) => { const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', !i); b.onclick = () => { look = i; $('cn').textContent = n; [...$('pick').children].forEach((x, k) => x.setAttribute('aria-pressed', k === i)); }; $('pick').append(b); });
+await mountStage($('c'), model, { fov: 26, z: 11.2, dpr: 1.75, instant: STILL });
+</script>
+</body>
+</html>
