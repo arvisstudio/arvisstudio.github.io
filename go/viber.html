@@ -7,7 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Открываю Viber…</title>
 <!-- Кнопка «💜 Viber» из бота Arvis: Telegram не пускает ссылки viber:// в кнопки, поэтому бот ведёт сюда,
-     а страница сразу открывает чат в Viber. Номер — после #, он не уходит на сервер. -->
+     а страница открывает чат в Viber. Номер и текст (&t=base64url) — после #, на сервер они не уходят.
+     Viber не принимает готовый текст в ссылке, поэтому кнопка сначала копирует его, потом открывает чат. -->
 <link rel="icon" href="../brand/favicon.svg">
 <style>
   :root { --paper: #f4f0e6; --ink: #12141a; --viber: #7360f2; --sun: #ffcf3f; }
@@ -22,6 +23,8 @@
                   text-decoration: none; cursor: pointer; margin-top: 12px; }
   a.btn { background: var(--viber); color: #fff; }
   button { background: var(--sun); color: var(--ink); }
+  .txt { text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.45; max-height: 38svh; overflow: auto;
+         background: var(--paper); border-radius: 14px; padding: 14px 16px; margin: 0 0 4px; user-select: all; }
   [hidden] { display: none !important; }
   a.btn:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   p { margin: 18px 0 0; color: #5a5d66; font-size: 16px; }
@@ -29,20 +32,38 @@
 </head>
 <body>
 <main>
-  <h1>Открываю чат в Viber…</h1>
+  <h1 id="h">Открываю чат в Viber…</h1>
   <div class="num" id="num">—</div>
+  <div class="txt" id="txt" hidden></div>
   <a class="btn" id="open" href="#">Открыть Viber</a>
   <button type="button" id="copy">Скопировать номер</button>
   <p id="hint">Не открылось — скопируй номер и найди его в Viber сам. Нет его там — вернись в бота и жми «🟢 WhatsApp».</p>
 </main>
 <script>
-  const d = (location.hash.slice(1).match(/\d{9,15}/) || [''])[0];
+  const d = (location.hash.slice(1).match(/^\d{9,15}/) || [''])[0];
   const num = document.getElementById('num'), open = document.getElementById('open');
   if (d) {
     num.textContent = d.startsWith('380') && d.length === 12
       ? '0' + d.slice(3, 5) + ' ' + d.slice(5, 8) + ' ' + d.slice(8, 10) + ' ' + d.slice(10) : '+' + d;
     open.href = 'viber://chat?number=%2B' + d;
-    setTimeout(() => { location.href = open.href; }, 300);
+    let msg = '';
+    try {
+      const b = (location.hash.match(/&t=([\w-]+)/) || [])[1];
+      if (b) msg = new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+    } catch { msg = ''; }
+    if (msg) {
+      document.getElementById('h').textContent = 'Написать в Viber';
+      document.getElementById('hint').textContent = 'В чате нажми и удерживай поле ввода, выбери «Вставить» и отправь. Нет его в Viber — вернись в бота и жми «🟢 WhatsApp».';
+      const box = document.getElementById('txt');
+      box.textContent = msg; box.hidden = false;
+      open.textContent = 'Скопировать текст и открыть';
+      open.addEventListener('click', async e => {
+        e.preventDefault();
+        try { await navigator.clipboard.writeText(msg); open.textContent = 'Скопировано ✓ Открываю…'; }
+        catch { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+        location.href = open.href;
+      });
+    } else setTimeout(() => { location.href = open.href; }, 300);
   } else {
     num.textContent = 'нет номера';
     open.hidden = true;

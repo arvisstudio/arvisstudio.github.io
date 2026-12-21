@@ -7,6 +7,7 @@
 <!-- Карточка клиента для менеджера (бот снимает её Chrome'ом локально, 1080×1350): «🙋 Дай клиента».
      21.12 — по образцу карточки заказа Довеземо: цветная волна сверху, тёмный низ, чипы, крупный номер, порядок мессенджеров.
      Параметры: n — название, k — кто это, c — город, p — номер («067 123 45 67»), pk — mobile|city|foreign|"" , pl — чей номер,
+     s — сайт уже есть, но слабый (1/0), w — что с ним не так, eu — Европа (цену решает Льова), dm — путь к демо (/demo/…/),
      ig — есть Instagram (1/0), d — демо готово (1/0), t — paid|barter, m — имя менеджера, no — номер клиента у менеджера.
      Текст ставится через textContent. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +17,7 @@
 <style>
   :root { --line: #2c2f3a; --soft: #9a9daa; --tg: #2aabee; --vb: #7360f2; --wa: #25d366; }
   html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: var(--a-ink); }
+  body { position: relative; }   /* окно Chrome ниже 1350 — считаем от страницы, а не от окна */
   body { font-family: var(--a-sans); color: var(--a-paper); }
   .hero { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: var(--a-sun); overflow: hidden; }
   .hero svg.wave { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -24,7 +26,20 @@
   .mark svg { width: 62px; height: 62px; }
   .word { font: 800 64px/1 var(--a-head); color: var(--a-ink); letter-spacing: -0.02em; }
   .page { position: absolute; left: 64px; right: 64px; top: 360px; bottom: 56px; display: flex; flex-direction: column; gap: 26px; }
-  .for { font: 700 30px/1 var(--a-sans); color: var(--a-sun); }
+  /* с демо: вместо волны — их будущий сайт в окне браузера */
+  .win { display: none; }
+  .has-demo .hero { height: 480px; }
+  .has-demo .hero .wave, .has-demo .hero .bar { display: none; }
+  .has-demo .win { display: block; position: absolute; left: 40px; right: 40px; top: 34px; bottom: 0; background: #fff; border-radius: 26px 26px 0 0; overflow: hidden; }
+  .win .top { height: 62px; background: var(--a-ink); display: flex; align-items: center; gap: 16px; padding: 0 24px; font: 700 26px/1 var(--a-sans); color: #fff; }
+  .win .top svg { width: 40px; height: 40px; }
+  .win iframe { border: 0; width: 1250px; height: 480px; transform: scale(.8); transform-origin: 0 0; background: #fff; }
+  .has-demo .page { top: 508px; bottom: 44px; gap: 22px; }
+  .has-demo #meta { margin-top: -8px; }
+  .has-demo .box { padding: 18px 26px; }
+  .has-demo .phone { padding: 20px 26px; }
+  .has-demo .phone .ico { width: 88px; height: 88px; }
+  .for { font: 700 30px/1 var(--a-sans); color: var(--a-sun); display: flex; justify-content: space-between; gap: 20px; }
   #n { font: 800 88px/1.02 var(--a-head); margin: -6px 0 0; letter-spacing: -0.02em; overflow-wrap: anywhere; color: #fff; }
   #meta { font: 500 32px/1.2 var(--a-sans); color: var(--soft); margin-top: -10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -54,8 +69,6 @@
   .steps.tight .st { font-size: 24px; gap: 8px; padding: 20px 4px; }
   .st.skip { border: 3px dashed var(--a-coral); color: var(--a-coral); padding: 17px 8px; }
   .arr { color: var(--soft); font: 700 30px/1 var(--a-sans); }
-  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font: 500 26px/1.2 var(--a-sans); color: var(--soft); }
-  .foot b { color: var(--a-sun); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -69,10 +82,14 @@
     <span class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#f4f0e6" stroke-width="13"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg></span>
     <span class="word">arvis</span>
   </div>
+  <div class="win">
+    <div class="top"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="#f4f0e6" stroke-width="13"/><rect x="88" y="72" width="18" height="26" fill="#ff5a3c"/></svg>Их демо-сайт, это ты им отправляешь</div>
+    <iframe id="demo" title="Демо" scrolling="no"></iframe>
+  </div>
 </div>
 
 <div class="page">
-  <div class="for" id="for">Клиент №1</div>
+  <div class="for"><span id="for">Клиент №1</span><span id="lead">ведёт менеджер</span></div>
   <h1 id="n">Название</h1>
   <div id="meta">кафе, город</div>
   <div class="chips" id="chips"></div>
@@ -92,7 +109,6 @@
     <div class="steps" id="steps"></div>
   </div>
 
-  <div class="foot"><span>Нашли на карте города, сайта нет</span><b id="lead">ведёт менеджер</b></div>
 </div>
 
 <script>
@@ -106,17 +122,22 @@
   set('for', 'Клиент №' + (g('no') || '1') + ' на сегодня');
   set('lead', g('m') ? 'ведёт ' + g('m') : 'ведёт менеджер');
 
+  const weak = g('s') === '1', dm = /^\/demo\/[a-z0-9-]+\/$/.test(g('dm')) ? g('dm') : '';
+  if (dm) { document.body.classList.add('has-demo'); $('demo').src = dm; }
   const kind = g('pk'), demo = g('d') === '1', ig = g('ig') === '1', msg = kind === 'mobile' || kind === 'foreign';
-  const chips = [['нет сайта', 'no'], [msg ? 'мессенджеры есть' : (kind === 'city' ? 'городской номер' : 'номер — в Google Картах'), msg ? '' : 'no']];
+  const chips = [weak ? ['сайт слабый', 'no'] : ['сайта не нашли', 'no'], [msg ? 'мобильный номер' : (kind === 'city' ? 'городской номер' : 'номер — в Google Картах'), msg ? '' : 'no']];
   if (ig) chips.push(['Instagram есть', '']);
   chips.push([demo ? 'демо готово' : 'демо будет позже', demo ? '' : 'no']);
   for (const [t, c] of chips) { const ch = el('span', 'chip ' + c); ch.append(el('i'), document.createTextNode(t)); $('chips').append(ch); }
 
   if (g('t') === 'barter') { set('kp', 'Сайт бесплатно'); set('kp2', 'взамен — отметка в сторис и отзыв'); }
-  else { set('kp', 'Сайт за 2 000 грн'); set('kp2', demo ? 'демо уже сделали — покажи им ссылку из бота' : 'покажи пример из портфолио'); }
+  else {
+    set('kp', g('eu') === '1' ? (weak ? 'Новый сайт' : 'Сайт') + ', цену уточни у Льовы' : (weak ? 'Новый сайт' : 'Сайт') + ' за 2 000 грн');
+    set('kp2', weak && g('w') ? g('w') : demo ? 'бесплатно только демо, про это так и пиши' : 'покажи пример из портфолио');
+  }
 
   if (g('p')) set('p', g('p')); else set('p', 'найди номер');
-  set('pl', msg ? (g('pl') || 'номер') + ' — ищи в мессенджерах'
+  set('pl', msg ? (g('pl') || 'номер') + ', проверь в мессенджерах'
                : kind === 'city' ? 'городской — мессенджеров у него нет' : 'в карте его нет — открой Google Карты по кнопке в боте');
 
   const steps = $('steps');
@@ -137,7 +158,10 @@
 
   // длинное название — меньше кегль, максимум 2 строки
   const h = $('n');
-  const fit = () => { let s = 88; h.style.fontSize = s + 'px'; while (h.scrollHeight > 2.2 * s && s > 44) { s -= 4; h.style.fontSize = s + 'px'; } };
+  const fit = () => { let s = dm ? 72 : 88; h.style.fontSize = s + 'px'; while (h.scrollHeight > 2.2 * s && s > 44) { s -= 4; h.style.fontSize = s + 'px'; }
+    // не влезло по высоте (два ряда чипов, длинное название) — ужимаем окно с демо, а не нижние кнопки
+    const page = document.querySelector('.page'), hero = document.querySelector('.hero');
+    if (dm) for (let y = 480; page.scrollHeight > page.clientHeight + 1 && y > 260; y -= 10) { hero.style.height = y - 10 + 'px'; page.style.top = y + 18 + 'px'; } };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else fit();
 </script>
 </body>
