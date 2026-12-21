@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хребет — одна ніч у Чорногорі</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: камера летить над Карпатами, поки гортаєш, — від півночі до світанку.">
+<meta property="og:title" content="Хребет — одна ніч у Чорногорі">
+<meta property="og:description" content="Концепт-сайт від Arvis: кінематографічний 3D-політ над горами при прокрутці.">
+<meta name="theme-color" content="#0d1430">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;600&display=swap">
+<style>
+:root { --sky: #0d1430; --fg: #eef0f6; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--sky); color: var(--fg); font: 400 18px/1.6 "Golos Text", system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.plate { position: relative; z-index: 5; background: #05070f; color: #eef0f6; font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
+.plate a { color: #ffc37a; font-weight: 600; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+/* кінокадр: чорні смуги зверху й знизу, як у кіно */
+.bars::before, .bars::after { content: ""; position: fixed; left: 0; right: 0; height: 5.5vh; background: #05070f; z-index: 3; pointer-events: none; }
+.bars::before { top: 0; } .bars::after { bottom: 0; }
+.clock { position: fixed; right: 20px; bottom: calc(5.5vh + 14px); z-index: 4; font: 600 15px/1 "Golos Text", sans-serif; letter-spacing: .04em; font-variant-numeric: tabular-nums; opacity: .85; }
+header { position: absolute; top: 38px; left: 0; right: 0; z-index: 4; }
+.bar { width: min(1240px, 100% - 40px); margin: 0 auto; height: 72px; display: flex; align-items: center; justify-content: space-between; }
+.logo { font: 600 26px/1 "Cormorant Garamond", serif; letter-spacing: .02em; text-decoration: none; }
+.bar a.watch { font-size: 16px; min-height: 44px; display: inline-flex; align-items: center; }
+main { position: relative; z-index: 2; }
+section { min-height: 130vh; min-height: 130svh; display: grid; align-items: center; }
+section.first { min-height: 100vh; min-height: 100svh; align-items: end; padding-bottom: 16vh; }
+.in { width: min(1240px, 100% - 40px); margin: 0 auto; }
+.txt { max-width: 30em; text-shadow: 0 1px 18px rgba(5, 7, 15, .45); }
+.time { display: block; font: 600 16px/1 "Golos Text", sans-serif; letter-spacing: .04em; margin-bottom: 14px; opacity: .85; font-variant-numeric: tabular-nums; }
+h1, h2 { font: 500 clamp(46px, 11vw, 128px)/.95 "Cormorant Garamond", serif; letter-spacing: -.01em; margin: 0 0 18px; }
+h2 { font-size: clamp(40px, 8vw, 92px); }
+.txt p { margin: 0 0 14px; font-size: clamp(17px, 1.9vw, 20px); }
+.end .txt { max-width: 34em; }
+/* денний кадр світлий — текст темний */
+section.day .txt { color: #10152a; text-shadow: 0 1px 16px rgba(240, 246, 252, .7); }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border: 1.5px solid currentColor; border-radius: 999px; text-decoration: none; font-weight: 600; margin-top: 8px; }
+.btn:hover { background: var(--fg); color: #05070f; }
+footer { position: relative; z-index: 4; padding: 22px 0 calc(5.5vh + 26px); font-size: 15px; }
+footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.js .txt { opacity: 0; transition: opacity 1.2s ease; }
+.js .txt.on, .js .first .txt { opacity: 1; }
+@media (min-width: 900px) {
+  section:nth-of-type(even) .txt { margin-left: auto; text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) { .js .txt { opacity: 1; transition: none; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body class="bars">
+<div class="plate">Концепт-сайт від <b>Arvis</b>: такого фільму немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="clock" id="clock" aria-hidden="true">23:40</div>
+<header><div class="bar"><a class="logo" href="#top">Хребет</a><a class="watch" href="#end">Про фільм</a></div></header>
+
+<main id="top">
+  <section class="first" data-sky="#0d1430" data-t="23:40">
+    <div class="in"><div class="txt">
+      <h1>Одна ніч у Чорногорі</h1>
+      <p>Короткий фільм про перехід хребтом від опівночі до світанку. Гортайте — і камера полетить разом з нами.</p>
+    </div></div>
+  </section>
+  <section data-sky="#0d1430" data-t="00:40">
+    <div class="in"><div class="txt">
+      <span class="time">00:40</span>
+      <h2>Вихід</h2>
+      <p>Ліхтарики гасимо одразу за останньою хатою. Над Говерлою стільки зірок, що стежку видно і без них.</p>
+    </div></div>
+  </section>
+  <section data-sky="#5c6b86" data-t="03:10">
+    <div class="in"><div class="txt">
+      <span class="time">03:10</span>
+      <h2>Туман</h2>
+      <p>Хмара лягає на хребет, і світ стискається до трьох кроків. Ідемо на звук води з потічка внизу.</p>
+    </div></div>
+  </section>
+  <section data-sky="#e9845e" data-t="05:20">
+    <div class="in"><div class="txt">
+      <span class="time">05:20</span>
+      <h2>Світанок</h2>
+      <p>Туман опускається в долини, і хребет вирине над ним, як острів. Сонце встає з боку Румунії.</p>
+    </div></div>
+  </section>
+  <section class="day" data-sky="#9cc9e6" data-t="07:00">
+    <div class="in"><div class="txt">
+      <span class="time">07:00</span>
+      <h2>Піп Іван</h2>
+      <p>Стара обсерваторія на вершині. Вітер, чай з термоса і сорок кілометрів гір навколо.</p>
+    </div></div>
+  </section>
+  <section class="end" id="end" data-sky="#0d1430" data-t="—">
+    <div class="in"><div class="txt">
+      <h2>Такий сайт — для вашої історії</h2>
+      <p>Фільм вигаданий, а сайт справжній: гори побудовані кодом у 3D, а не зняті камерою, тож сторінка важить менше за одне фото. Так само можемо показати ваш фільм, турбазу, маршрут чи продукт.</p>
+      <a class="btn" href="https://t.me/arvisstudio_bot" target="_blank" rel="noopener">Написати студії Arvis</a>
+    </div></div>
+  </section>
+</main>
+<footer><div class="in"><span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span><a href="../">Усі роботи</a></div></footer>
+
+<script type="module">
+import { mountStage, damp } from "../3d/stage.js";
+const still = /still/.test(location.search);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const secs = [...document.querySelectorAll("main section")];
+const clock = document.getElementById("clock");
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const ease = (x) => x * x * (3 - 2 * x);
+
+// номер розділу і плавний перехід до наступного
+let st = { i: 0, k: 0 };
+function where() {
+  const y = scrollY + innerHeight * 0.5;
+  let i = 0;
+  for (let n = 0; n < secs.length; n++) if (secs[n].offsetTop <= y) i = n;
+  const s = secs[i];
+  const local = (y - s.offsetTop) / s.offsetHeight;
+  return { i, k: secs[i + 1] ? ease(Math.min(1, Math.max(0, (local - 0.45) / 0.55))) : 0 };
+}
+function onScroll() {
+  st = where();
+  clock.textContent = secs[st.k > 0.5 && secs[st.i + 1] ? st.i + 1 : st.i].dataset.t;
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+if (!still && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("on")), { threshold: 0.3 });
+  document.querySelectorAll(".txt").forEach((t) => io.observe(t));
+} else document.querySelectorAll(".txt").forEach((t) => t.classList.add("on"));
+
+// ---------- гори з коду ----------
+function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+function noise(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+// хребет: гребені (ridged noise) + довга гряда вздовж шляху камери
+function height(x, z) {
+  let h = 0, amp = 1, f = 0.018;
+  for (let o = 0; o < 5; o++) { const n = 1 - Math.abs(noise(x * f, z * f) * 2 - 1); h += n * n * amp; amp *= 0.5; f *= 2.1; }
+  const ridge = Math.exp(-((x - 14 * Math.sin(z * 0.012)) ** 2) / 900);
+  return h * 15 + ridge * 16 - 8;
+}
+
+const SKY = secs.map((s) => hex(s.dataset.sky));
+const mountains = {
+  meta: { id: "khrebet" },
+  create(THREE, { weak, scene, camera }) {
+    const group = new THREE.Group();
+    // своє світло й далекий обрій: прибираємо студійне світло сцени
+    scene.children.forEach((o) => { if (o.isLight) o.visible = false; });
+    scene.environment = null;
+    camera.far = 800; camera.updateProjectionMatrix();
+    const seg = weak ? 110 : 170, W = 260, L = 420;
+    const geo = new THREE.PlaneGeometry(W, L, seg, Math.round(seg * 1.6));
+    geo.rotateX(-Math.PI / 2);
+    const p = geo.attributes.position, col = new Float32Array(p.count * 3);
+    const c = new THREE.Color(), forest = new THREE.Color("#1d3a2c"), grass = new THREE.Color("#5c6e3f"), rock = new THREE.Color("#7c776f"), snow = new THREE.Color("#e9eef2");
+    for (let n = 0; n < p.count; n++) {
+      const x = p.getX(n), z = p.getZ(n), h = height(x, z);
+      p.setY(n, h);
+      const r = hash(x * 0.3, z * 0.3) * 2.5;
+      if (h + r < 4) c.copy(forest); else if (h + r < 11) c.copy(forest).lerp(grass, (h + r - 4) / 7);
+      else if (h + r < 17) c.copy(grass).lerp(rock, (h + r - 11) / 6); else c.copy(rock).lerp(snow, Math.min(1, (h + r - 17) / 4));
+      col.set([c.r, c.g, c.b], n * 3);
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    geo.computeVertexNormals();
+    const land = new THREE.Mesh(geo.toNonIndexed(), new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, metalness: 0 }));
+    land.geometry.computeVertexNormals();
+    group.add(land);
+
+    // шар туману в долинах: напівпрозора площина, що піднімається о 03:10 і опускається на світанку
+    const mist = new THREE.Mesh(new THREE.PlaneGeometry(W, L, 1, 1), new THREE.MeshBasicMaterial({ color: 0xdfe4ec, transparent: true, opacity: 0, depthWrite: false }));
+    mist.rotation.x = -Math.PI / 2;
+    group.add(mist);
+
+    // зорі
+    const NS = weak ? 700 : 1400, sp = new Float32Array(NS * 3);
+    for (let n = 0; n < NS; n++) {
+      const a = hash(n, 1) * Math.PI * 2, e = 0.08 + hash(n, 2) * 1.2, r = 300;
+      sp.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r * 0.8 + 20, Math.sin(a) * Math.cos(e) * r], n * 3);
+    }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+    const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 1, depthWrite: false, fog: false }));
+    group.add(stars);
+
+    // сонце: плаский диск, що сходить
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshBasicMaterial({ color: 0xffd9a0, fog: false, transparent: true, opacity: 0 }));
+    group.add(sun);
+
+    const light = new THREE.DirectionalLight(0xffffff, 1);
+    light.position.set(-60, 40, -120);
+    const amb = new THREE.HemisphereLight(0xbfd2ff, 0x1a1a22, 0.4);
+    group.add(light, amb);
+    scene.fog = new THREE.FogExp2(0x0d1430, 0.011);
+
+    const sky = new THREE.Color(), tmp = new THREE.Color();
+    const night = new THREE.Color("#7f8cc8"), dawn = new THREE.Color("#ffb07a"), day = new THREE.Color("#fff6e8");
+    let along = 0, look = 0, camH = 10;
+    return {
+      object: group,
+      update(f) {
+        const inst = f.instant || calm;
+        const { i, k } = st;
+        const ph = i + k;                                     // 0..5: фаза ночі
+        // небо й туман
+        const A = SKY[i], B = SKY[Math.min(SKY.length - 1, i + 1)];
+        sky.setRGB(A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, A[2] + (B[2] - A[2]) * k, THREE.SRGBColorSpace);
+        scene.fog.color.copy(sky);
+        document.body.style.background = "#" + sky.getHexString(THREE.SRGBColorSpace);
+        const foggy = Math.max(0, 1 - Math.abs(ph - 2) * 0.9);   // найгустіше о 03:10
+        scene.fog.density = 0.009 + foggy * 0.019;
+        // світло: місяць → туман → світанок → день
+        if (ph < 2) tmp.copy(night); else if (ph < 3) tmp.copy(night).lerp(dawn, ph - 2); else tmp.copy(dawn).lerp(day, Math.min(1, ph - 3));
+        if (ph > 4.6) tmp.lerp(night, Math.min(1, (ph - 4.6) / 0.4));
+        light.color.copy(tmp);
+        light.intensity = ph < 2.2 ? 0.55 : 0.55 + Math.min(1, ph - 2.2) * 1.4;
+        amb.intensity = ph < 2.2 ? 0.35 : 0.35 + Math.min(1, ph - 2.2) * 0.45;
+        stars.material.opacity = Math.max(0, 1 - Math.max(0, ph - 1.3) * 1.2) + Math.max(0, ph - 4.6) * 2;
+        mist.material.opacity = Math.max(0, 0.65 - Math.abs(ph - 2.6) * 0.5);
+        mist.position.y = 2 + Math.max(0, ph - 2.6) * -3;
+        // камера летить уздовж хребта
+        const targetAlong = f.p * 330;
+        along = inst ? targetAlong : damp(along, targetAlong, 2.2, f.dt);
+        const z = 170 - along, x = 14 * Math.sin(z * 0.012) - 26;
+        // висота: вище за всі схили на 40 одиниць попереду, щоб не влетіти в гору
+        let ground = -99;
+        const az = z - 40, ax = 14 * Math.sin(az * 0.012);          // точка, куди дивиться камера
+        for (let s2 = 0; s2 <= 1.001; s2 += 0.1) ground = Math.max(ground, height(x + (ax - x) * s2, z + (az - z) * s2) - s2 * 5);
+        camH = inst ? ground : damp(camH, ground, 3, f.dt);
+        const camY = camH + 8 + Math.sin(f.t * 0.4) * 0.3;
+        camera.position.set(x + f.mx * 2, camY - f.my * 1.5, z);
+        const ahead = z - 40;
+        const lx = 14 * Math.sin(ahead * 0.012);
+        look = inst ? height(lx, ahead) : damp(look, height(lx, ahead), 2, f.dt);
+        camera.lookAt(lx, look + 4, ahead);
+        // сонце й зорі — за камерою, щоб завжди в кадрі на обрії
+        sun.position.set(camera.position.x + 40, camY - 8 + Math.min(1, Math.max(0, ph - 2.6)) * 30, z - 160);
+        sun.lookAt(camera.position);
+        sun.material.opacity = Math.min(1, Math.max(0, ph - 2.5)) * (ph > 4.6 ? Math.max(0, 1 - (ph - 4.6) / 0.4) : 1);
+        stars.position.set(camera.position.x, 0, z);
+        mist.position.z = z - 120; mist.position.x = camera.position.x;
+      },
+      dispose() { geo.dispose(); },
+    };
+  },
+};
+const max = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+await mountStage(document.getElementById("sky"), mountains, { progress: () => scrollY / max(), instant: still || calm, fov: 50, light: 0, exposure: 1 });
+</script>
+</body>
+</html>
