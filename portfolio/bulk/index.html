@@ -31,15 +31,19 @@ a { color: inherit; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
 /* світло: м'яка пляма й промені за банкою, затемнені краї — сторінка як студійний кадр, а не плоска заливка */
-.light { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; --cx: 50%; --cy: 40%;
-  background: radial-gradient(circle at var(--cx) var(--cy), rgba(255,255,255,.5), rgba(255,255,255,.14) 24%, rgba(255,255,255,0) 46%),
-    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 52%, rgba(0,0,0,.26) 100%); }
-.light::before { content: ""; position: absolute; left: var(--cx); top: var(--cy); width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+.light { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 52%, rgba(0,0,0,.26) 100%); }
+/* пляма й промені рухаються лише transform — без перемальовування сторінки */
+.glow { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.glow::before, .glow::after { content: ""; position: absolute; border-radius: 50%; }
+.glow::after { width: 130vmax; height: 130vmax; margin: -65vmax 0 0 -65vmax;
+  background: radial-gradient(circle, rgba(255,255,255,.5), rgba(255,255,255,.14) 18%, rgba(255,255,255,0) 36%); }
+.glow::before { width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax;
   background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.2) 0deg 3deg, rgba(255,255,255,0) 6.5deg 13deg);
-  -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 9%, rgba(0,0,0,0) 30%); mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 9%, rgba(0,0,0,0) 30%);
-  animation: turn 90s linear infinite; }
+  -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 13%, rgba(0,0,0,0) 45%); mask: radial-gradient(circle, #000 0, rgba(0,0,0,.55) 13%, rgba(0,0,0,0) 45%);
+  animation: turn 90s linear infinite; will-change: transform; }
 @keyframes turn { to { transform: rotate(360deg); } }
-.grain { position: fixed; inset: -50%; z-index: 3; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+.grain { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: .05;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 header { position: absolute; top: 0; left: 0; right: 0; z-index: 4; }
@@ -77,12 +81,12 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   h2 { font-size: clamp(40px, 4.6vw, 76px); }
   h1 { font-size: clamp(48px, 6.4vw, 110px); }
 }
-@media (prefers-reduced-motion: reduce) { .js .txt { opacity: 1; transform: none; transition: none; } .light::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .js .txt { opacity: 1; transform: none; transition: none; } .glow::before { animation: none; } }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div class="light" id="light" aria-hidden="true"></div>
+<div class="light" aria-hidden="true"><div class="glow" id="light"></div></div>
 <div class="word" aria-hidden="true"><span id="word">Бульк Бульк</span></div>
 <div class="grain" aria-hidden="true"></div>
 <canvas id="can" aria-hidden="true"></canvas>
@@ -292,15 +296,15 @@ const can = {
     // бульбашки — скляні, ловлять ті самі софтбокси
     const N = weak ? 30 : 64;
     const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12),
-      new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0, metalness: 0, transparent: true, opacity: 0.28, clearcoat: 1, envMapIntensity: 3 }), N);
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0, metalness: 0, transparent: true, opacity: 0.3, envMapIntensity: 3 }), N);
     const seed = [...Array(N)].map((_, n) => ({ a: n * 2.39, r: 1.2 + ((n * 37) % 100) / 100 * 1.3, y: ((n * 53) % 100) / 100 * 5 - 2.5, s: 0.025 + ((n * 17) % 10) / 10 * 0.06, v: 0.4 + ((n * 29) % 10) / 10 * 0.6 }));
     group.add(bubbles);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), sc = new THREE.Vector3(), e = new THREE.Euler();
 
     // ---- інгредієнти ----
-    const glossy = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, ...o });
+    const glossy = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.12, envMapIntensity: 1.6, ...o });
     const cherryMat = glossy(0x9c0016), stemMat = new THREE.MeshStandardMaterial({ color: 0x4f6b22, roughness: 0.6 });
-    const berryGeo = new THREE.SphereGeometry(0.2, 32, 24);
+    const berryGeo = new THREE.SphereGeometry(0.2, 24, 16);
     function cherry() {
       const o = new THREE.Group();
       [[-0.17, 0], [0.19, -0.06]].forEach(([x, y], j) => {
@@ -323,16 +327,16 @@ const can = {
       lg.arc(128, 128, 102, a0, a1); lg.closePath(); lg.fill();
     }
     const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace;
-    const sliceTop = new THREE.MeshPhysicalMaterial({ map: lt, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0xffd34a, emissiveMap: lt, emissiveIntensity: 0.35 });
+    const sliceTop = new THREE.MeshStandardMaterial({ map: lt, roughness: 0.2, emissive: 0xffd34a, emissiveMap: lt, emissiveIntensity: 0.35 });
     const sliceSide = glossy(0xf2c200, { roughness: 0.4 });
     const sliceGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.07, 40);
     const lemon = () => new THREE.Mesh(sliceGeo, [sliceSide, sliceTop, sliceTop]);
     const leafShape = new THREE.Shape();
     leafShape.moveTo(0, -0.32); leafShape.quadraticCurveTo(0.24, -0.05, 0, 0.32); leafShape.quadraticCurveTo(-0.24, -0.05, 0, -0.32);
     const leafGeo = new THREE.ShapeGeometry(leafShape, 10);
-    const leafMat = new THREE.MeshPhysicalMaterial({ color: 0x2f9e44, roughness: 0.35, clearcoat: 0.6, side: THREE.DoubleSide });
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x2f9e44, roughness: 0.35, side: THREE.DoubleSide });
     const mint = () => new THREE.Mesh(leafGeo, leafMat);
-    const blueMat = new THREE.MeshPhysicalMaterial({ color: 0x232a66, roughness: 0.5, sheen: 1, sheenColor: 0x9aa6e8, sheenRoughness: 0.5 });
+    const blueMat = new THREE.MeshStandardMaterial({ color: 0x2a3172, roughness: 0.45 });
     const crownMat = new THREE.MeshStandardMaterial({ color: 0x14173a, roughness: 0.8 });
     const blueGeo = new THREE.SphereGeometry(0.17, 28, 20), crownGeo = new THREE.TorusGeometry(0.045, 0.018, 6, 10);
     function blueberry() {
@@ -351,7 +355,7 @@ const can = {
     }
 
     const cur = new THREE.Color(0xff3b52), want = new THREE.Color();
-    let spin = 0, x = 0, y = 0, rz = 0, fizz = 1, size = 1, lastP = 0;
+    let spin = 0, x = 0, y = 0, rz = 0, fizz = 1, size = 1, lastP = 0, glowAt = [0, 0];
     return {
       object: group,
       update(f) {
@@ -378,8 +382,8 @@ const can = {
         shadow.scale.set(1 - bob * 1.5, 1 - bob * 1.5, 1);
         shadowMat.opacity = Math.max(0, 1 - rz * 2.5);
         // промені стоять рівно за банкою
-        light.style.setProperty("--cx", ((x / f.viewW + 0.5) * 100).toFixed(2) + "%");
-        light.style.setProperty("--cy", ((0.5 - y / f.viewH) * 100).toFixed(2) + "%");
+        const gx = Math.round((x / f.viewW + 0.5) * innerWidth), gy = Math.round((0.5 - y / f.viewH) * innerHeight);
+        if (gx !== glowAt[0] || gy !== glowAt[1]) { glowAt = [gx, gy]; light.style.transform = `translate3d(${gx}px,${gy}px,0)`; }
 
         want.set(A.label || "#ff3b52").lerp(new THREE.Color(B.label || A.label || "#ff3b52"), k);
         if (inst) cur.copy(want); else cur.lerp(want, Math.min(1, dt * 6));
@@ -420,7 +424,7 @@ const can = {
 };
 
 const max = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-await mountStage(document.getElementById("can"), can, { progress: () => scrollY / max(), instant: still || calm, z: 9.5, exposure: 1.15 });
+await mountStage(document.getElementById("can"), can, { progress: () => scrollY / max(), instant: still || calm, z: 9.5, exposure: 1.15, dpr: 1.5 });
 </script>
 </body>
 </html>

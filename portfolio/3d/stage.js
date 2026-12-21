@@ -24,7 +24,7 @@ export async function mountStage(canvas, model, opts = {}) {
     canvas.style.display = 'none';
     return null; // без WebGL сайт просто працює без 3D
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, weak ? 1.25 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, weak ? 1.25 : (opts.dpr ?? 1.75)));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = opts.exposure ?? 1.05;
 

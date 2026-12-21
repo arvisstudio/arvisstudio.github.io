@@ -26,6 +26,8 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; point
 /* кінокадр: чорні смуги зверху й знизу, як у кіно */
 .bars::before, .bars::after { content: ""; position: fixed; left: 0; right: 0; height: 5.5vh; background: #05070f; z-index: 3; pointer-events: none; }
 .bars::before { top: 0; } .bars::after { bottom: 0; }
+.grain { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: .06;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .clock { position: fixed; right: 20px; bottom: calc(5.5vh + 14px); z-index: 4; font: 600 15px/1 "Golos Text", sans-serif; letter-spacing: .04em; font-variant-numeric: tabular-nums; opacity: .85; }
 header { position: absolute; top: 0; left: 0; right: 0; z-index: 4; }
 .bar { width: min(1240px, 100% - 40px); margin: 0 auto; height: 72px; display: flex; align-items: center; justify-content: space-between; }
@@ -59,6 +61,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 </head>
 <body class="bars">
 <canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <div class="clock" id="clock" aria-hidden="true">23:40</div>
 <header><div class="plate">Концепт-сайт від <b>Arvis</b>: такого фільму немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div><div class="bar"><a class="logo" href="#top">Хребет</a><a class="watch" href="#end">Про фільм</a></div></header>
 
@@ -113,7 +116,6 @@ const still = /still/.test(location.search);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const secs = [...document.querySelectorAll("main section")];
 const clock = document.getElementById("clock");
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const ease = (x) => x * x * (3 - 2 * x);
 
 // номер розділу і плавний перехід до наступного
@@ -153,112 +155,213 @@ function height(x, z) {
   return h * 15 + ridge * 16 - 8;
 }
 
-const SKY = secs.map((s) => hex(s.dataset.sky));
+// кадри ночі: небо в зеніті, біля обрію, світло, висота сонця, скільки сонця й місяця, туман, хмари
+const KEY = [
+  { zen: "#060a1c", hor: "#1a2552", lc: "#8c9bd4", li: 0.45, se: -0.25, sun: 0, moon: 1, fog: 0.0075, cloud: 0.18, cy: 2 },
+  { zen: "#060a1c", hor: "#1d2a5c", lc: "#8c9bd4", li: 0.5, se: -0.2, sun: 0, moon: 1, fog: 0.008, cloud: 0.25, cy: 3 },
+  { zen: "#2c3650", hor: "#7d889c", lc: "#9aa6c0", li: 0.5, se: -0.08, sun: 0, moon: 0.25, fog: 0.024, cloud: 0.85, cy: 13 },
+  { zen: "#2f3f7c", hor: "#ff9a62", lc: "#ffa56e", li: 2.3, se: 0.025, sun: 1, moon: 0, fog: 0.0055, cloud: 0.95, cy: 6 },
+  { zen: "#3f82d0", hor: "#d3e8f6", lc: "#fff2de", li: 2.4, se: 0.3, sun: 0.8, moon: 0, fog: 0.0045, cloud: 0.7, cy: 1 },
+  { zen: "#060a1c", hor: "#1a2552", lc: "#8c9bd4", li: 0.45, se: -0.25, sun: 0, moon: 1, fog: 0.0075, cloud: 0.2, cy: 2 },
+];
+
+// хмари: м'який шум на полотні з прозорістю
+function cloudTex(THREE) {
+  const S = 256, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const g = cv.getContext("2d"), img = g.createImageData(S, S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    let v = 0, a = 0.5, f = 4;
+    for (let o = 0; o < 5; o++) {               // шум, що повторюється по краях
+      const u = x / S * f, w = y / S * f;
+      const n00 = noise(u % f, w % f);
+      v += a * n00; a *= 0.5; f *= 2;
+    }
+    const al = Math.max(0, Math.min(1, (v - 0.42) * 2.4));
+    const i = (y * S + x) * 4; img.data[i] = img.data[i + 1] = img.data[i + 2] = 255; img.data[i + 3] = al * 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
 const mountains = {
   meta: { id: "khrebet" },
   create(THREE, { weak, scene, camera }) {
     const group = new THREE.Group();
-    // своє світло й далекий обрій: прибираємо студійне світло сцени
     scene.children.forEach((o) => { if (o.isLight) o.visible = false; });
     scene.environment = null;
-    camera.far = 800; camera.updateProjectionMatrix();
-    const seg = weak ? 110 : 170, W = 260, L = 420;
-    const geo = new THREE.PlaneGeometry(W, L, seg, Math.round(seg * 1.6));
+    camera.far = 900; camera.updateProjectionMatrix();
+    const C = (h) => new THREE.Color(h);
+    const K = KEY.map((k) => ({ ...k, zen: C(k.zen), hor: C(k.hor), lc: C(k.lc) }));
+
+    // ---- земля: гладкі схили, кольори за висотою ----
+    const seg = weak ? 120 : 210, W = 300, L = 440;
+    const geo = new THREE.PlaneGeometry(W, L, seg, Math.round(seg * 1.5));
     geo.rotateX(-Math.PI / 2);
     const p = geo.attributes.position, col = new Float32Array(p.count * 3);
-    const c = new THREE.Color(), forest = new THREE.Color("#1d3a2c"), grass = new THREE.Color("#5c6e3f"), rock = new THREE.Color("#7c776f"), snow = new THREE.Color("#e9eef2");
+    const c = new THREE.Color(), forest = C("#16331f"), grass = C("#5f7a34"), rock = C("#7d7366"), snow = C("#e6ebef");
     for (let n = 0; n < p.count; n++) {
       const x = p.getX(n), z = p.getZ(n), h = height(x, z);
       p.setY(n, h);
       const r = hash(x * 0.3, z * 0.3) * 2.5;
       if (h + r < 4) c.copy(forest); else if (h + r < 11) c.copy(forest).lerp(grass, (h + r - 4) / 7);
-      else if (h + r < 17) c.copy(grass).lerp(rock, (h + r - 11) / 6); else c.copy(rock).lerp(snow, Math.min(1, (h + r - 17) / 4));
+      else if (h + r < 18) c.copy(grass).lerp(rock, (h + r - 11) / 7); else c.copy(rock).lerp(snow, Math.min(1, (h + r - 18) / 5));
       col.set([c.r, c.g, c.b], n * 3);
     }
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     geo.computeVertexNormals();
-    const land = new THREE.Mesh(geo.toNonIndexed(), new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, metalness: 0 }));
-    land.geometry.computeVertexNormals();
-    group.add(land);
+    group.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0 })));
 
-    // шар туману в долинах: напівпрозора площина, що піднімається о 03:10 і опускається на світанку
-    const mist = new THREE.Mesh(new THREE.PlaneGeometry(W, L, 1, 1), new THREE.MeshBasicMaterial({ color: 0xdfe4ec, transparent: true, opacity: 0, depthWrite: false }));
-    mist.rotation.x = -Math.PI / 2;
-    group.add(mist);
-
-    // зорі
-    const NS = weak ? 700 : 1400, sp = new Float32Array(NS * 3);
-    for (let n = 0; n < NS; n++) {
-      const a = hash(n, 1) * Math.PI * 2, e = 0.08 + hash(n, 2) * 1.2, r = 300;
-      sp.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r * 0.8 + 20, Math.sin(a) * Math.cos(e) * r], n * 3);
+    // ---- смерековий ліс на нижніх схилах ----
+    const NT = weak ? 1600 : 4200;
+    const tree = new THREE.ConeGeometry(0.75, 3.2, 6); tree.translate(0, 1.5, 0);
+    const trees = new THREE.InstancedMesh(tree, new THREE.MeshStandardMaterial({ color: 0x14291f, roughness: 1, flatShading: true }), NT);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+    let placed = 0;
+    for (let n = 0; placed < NT && n < NT * 6; n++) {
+      const x = (hash(n, 7) - 0.5) * W, z = (hash(n, 9) - 0.5) * L, h = height(x, z);
+      const slope = Math.abs(height(x + 1.5, z) - h) + Math.abs(height(x, z + 1.5) - h);
+      if (h > 9 + hash(n, 3) * 3 || slope > 2.4) continue;
+      v3.set(x, h - 0.3, z); s3.setScalar(0.7 + hash(n, 5) * 0.9); s3.y *= 1 + hash(n, 6) * 0.5;
+      m4.compose(v3, q, s3); trees.setMatrixAt(placed++, m4);
     }
-    const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(sp, 3));
-    const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 1, depthWrite: false, fog: false }));
-    group.add(stars);
+    trees.count = placed;
+    group.add(trees);
 
-    // сонце: плаский диск, що сходить
-    const sun = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshBasicMaterial({ color: 0xffd9a0, fog: false, transparent: true, opacity: 0 }));
-    group.add(sun);
+    // ---- небо: градієнт, сонце з ореолом, місяць ----
+    const U = { zen: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunC: { value: new THREE.Color() }, sunD: { value: new THREE.Vector3() },
+      moonD: { value: new THREE.Vector3(-0.32, 0.24, -1).normalize() }, sunA: { value: 0 }, moonA: { value: 1 }, time: { value: 0 } };
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: U, side: THREE.BackSide, depthWrite: false, toneMapped: false, fog: false,
+      vertexShader: "varying vec3 vD; void main(){ vec4 w = modelMatrix * vec4(position,1.); vD = w.xyz - cameraPosition; gl_Position = projectionMatrix * viewMatrix * w; }",
+      fragmentShader: `uniform vec3 zen, hor, sunC, sunD, moonD; uniform float sunA, moonA, time; varying vec3 vD;
+        void main(){ vec3 d = normalize(vD); float h = max(d.y, 0.);
+          vec3 c = mix(hor, zen, smoothstep(-.03, .55, d.y));
+          float s = max(dot(d, sunD), 0.);
+          c += sunC * (pow(s, 6.) * .45 + pow(s, 48.) * .8) * sunA + sunC * smoothstep(.9990, .9995, s) * sunA * 3.;
+          // промені навколо сонця — у самому небі, тож гори їх закривають
+          vec3 t1 = normalize(cross(sunD, vec3(0., 1., 0.))), t2 = cross(t1, sunD);
+          float an = atan(dot(d, t2), dot(d, t1));
+          float st = pow(max(0., sin(an * 23. + time * .05) * sin(an * 9. - time * .03)), 2.);
+          c += sunC * st * pow(s, 4.) * (1. - pow(s, 400.)) * .55 * sunA * clamp(1. - sunD.y * 2.6, .2, 1.);
+          float m = max(dot(d, moonD), 0.);
+          c += vec3(.7, .76, 1.) * (pow(m, 30.) * .18 + smoothstep(.99955, .9997, m) * 1.4) * moonA;
+          gl_FragColor = vec4(c, 1.);
+          #include <colorspace_fragment>
+        }`,
+    });
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), skyMat);
+    sky.renderOrder = -1;
+    group.add(sky);
+
+    // ---- зорі: два шари, що мерехтять по черзі ----
+    const starLayer = (seed, size) => {
+      const NS = weak ? 450 : 900, sp = new Float32Array(NS * 3);
+      for (let n = 0; n < NS; n++) {
+        const a = hash(n, seed) * Math.PI * 2, e = 0.06 + Math.pow(hash(n, seed + 1), 0.8) * 1.3, r = 600;
+        sp.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r], n * 3);
+      }
+      const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+      return new THREE.Points(g2, new THREE.PointsMaterial({ color: 0xffffff, size, sizeAttenuation: false, transparent: true, depthWrite: false, fog: false }));
+    };
+    const stars = [starLayer(1, 1.4), starLayer(11, 2.2)];
+    stars.forEach((s) => group.add(s));
+
+    // ---- море хмар: два шари, що повільно пливуть ----
+    const ct = cloudTex(THREE); ct.repeat.set(5, 7);
+    const cloudMats = [0, 1].map(() => new THREE.MeshBasicMaterial({ map: ct, transparent: true, depthWrite: false, opacity: 0, color: 0xffffff }));
+    const clouds = cloudMats.map((mt) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, L * 1.4), mt); o.rotation.x = -Math.PI / 2; group.add(o); return o; });
+    const ct2 = ct.clone(); ct2.repeat.set(3.3, 4.6); cloudMats[1].map = ct2;
+    // м'які краї хмар — щоб на обрії не було смуги
+    const ec = document.createElement("canvas"); ec.width = ec.height = 128;
+    const eg = ec.getContext("2d"), er = eg.createRadialGradient(64, 64, 10, 64, 64, 64);
+    er.addColorStop(0, "#fff"); er.addColorStop(0.55, "#fff"); er.addColorStop(1, "#000");
+    eg.fillStyle = er; eg.fillRect(0, 0, 128, 128);
+    const edge = new THREE.CanvasTexture(ec);
+    cloudMats.forEach((mt) => { mt.alphaMap = edge; });
+
+    // ---- ліхтарики туристів на стежці попереду ----
+    const NL = 6, lp = new Float32Array(NL * 3);
+    const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.BufferAttribute(lp, 3));
+    const lamps = new THREE.Points(lg, new THREE.PointsMaterial({ color: 0xffd39a, size: 5, sizeAttenuation: false, transparent: true, depthWrite: false }));
+    group.add(lamps);
 
     const light = new THREE.DirectionalLight(0xffffff, 1);
-    light.position.set(-60, 40, -120);
-    const amb = new THREE.HemisphereLight(0xbfd2ff, 0x1a1a22, 0.4);
-    group.add(light, amb);
-    scene.fog = new THREE.FogExp2(0x0d1430, 0.011);
+    const amb = new THREE.HemisphereLight(0xbfd2ff, 0x10121a, 0.4);
+    group.add(light, light.target, amb);
+    scene.fog = new THREE.FogExp2(0x0d1430, 0.008);
 
-    const sky = new THREE.Color(), tmp = new THREE.Color();
-    const night = new THREE.Color("#7f8cc8"), dawn = new THREE.Color("#ffb07a"), day = new THREE.Color("#fff6e8");
+    const mixC = (a, b, k, out) => out.copy(a).lerp(b, k);
+    const L2 = (a, b, k) => a + (b - a) * k;
+    const sunD = new THREE.Vector3(), tmp = new THREE.Color(), cloudC = new THREE.Color();
     let along = 0, look = 0, camH = 10;
     return {
       object: group,
       update(f) {
         const inst = f.instant || calm;
         const { i, k } = st;
-        const ph = i + k;                                     // 0..5: фаза ночі
-        // небо й туман
-        const A = SKY[i], B = SKY[Math.min(SKY.length - 1, i + 1)];
-        sky.setRGB(A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, A[2] + (B[2] - A[2]) * k, THREE.SRGBColorSpace);
-        scene.fog.color.copy(sky);
-        document.body.style.background = "#" + sky.getHexString(THREE.SRGBColorSpace);
-        const foggy = Math.max(0, 1 - Math.abs(ph - 2) * 0.9);   // найгустіше о 03:10
-        scene.fog.density = 0.009 + foggy * 0.019;
-        // світло: місяць → туман → світанок → день
-        if (ph < 2) tmp.copy(night); else if (ph < 3) tmp.copy(night).lerp(dawn, ph - 2); else tmp.copy(dawn).lerp(day, Math.min(1, ph - 3));
-        if (ph > 4.6) tmp.lerp(night, Math.min(1, (ph - 4.6) / 0.4));
-        light.color.copy(tmp);
-        light.intensity = ph < 2.2 ? 0.55 : 0.55 + Math.min(1, ph - 2.2) * 1.4;
-        amb.intensity = ph < 2.2 ? 0.35 : 0.35 + Math.min(1, ph - 2.2) * 0.45;
-        stars.material.opacity = Math.max(0, 1 - Math.max(0, ph - 1.3) * 1.2) + Math.max(0, ph - 4.6) * 2;
-        mist.material.opacity = Math.max(0, 0.65 - Math.abs(ph - 2.6) * 0.5);
-        mist.position.y = 2 + Math.max(0, ph - 2.6) * -3;
+        const A = K[i], B = K[Math.min(K.length - 1, i + 1)];
+        // небо
+        mixC(A.zen, B.zen, k, U.zen.value); mixC(A.hor, B.hor, k, U.hor.value);
+        const se = L2(A.se, B.se, k), sunA = L2(A.sun, B.sun, k), moonA = L2(A.moon, B.moon, k);
+        sunD.set(0.42, se, -1).normalize(); U.sunD.value.copy(sunD);
+        mixC(A.lc, B.lc, k, U.sunC.value); U.sunA.value = sunA; U.moonA.value = moonA;
+        scene.fog.color.copy(U.hor.value);
+        scene.fog.density = L2(A.fog, B.fog, k);
+        document.body.style.background = "#" + U.hor.value.getHexString(THREE.SRGBColorSpace);
+        // світло: від сонця або від місяця
+        light.color.copy(U.sunC.value); light.intensity = L2(A.li, B.li, k);
+        amb.color.copy(U.zen.value).lerp(U.hor.value, 0.5).offsetHSL(0, 0, 0.15); amb.intensity = 0.35 + sunA * 0.35;
+        // зорі мерехтять
+        const night = Math.max(0, moonA - sunA);
+        stars[0].material.opacity = night * (0.75 + Math.sin(f.t * 1.7) * 0.25);
+        stars[1].material.opacity = night * (0.65 + Math.sin(f.t * 1.1 + 2) * 0.35);
+
         // камера летить уздовж хребта
         const targetAlong = f.p * 330;
         along = inst ? targetAlong : damp(along, targetAlong, 2.2, f.dt);
         const z = 170 - along, x = 14 * Math.sin(z * 0.012) - 26;
-        // висота: вище за всі схили на 40 одиниць попереду, щоб не влетіти в гору
         let ground = -99;
-        const az = z - 40, ax = 14 * Math.sin(az * 0.012);          // точка, куди дивиться камера
+        const az = z - 40, ax = 14 * Math.sin(az * 0.012);
         for (let s2 = 0; s2 <= 1.001; s2 += 0.1) ground = Math.max(ground, height(x + (ax - x) * s2, z + (az - z) * s2) - s2 * 5);
         camH = inst ? ground : damp(camH, ground, 3, f.dt);
         const camY = camH + 8 + Math.sin(f.t * 0.4) * 0.3;
         camera.position.set(x + f.mx * 2, camY - f.my * 1.5, z);
-        const ahead = z - 40;
-        const lx = 14 * Math.sin(ahead * 0.012);
+        const ahead = z - 40, lx = 14 * Math.sin(ahead * 0.012);
         look = inst ? height(lx, ahead) : damp(look, height(lx, ahead), 2, f.dt);
         camera.lookAt(lx, look + 4, ahead);
-        // сонце й зорі — за камерою, щоб завжди в кадрі на обрії
-        sun.position.set(camera.position.x + 40, camY - 8 + Math.min(1, Math.max(0, ph - 2.6)) * 30, z - 160);
-        sun.lookAt(camera.position);
-        sun.material.opacity = Math.min(1, Math.max(0, ph - 2.5)) * (ph > 4.6 ? Math.max(0, 1 - (ph - 4.6) / 0.4) : 1);
-        stars.position.set(camera.position.x, 0, z);
-        mist.position.z = z - 120; mist.position.x = camera.position.x;
+        sky.position.copy(camera.position);
+        stars.forEach((s) => s.position.copy(camera.position));
+        const ld = se > -0.02 ? sunD : U.moonD.value;
+        light.position.copy(camera.position).addScaledVector(ld, 200); light.target.position.copy(camera.position);
+
+        // хмари: о 03:10 накривають хребет, на світанку лягають у долини
+        const cloud = L2(A.cloud, B.cloud, k), cy = L2(A.cy, B.cy, k);
+        cloudC.copy(U.hor.value).lerp(U.sunC.value, 0.35 * sunA).offsetHSL(0, 0, 0.12 * sunA);
+        clouds.forEach((o, n) => {
+          o.position.set(camera.position.x, cy + n * 2.2, z - 90);
+          cloudMats[n].opacity = cloud * (n ? 0.75 : 1);
+          cloudMats[n].color.copy(cloudC);
+        });
+        ct.offset.x = f.t * 0.004; ct2.offset.x = -f.t * 0.003; ct2.offset.y = f.t * 0.002;
+
+        // ліхтарики: тільки вночі, ідуть стежкою трохи попереду камери
+        const lampA = Math.max(0, 1 - Math.abs(i + k - 1) * 0.9) * night;
+        lamps.material.opacity = lampA;
+        for (let n = 0; n < NL; n++) {
+          const zz = z - 22 - n * 2.2 - Math.sin(f.t * 0.6 + n) * 0.3, xx = 14 * Math.sin(zz * 0.012) + Math.sin(n * 1.7) * 0.6;
+          lp.set([xx, height(xx, zz) + 0.9, zz], n * 3);
+        }
+        lg.attributes.position.needsUpdate = true;
+
+        U.time.value = f.t;
       },
-      dispose() { geo.dispose(); },
+      dispose() { geo.dispose(); ct.dispose(); },
     };
   },
 };
 const max = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-await mountStage(document.getElementById("sky"), mountains, { progress: () => scrollY / max(), instant: still || calm, fov: 50, light: 0, exposure: 1 });
+await mountStage(document.getElementById("sky"), mountains, { progress: () => scrollY / max(), instant: still || calm, fov: 50, light: 0, exposure: 1, dpr: 1.5 });
 </script>
 </body>
 </html>
