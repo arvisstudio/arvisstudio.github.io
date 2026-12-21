@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Плай — дім у горах для двох</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: гортаєте, і камера летить над лісом, знаходить дім і заходить усередину.">
+<meta property="og:title" content="Плай — дім у горах для двох">
+<meta property="og:description" content="Концепт-сайт від Arvis: дорога до теплого дому за одне гортання.">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/plai-og.jpg">
+<meta name="theme-color" content="#0b1226">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600&display=swap">
+<style>
+:root { --night: #0b1226; --snow: #f3f6ff; --ember: #ff5a1f; }
+* { box-sizing: border-box; }
+html { background: var(--night); color: var(--snow); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; font: 400 18px/1.5 "Onest", system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--snow); outline-offset: 3px; }
+.plate { position: fixed; inset: 0 0 auto; z-index: 5; padding: 9px 16px; background: var(--night); font-size: 16px; line-height: 1.35; text-align: center; }
+.plate a { font-weight: 600; color: #ffb47a; white-space: nowrap; }
+#road { position: relative; height: calc(760vh + var(--roof)); }
+#stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--night) url(v/a.jpg) center / cover; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.t { position: absolute; left: clamp(20px, 5vw, 80px); right: 20px; bottom: clamp(28px, 7vh, 72px); max-width: 620px; }
+.js .t { opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.js .t:first-of-type { opacity: 1; visibility: visible; }
+html:not(.js) .t:not(:first-of-type), .calm .t:nth-of-type(2), .calm .t:nth-of-type(3) { display: none; }
+h1, h2 { margin: 0 0 14px; font: 400 clamp(34px, 5vw, 68px)/1.06 "Dela Gothic One", "Arial Black", sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+.t p { margin: 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 21px); }
+.btn { margin-top: 24px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 6px; background: var(--ember); color: #1d0700; font: 600 19px/1 "Onest", sans-serif; cursor: pointer; }
+.btn:hover { background: #ff7a45; }
+.btn:active { transform: translateY(2px); }
+html:not(.js) #stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,13,32,.92), rgba(8,13,32,.6) 45%, transparent 75%); }
+html:not(.js) #road, .calm #road { height: auto; }
+.calm #stage { position: relative; }
+.flat #dim { margin-top: 0; clip-path: none; padding-top: 72px; }
+footer { position: relative; padding: 40px clamp(20px, 5vw, 80px) 48px; display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; background: var(--night); font-size: 16px; }
+footer a { display: inline-block; padding: 8px 0; }
+footer .cr { flex-basis: 100%; color: #b9c5ea; }
+#vid { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+/* Далі від дому: дах, доба, календар, пес, світанок */
+:root { --roof: clamp(84px, 20vw, 300px); --hill: clamp(60px, 12vw, 190px); --wet: #1d0700; --side: clamp(20px, 5vw, 80px); }
+h2.big { margin-bottom: clamp(18px, 1.8vw, 28px); font-size: clamp(36px, 6.4vw, 92px); line-height: 1; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+#dim { position: relative; z-index: 2; margin-top: calc(var(--roof) * -1); padding: calc(var(--roof) * .62) var(--side) clamp(72px, 9vw, 140px); background: var(--ember); color: var(--wet); clip-path: polygon(0 var(--roof), 50% 0, 100% var(--roof), 100% 100%, 0 100%); }
+#dim h2 { max-width: 11em; margin: 0 auto clamp(36px, 5vw, 72px); text-align: center; }
+.rooms { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: stretch; max-width: 1480px; margin: 0 auto; }
+.pics { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--wet); }
+.pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.pics img.was { visibility: visible; }
+.pics img.on { visibility: visible; z-index: 1; }
+.js:not(.flat) .pics img.go { animation: gable .85s cubic-bezier(.3, .1, .2, 1) both; }
+@keyframes gable { from { clip-path: polygon(50% 34%, 50% 34%, 50% 34%); } to { clip-path: polygon(50% -110%, -60% 110%, 160% 110%); } }
+.rows { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.rows button { display: block; width: 100%; height: 100%; padding: 18px 22px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 18px; text-align: left; cursor: pointer; }
+.rows b { display: block; margin-bottom: 4px; font: 400 clamp(23px, 2.1vw, 31px)/1.15 "Dela Gothic One", "Arial Black", sans-serif; }
+.rows button:hover { background: #ff7a45; }
+.rows button[aria-pressed="true"] { background: var(--wet); color: #fff1ea; }
+@media (min-width: 980px) { .rooms { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; } .pics { aspect-ratio: auto; min-height: 600px; } }
+
+#doba { position: relative; background: var(--ember); }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: var(--night); }
+.clock { position: absolute; left: 0; right: 0; top: clamp(58px, 9svh, 96px); display: flex; justify-content: center; font: 400 min(24.5vw, 41svh)/.86 "Dela Gothic One", "Arial Black", sans-serif; color: #1d0700; transition: color .25s; }
+.clock span { width: .81em; text-align: center; }
+.clock span:nth-child(3) { width: .4em; }
+.strip { position: absolute; left: 0; bottom: clamp(24px, 6svh, 64px); display: flex; align-items: flex-end; gap: 20vw; padding: 0 12vw 0 var(--side); will-change: transform; }
+.strip > * { flex: none; margin: 0; }
+.strip .lead { width: min(44vw, 640px); }
+.strip p { margin: 0; max-width: 24em; font-size: clamp(18px, 1.4vw, 21px); }
+.strip h3 { margin: 0 0 8px; font: 400 clamp(25px, 2.5vw, 38px)/1.08 "Dela Gothic One", "Arial Black", sans-serif; text-wrap: balance; }
+.strip figure { display: flex; align-items: flex-end; gap: 28px; }
+.strip img { display: block; height: 56svh; width: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #0002; }
+.strip .tall img { aspect-ratio: 4 / 5; }
+.strip figcaption { width: 300px; }
+@media (max-width: 760px) { .clock { top: 92px; font-size: 25.5vw; } .strip { gap: 16vw; } .strip .lead { width: 84vw; padding-bottom: 6svh; } .strip .lead h2 { font-size: 15.5vw; } .strip figure { display: block; width: 78vw; } .strip img, .strip .tall img { width: 100%; height: min(53svh, calc(100svh - 352px)); aspect-ratio: auto; } .strip figcaption { width: auto; min-height: 9.5em; padding-top: 16px; } }
+.flat #doba { background: #ffc2b0; }
+.flat .pin { position: relative; height: auto; padding: 72px var(--side); }
+.flat .clock { display: none; }
+.flat .strip { position: static; flex-wrap: wrap; align-items: flex-start; gap: 40px; padding: 0; }
+.flat .strip .lead { width: 100%; }
+.flat .strip figure { width: min(100%, 620px); display: block; }
+.flat .strip img { width: 100%; height: auto; }
+.flat .strip figcaption { width: auto; padding-top: 14px; min-height: 0; }
+
+#bron { position: relative; z-index: 2; margin-top: calc(var(--hill) * -1); padding: calc(var(--hill) + clamp(20px, 3vw, 48px)) var(--side) clamp(72px, 9vw, 130px); background: #edf2ff; color: var(--night); scroll-margin-top: calc(var(--hill) * -.7); clip-path: polygon(0% calc(var(--hill) * 0.00), 5% calc(var(--hill) * 0.09), 10% calc(var(--hill) * 0.22), 15% calc(var(--hill) * 0.26), 20% calc(var(--hill) * 0.44), 25% calc(var(--hill) * 0.66), 30% calc(var(--hill) * 0.71), 35% calc(var(--hill) * 0.75), 40% calc(var(--hill) * 0.81), 45% calc(var(--hill) * 0.85), 50% calc(var(--hill) * 0.91), 55% calc(var(--hill) * 0.84), 60% calc(var(--hill) * 0.96), 65% calc(var(--hill) * 0.95), 70% calc(var(--hill) * 0.96), 75% calc(var(--hill) * 0.99), 80% calc(var(--hill) * 1.00), 85% calc(var(--hill) * 0.96), 90% calc(var(--hill) * 0.89), 95% calc(var(--hill) * 0.86), 100% calc(var(--hill) * 0.84), 100% 100%, 0 100%); }
+.flat #bron { margin-top: 0; }
+.book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 1480px; margin: clamp(28px, 4vw, 56px) auto 0; align-items: start; }
+#bron > h2, #bron > p { max-width: 1480px; margin-left: auto; margin-right: auto; }
+#bron > p { margin-top: 0; margin-bottom: 0; font-size: clamp(18px, 1.5vw, 21px); }
+.months { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.mhead { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: 10px; }
+.mhead b { font: 400 clamp(22px, 1.9vw, 28px)/1 "Dela Gothic One", "Arial Black", sans-serif; }
+.mhead button { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 6px; background: #d5dffa; color: var(--night); cursor: pointer; }
+.mhead button:hover { background: #bfcdf5; }
+.mhead button:disabled { opacity: .35; cursor: default; }
+.mhead svg { display: block; margin: auto; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; text-align: center; }
+.days i { padding: 6px 0; font-style: normal; font-size: 16px; color: #4a5678; }
+.days button { min-height: 50px; padding: 0; border: 0; background: none; color: inherit; font: 400 18px/1 "Onest", sans-serif; cursor: pointer; }
+.days button.we { font-weight: 600; color: #b02c00; }
+.days button:hover:not(:disabled) { background: #d5dffa; }
+.days button:disabled { color: #97a2c2; cursor: default; }
+.days button.mid { background: #ffc2b0; }
+.days button.a, .days button.z { background: var(--ember); color: var(--wet); font-weight: 600; }
+.days button.a { border-radius: 6px 0 0 6px; } .days button.z { border-radius: 0 6px 6px 0; } .days button.a.solo { border-radius: 6px; }
+.days button:focus-visible, .mhead button:focus-visible, #dim button:focus-visible, #bron .btn:focus-visible { outline-color: var(--night); }
+.cost { margin: 28px 0 0; font-size: clamp(18px, 1.5vw, 21px); }
+.cost b { font-weight: 600; } .cost .we { color: #b02c00; }
+.sum { padding: clamp(22px, 2.6vw, 38px); background: var(--night); color: var(--snow); font-size: 18px; }
+.sum h3 { margin: 0 0 18px; font: 400 clamp(23px, 2vw, 30px)/1.18 "Dela Gothic One", "Arial Black", sans-serif; text-wrap: balance; }
+.sum .line { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; }
+.sum .line span:last-child { white-space: nowrap; }
+.sum label { display: flex; align-items: center; gap: 14px; min-height: 52px; cursor: pointer; }
+.sum label span:last-child { margin-left: auto; white-space: nowrap; }
+.sum input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ember); }
+.sum fieldset { margin: 14px 0; padding: 10px 0; border: solid #2b3861; border-width: 1px 0; }
+.sum legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sum .all { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.sum .all b { font: 400 clamp(32px, 3vw, 46px)/1.1 "Dela Gothic One", "Arial Black", sans-serif; white-space: nowrap; }
+.sum .btn { width: 100%; justify-content: center; }
+.sum .say { min-height: 3em; margin: 12px 0 0; font-weight: 600; }
+.sum small { display: block; font-size: 16px; color: #b9c5ea; }
+@media (min-width: 1100px) { .book { grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; } .months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } }
+@media (max-width: 1099px) { .months > div:nth-child(2) { display: none; } }
+
+#pes { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: #414a58; }
+#pes picture { display: block; }
+#pes img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 30%; }
+#pes .txt { padding: 32px var(--side) 72px; }
+#pes .txt > p { margin: 0 0 32px; max-width: 26em; font-size: clamp(19px, 1.6vw, 23px); }
+details { border-top: 1px solid #7a8496; }
+details:last-child { border-bottom: 1px solid #7a8496; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 10px 0; font-size: 20px; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary svg { flex: none; transition: transform .2s; }
+details[open] summary svg { transform: rotate(180deg); }
+details p { margin: 0 0 20px; max-width: 32em; font-size: 18px; }
+@media (min-width: 980px) { #pes { min-height: 100svh; align-items: center; } #pes picture { position: absolute; inset: 0 0 0 auto; width: 74%; -webkit-mask: linear-gradient(90deg, transparent, #000 38%); mask: linear-gradient(90deg, transparent, #000 38%); } #pes img { height: 100%; aspect-ratio: auto; object-position: 40% 30%; } #pes .txt { position: relative; width: min(46%, 660px); padding: 100px 0 100px var(--side); } }
+
+#ranok { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #a9c3dd; }
+.view { position: absolute; left: 50%; top: 0; width: max(100%, 177.8svh, 1067px); aspect-ratio: 16 / 9; transform: translateX(-50%); }
+.view img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.view .front { clip-path: polygon(0% 10.0%, 5% 11.8%, 10% 14.6%, 15% 15.4%, 20% 19.2%, 25% 23.8%, 30% 25.0%, 35% 25.8%, 40% 27.0%, 45% 27.9%, 50% 29.2%, 55% 27.6%, 60% 30.2%, 65% 30.0%, 70% 30.2%, 75% 30.7%, 80% 31.0%, 85% 30.2%, 90% 28.7%, 95% 28.1%, 100% 27.6%, 100% 100%, 0 100%); }
+.view div { position: absolute; left: 0; right: 0; bottom: 68.5%; text-align: center; font: 400 min(22.5vw, 24svh)/1 "Dela Gothic One", "Arial Black", sans-serif; color: #ffc02e; white-space: nowrap; }
+.view div b { display: inline-block; transform-origin: 50% 100%; font-weight: 400; will-change: transform; }
+#ranok::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgba(8, 13, 32, .94), rgba(8, 13, 32, .6) 55%, transparent); }
+#ranok .txt { position: absolute; z-index: 1; left: var(--side); right: var(--side); bottom: clamp(36px, 7svh, 80px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; }
+#ranok .txt p { margin: 0; font-size: clamp(18px, 1.5vw, 21px); }
+#ranok .btn { margin: 0; }
+@media (max-aspect-ratio: 4 / 5) { .view { width: max(100%, 56.3svh, 338px); aspect-ratio: 608 / 1080; } .view .front { clip-path: polygon(0% 25.8%, 5% 25.6%, 10% 26.8%, 15% 26.8%, 20% 26.8%, 25% 27.3%, 30% 27.6%, 35% 28.0%, 40% 28.7%, 45% 28.2%, 50% 29.1%, 55% 29.1%, 60% 27.7%, 65% 27.5%, 70% 28.3%, 75% 29.1%, 80% 30.0%, 85% 30.3%, 90% 30.7%, 95% 30.2%, 100% 29.8%, 100% 100%, 0 100%); } .view div { bottom: 69.5%; font-size: 23.5vw; } }
+@media (max-width: 760px) { #stage { background-image: url(v/a-m.jpg); } .js:not(.calm) #road { height: calc(640vh + var(--roof)); } .t { max-width: none; } }
+</style>
+</head>
+<body>
+<header class="plate">Концепт-сайт від <b>Arvis</b>: такого місця немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></header>
+<main>
+  <div id="road">
+    <div id="stage">
+      <div id="vid" aria-hidden="true"></div>
+      <canvas id="c" aria-hidden="true"></canvas>
+      <section class="t"><h1>Дім у горах для двох</h1><p>«Плай» стоїть посеред лісу. Гортайте, і ви до нього дійдете.</p><a class="btn" href="#bron">Обрати ніч</a></section>
+      <section class="t"><h2>Сонце вже за горою</h2><p>А в лісі хтось лишив увімкнене світло.</p></section>
+      <section class="t"><h2>Це для вас</h2><p>Гірлянда, багаття, сніг і тиша навколо.</p></section>
+      <section class="t"><h2>Заходьте, піч уже тепла</h2><p>Ліжко застелене, дрова складені. Лишилося обрати дату.</p><a class="btn" href="#bron">Обрати ніч</a></section>
+    </div>
+  </div>
+  <section id="dim">
+    <h2 class="big">Усередині тільки потрібне</h2>
+    <div class="rooms">
+      <div class="pics" id="pics">
+        <img class="on" src="f/attic.webp" srcset="f/attic-m.webp 900w, f/attic.webp 1600w" sizes="(min-width: 980px) 60vw, 100vw" width="1600" height="1066" alt="Горище з трикутним вікном на засніжений ліс" loading="lazy">
+        <img src="f/bed.webp" srcset="f/bed-m.webp 900w, f/bed.webp 1600w" sizes="(min-width: 980px) 60vw, 100vw" width="1600" height="1066" alt="Ліжко біля вікна, за яким сходить сонце" loading="lazy">
+        <img src="f/stove.webp" srcset="f/stove-m.webp 900w, f/stove.webp 1600w" sizes="(min-width: 980px) 60vw, 100vw" width="1600" height="1066" alt="Глиняна піч і крісла в дерев’яній кімнаті" loading="lazy">
+        <img src="f/tub.webp" srcset="f/tub-m.webp 900w, f/tub.webp 1600w" sizes="(min-width: 980px) 60vw, 100vw" width="1600" height="1066" alt="Дерев’яний чан з гарячою водою серед снігу" loading="lazy">
+      </div>
+      <ul class="rows" id="rows">
+        <li><button type="button" aria-pressed="true"><b>Горище</b>Трикутне вікно на пів стіни, ковдри на підлозі. Тут добре читати.</button></li>
+        <li><button type="button" aria-pressed="false"><b>Спальня</b>Сонце сходить просто навпроти подушки.</button></li>
+        <li><button type="button" aria-pressed="false"><b>Піч</b>Дрова складені, сірники на полиці. Тепло тримає до ранку.</button></li>
+        <li><button type="button" aria-pressed="false"><b>Чан надворі</b>Гаряча вода посеред снігу. Розтопимо до вашого приїзду.</button></li>
+      </ul>
+    </div>
+  </section>
+  <section id="doba">
+    <div class="pin">
+      <div class="clock" aria-hidden="true"><span>0</span><span>7</span><span>:</span><span>0</span><span>0</span></div>
+      <div class="strip">
+        <div class="lead"><h2 class="big">Доба у «Плаї»</h2><p>Гортайте далі, і годинник піде.</p></div>
+        <figure class="tall" data-t="490"><img src="f/d1.webp" srcset="f/d1-m.webp 900w, f/d1.webp 1000w" sizes="(max-width: 760px) 78vw, 45svh" width="1000" height="1250" alt="Чашка кави на підвіконні, за вікном сніг" loading="lazy"><figcaption><h3>Перша кава</h3><p>Ліс за вікном ще спить. Поспішати нікуди.</p></figcaption></figure>
+        <figure data-t="760"><img src="f/d2.webp" srcset="f/d2-m.webp 900w, f/d2.webp 1600w" sizes="(max-width: 760px) 78vw, 84svh" width="1600" height="1066" alt="Людина й собака на засніженій горі під сонцем" loading="lazy"><figcaption><h3>На гору</h3><p>Стежка починається за домом. Нагорі видно весь хребет.</p></figcaption></figure>
+        <figure data-t="1040"><img src="f/d3.webp" srcset="f/d3-m.webp 900w, f/d3.webp 1600w" sizes="(max-width: 760px) 78vw, 84svh" width="1600" height="1066" alt="Чан на тлі гір, жовте небо після заходу сонця" loading="lazy"><figcaption><h3>Чан на заході сонця</h3><p>Вода гаряча, повітря морозне. Вечеря зачекає.</p></figcaption></figure>
+        <figure data-t="1370"><img src="f/d4.webp" srcset="f/d4-m.webp 900w, f/d4.webp 1600w" sizes="(max-width: 760px) 78vw, 84svh" width="1600" height="1066" alt="Стежка у снігу вночі між ялинами" loading="lazy"><figcaption><h3>Ваш плай</h3><p>Плай — це гірська стежка. Уночі на ній тільки ваші сліди.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="bron">
+    <h2 class="big">Оберіть ніч</h2>
+    <p>Торкніться дня заїзду, потім дня виїзду.</p>
+    <div class="book">
+      <div><div class="months" id="months"></div><p class="cost">Ніч у будні <b>3 200 грн</b>, ніч <span class="we">у п’ятницю чи суботу</span> <b>4 200 грн</b>. Це приклад цін.</p></div>
+      <div class="sum">
+        <h3 id="trip" aria-live="polite"></h3>
+        <div id="lines"></div>
+        <fieldset><legend>Додати до відпочинку</legend>
+          <label><input type="checkbox" id="xtub"><span>Гарячий чан</span><span>1 200 грн</span></label>
+          <label><input type="checkbox" id="xfood"><span>Сніданок для двох</span><span>450 грн / ранок</span></label>
+          <label><input type="checkbox" id="xdog"><span>Приїдемо з собакою</span><span>0 грн</span></label>
+        </fieldset>
+        <div class="all"><span>Разом</span><b id="total"></b></div>
+        <small>Приклад цін</small>
+        <button class="btn" type="button" id="send">Забронювати</button>
+        <p class="say" id="said" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section id="pes">
+    <picture><source media="(max-width: 760px)" srcset="f/dog-m.webp"><img src="f/dog.webp" width="1600" height="1068" alt="Чорно-білий пес зі сніжинками на голові дивиться просто на вас" loading="lazy"></picture>
+    <div class="txt">
+      <h2 class="big">А собаку можна?</h2>
+      <p>Можна. Миска, рушник для лап і місце біля печі вже чекають.</p>
+      <details><summary>Чи доїде звичайна машина?<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 7 7 7 7-7"/></svg></summary><p>Так, до самого дому. Після снігопаду дорогу чистимо зранку.</p></details>
+      <details><summary>О котрій заїзд і виїзд?<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 7 7 7 7-7"/></svg></summary><p>Заїзд з 15:00, виїзд до 12:00. Якщо наступна ніч вільна, можна не поспішати.</p></details>
+      <details><summary>Чи є інтернет?<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 7 7 7 7-7"/></svg></summary><p>Є. Пароль лежить у шухляді, щоб ви самі вирішили, чи він вам потрібен.</p></details>
+      <details><summary>Що взяти з собою?<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 7 7 7 7-7"/></svg></summary><p>Теплі шкарпетки, купальник для чана і продукти на вечерю. Решта є.</p></details>
+    </div>
+  </section>
+  <section id="ranok">
+    <div class="view" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="v/a-m.jpg"><img src="v/a.jpg" alt="" loading="lazy"></picture>
+      <div><b id="sun">ПЛАЙ</b></div>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="v/a-m.jpg"><img class="front" src="v/a.jpg" alt="" loading="lazy"></picture>
+    </div>
+    <div class="txt"><div><h2>Побачимось на світанку</h2><p>Тут буде ваша адреса. Тут буде ваш номер.</p></div><a class="btn" href="#bron">Обрати ніч</a></div>
+  </section>
+</main>
+<footer><span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span><a href="../">Інші роботи</a><span class="cr">Pexels. Відео: <a href="https://www.pexels.com/video/29726908/">Iulian Sandu</a>, <a href="https://www.pexels.com/video/6715616/">Boris Pavlikovsky</a>, <a href="https://www.pexels.com/video/3768290/">Taryn Elliott</a>. Фото: <a href="https://www.pexels.com/photo/6087207/">Ogy Kovachev</a>, <a href="https://www.pexels.com/photo/30089083/">juliber Tran</a>, <a href="https://www.pexels.com/photo/41335473/">oceanofstars</a>, <a href="https://www.pexels.com/photo/9290991/">Barnabas Davoti</a>, <a href="https://www.pexels.com/photo/1175135/">blitzboy</a>, <a href="https://www.pexels.com/photo/10591518/">Євген Карепанов</a>, <a href="https://www.pexels.com/photo/1124002/">Alotrobo</a>.</span></footer>
+<script>
+(() => {
+  const root = document.documentElement, $ = (s) => document.querySelector(s);
+  if (!root.classList.contains("js")) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) root.classList.add("calm");
+  const road = $("#road"), cv = $("#c"), g = cv.getContext("2d", { alpha: false }), cues = [...document.querySelectorAll(".t")];
+  const clamp = (x) => x < 0 ? 0 : x > 1 ? 1 : x, seg = (p, a, b) => clamp((p - a) / (b - a)), ease = (t) => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+
+  // Лінія гір у кадрі (частки висоти): слово сідає саме за неї
+  const RIDGE = {
+    wide: [.1, .118, .146, .154, .192, .238, .25, .258, .27, .279, .292, .276, .302, .3, .302, .307, .31, .302, .287, .281, .276],
+    tall: [.258, .256, .268, .268, .268, .273, .276, .28, .287, .282, .291, .291, .277, .275, .283, .291, .3, .303, .307, .302, .298] };
+  // Дім у нічному кадрі: дах і верхнє вікно (частки ширини й висоти)
+  const HOME = {
+    wide: { c: [.43, .335], roof: [[.43, .186], [.316, .52], [.543, .52]], pane: [[.43, .243], [.386, .379], [.476, .379]] },
+    tall: { c: [.5, .335], roof: [[.5, .186], [.14, .52], [.857, .52]], pane: [[.5, .243], [.361, .379], [.645, .379]] } };
+
+  const off = document.createElement("canvas"), o = off.getContext("2d");
+  let W = 0, H = 0, roof = 0, tall = false, set = "", poster = new Image();
+  const vid = {};
+  function load(name) {
+    const v = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.preload = "auto"; v.loop = name === "b";
+    $("#vid").append(v);
+    const slot = vid[name] = { v, ready: false }, mine = set;
+    // Файл цілком у пам'яті: перемотка за прокруткою без пауз на мережу
+    const url = `v/${name}${mine}.mp4`;
+    return fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => URL.createObjectURL(b)).catch(() => url).then((src) => new Promise((ok) => {
+      if (vid[name] !== slot) return ok();
+      v.onloadeddata = () => { slot.ready = true; ok(); };
+      v.onerror = ok; v.src = src;
+      v.play().then(() => { if (name !== "b") v.pause(); }).catch(() => {});
+    })).catch(() => {});
+  }
+  function start() {
+    for (const k in vid) { URL.revokeObjectURL(vid[k].v.src); vid[k].v.remove(); delete vid[k]; }
+    poster.src = `v/a${set}.jpg`;
+    load("a"); load("b").then(() => load("c"));
+  }
+  function size() {
+    const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.5, 1920 / r.width);
+    W = cv.width = Math.round(r.width * k); H = cv.height = Math.round(r.height * k);
+    tall = W < H * .8; roof = calm ? 0 : -parseFloat(getComputedStyle($("#dim")).marginTop) || 0;
+    const s = tall ? "-m" : "";
+    if (s !== set || !vid.a) { set = s; start(); }
+  }
+  const seek = (s, t) => { if (s && s.ready && !s.v.seeking && Math.abs(s.v.currentTime - t) > .02) s.v.currentTime = t; };
+  const cover = (iw, ih) => { const k = Math.max(W / iw, H / ih); return { w: iw * k, h: ih * k, x: (W - iw * k) / 2, y: (H - ih * k) / 2 }; };
+  const tri = (pts, box, k, cx, cy) => { g.beginPath(); pts.forEach(([x, y], i) => { const X = cx + (box.x + x * box.w - cx) * k, Y = cy + (box.y + y * box.h - cy) * k; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); };
+
+  const flakes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, s: Math.random() * 6 }));
+  let P = 0, last = 0;
+
+  function forest(p, now) {
+    const t = seg(p, 0, .44), s = vid.a;
+    if (s && s.ready) seek(s, t * (s.v.duration - .06));
+    const src = s && s.ready ? s.v : poster, iw = src.videoWidth || src.naturalWidth, ih = src.videoHeight || src.naturalHeight;
+    if (!iw) { g.fillStyle = "#8fa3c4"; g.fillRect(0, 0, W, H); return; }
+    const sky = H * (tall ? .13 : .17) * (1 - ease(seg(p, 0, .3))), b = cover(iw, ih), z = (tall ? 1 : 1.17) + .06 * t;
+    b.w *= z; b.h *= z; b.x = tall ? (W - b.w) / 2 : 0; b.y = (H - b.h) * (tall ? .5 : .3) + sky;
+    g.drawImage(src, b.x, b.y, b.w, b.h);
+    if (b.y > 0) { // небо догори: віддзеркалений край кадру, шва не видно
+      g.save(); g.translate(0, b.y); g.scale(1, -1); g.beginPath(); g.rect(0, 0, W, b.y + 1); g.clip(); g.drawImage(src, b.x, -1, b.w, b.h); g.restore();
+    }
+    const down = seg(p, .015, .27);
+    if (down < 1) {
+      const line = RIDGE[tall ? "tall" : "wide"], n = line.length - 1;
+      g.save(); g.beginPath(); g.moveTo(0, 0);
+      line.forEach((y, i) => g.lineTo(b.x + b.w * i / n, b.y + y * b.h));
+      g.lineTo(W, 0); g.closePath(); g.clip();
+      g.font = "400 100px 'Dela Gothic One'";
+      const m = g.measureText("ПЛАЙ"), fs = Math.min(100 * W * (tall ? .9 : .82) / m.width, tall ? 1e4 : H * .355), top = Math.min(...line.slice(6));
+      g.font = `400 ${fs}px 'Dela Gothic One'`; g.textAlign = "center"; g.textBaseline = "alphabetic";
+      const up = tall ? 1.5 : 1, y = b.y + b.h * (top + (tall ? .012 : .03)) + Math.pow(down, 1.5) * fs * up * 1.25;
+      g.fillStyle = "#ff4b17"; g.translate(W / 2, y); g.scale(1, up); g.fillText("ПЛАЙ", 0, 0); g.restore();
+    }
+    const d = ease(seg(p, .1, .4));
+    if (d > 0) { // сутінки: від рожевого неба до синьої ночі
+      const q = g.createLinearGradient(0, 0, 0, H);
+      q.addColorStop(0, `rgb(${mix(255, 16, d)},${mix(255, 24, d)},${mix(255, 66, d)})`);
+      q.addColorStop(.38, `rgb(${mix(255, 150, d)},${mix(255, 74, d)},${mix(255, 88, d)})`);
+      q.addColorStop(.5, `rgb(${mix(255, 44, d)},${mix(255, 52, d)},${mix(255, 104, d)})`);
+      q.addColorStop(1, `rgb(${mix(255, 14, d)},${mix(255, 20, d)},${mix(255, 52, d)})`);
+      g.globalCompositeOperation = "multiply"; g.fillStyle = q; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over";
+    }
+  }
+  function snow(p, now, a) {
+    if (a <= 0) return;
+    g.fillStyle = "#fff";
+    for (const f of flakes) {
+      const y = (f.y + now * .00003 * f.z + p * 1.6 * f.z) % 1, x = (f.x + Math.sin(now * .0004 + f.s) * .012 + 1) % 1;
+      g.globalAlpha = a * f.z * .7; g.beginPath(); g.arc(x * W, y * H, f.z * H * .0032, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  function house(p, now) {
+    const s = vid.b, on = seg(p, .27, .33);
+    if (!s || !s.ready || on <= 0) return;
+    if (s.v.paused && !calm) s.v.play().catch(() => {});
+    const h = HOME[tall ? "tall" : "wide"], b = cover(s.v.videoWidth, s.v.videoHeight), cx = b.x + h.c[0] * b.w, cy = b.y + h.c[1] * b.h;
+    const grow = ease(seg(p, .34, .5)), wide = ease(seg(p, .47, .57)), push = ease(seg(p, .63, .82));
+    const k = Math.exp(mix(Math.log(tall ? .2 : .2), 0, grow)) * mix(1, 1.05, seg(p, .55, .63)) * mix(1, 3.6, push);
+    const x = mix(W * (tall ? .5 : .56), cx, grow), y = mix(H * .57, cy, grow);
+    if (wide < 1) {
+      g.fillStyle = `rgba(9,9,14,${.97 * ease(seg(grow, .25, .8))})`; g.fillRect(0, 0, W, H);
+      // тепле світло від вікон лягає на сніг навколо
+      const r = H * mix(.3, 1, grow), glow = g.createRadialGradient(x, y, 0, x, y, r), a = on * (1 - wide) * (1 - .6 * seg(grow, .4, 1)) * (.4 + .04 * Math.sin(now * .003));
+      glow.addColorStop(0, `rgba(255,140,56,${a})`); glow.addColorStop(.3, `rgba(240,110,44,${a * .38})`); glow.addColorStop(1, "rgba(200,80,40,0)");
+      g.globalCompositeOperation = "screen"; g.fillStyle = glow; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalCompositeOperation = "source-over";
+      // спершу видно тільки дім, потім з темряви м'яко проступає ніч навколо
+      if (off.width !== W || off.height !== H) { off.width = W; off.height = H; }
+      o.globalCompositeOperation = "source-over"; o.clearRect(0, 0, W, H);
+      o.save(); o.translate(x, y); o.scale(k, k); o.translate(-cx, -cy);
+      o.fillStyle = "#000"; o.beginPath(); h.roof.forEach(([u, v], i) => o[i ? "lineTo" : "moveTo"](b.x + u * b.w, b.y + v * b.h)); o.fill();
+      const near = ease(seg(grow, .62, 1)), R = b.h * mix(mix(.12, .33, near), 2.6, wide * wide), soft = o.createRadialGradient(cx, cy, 0, cx, cy, R);
+      soft.addColorStop(0, `rgba(0,0,0,${near})`); soft.addColorStop(mix(.45, .8, wide), `rgba(0,0,0,${near * .85})`); soft.addColorStop(1, "rgba(0,0,0,0)");
+      o.fillStyle = soft; o.fillRect(b.x, b.y, b.w, b.h);
+      o.globalCompositeOperation = "source-in"; o.drawImage(s.v, b.x, b.y, b.w, b.h); o.restore();
+      g.globalAlpha = on; g.drawImage(off, 0, 0); g.globalAlpha = 1;
+    } else { g.save(); g.translate(x, y); g.scale(k, k); g.translate(-cx, -cy); g.drawImage(s.v, b.x, b.y, b.w, b.h); g.restore(); }
+    return { h, b, cx, cy, k };
+  }
+  function room(p, at) {
+    const s = vid.c;
+    if (!s || !s.ready) return;
+    const t = seg(p, .7, .97); seek(s, t * (s.v.duration - .06));
+    const open = seg(p, .68, .84);
+    if (open <= 0 || !at) return;
+    const iw = s.v.videoWidth, ih = s.v.videoHeight, b = cover(iw, ih), z = mix(1.25, 1.02, ease(seg(p, .7, 1)));
+    b.x -= b.w * (z - 1) / 2; b.y -= b.h * (z - 1) / 2; b.w *= z; b.h *= z;
+    g.save(); g.globalAlpha = seg(p, .68, .7);
+    if (open < 1) { g.save(); tri(at.h.pane, at.b, at.k * (1 + Math.pow(open, 2.4) * 11), at.cx, at.cy); g.restore(); g.clip(); }
+    const glass = 1 - ease(seg(p, .74, .88));
+    if (glass > .005) { // рифлене скло: кожна смужка заломлює відео по-своєму, потім вирівнюється
+      const n = tall ? 16 : 34, w = W / n, kx = iw / b.w, ky = ih / b.h, m = 1 + 2.4 * glass;
+      for (let i = 0; i < n; i++) {
+        let sx = (i * w + w / 2 - w * m / 2 - b.x) * kx; const sw = w * m * kx; sx = Math.max(0, Math.min(iw - sw, sx));
+        g.drawImage(s.v, sx, -b.y * ky, sw, H * ky, i * w, 0, w + 1, H);
+      }
+      g.globalAlpha *= glass;
+      for (let i = 0; i < n; i++) { g.fillStyle = "rgba(255,226,190,.16)"; g.fillRect(i * w, 0, w * .16, H); g.fillStyle = "rgba(30,10,0,.22)"; g.fillRect(i * w + w * .8, 0, w * .2, H); }
+    } else g.drawImage(s.v, b.x, b.y, b.w, b.h);
+    g.restore();
+    if (open < 1) { tri(at.h.pane, at.b, at.k * (1 + Math.pow(open, 2.4) * 11), at.cx, at.cy); g.lineJoin = "miter"; g.lineWidth = H * (.012 + .03 * open); g.strokeStyle = `rgba(38,16,6,${seg(p, .68, .7)})`; g.stroke(); }
+  }
+  function shade(a, warm) { // темрява під текстом
+    if (a <= 0) return;
+    const c = warm ? "26,9,2" : "8,13,32", q = tall ? g.createLinearGradient(0, H, 0, H * .42) : g.createRadialGradient(W * .12, H, 0, W * .12, H, W * .62);
+    q.addColorStop(0, `rgba(${c},${.9 * a})`); q.addColorStop(.5, `rgba(${c},${.62 * a})`); q.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = q; g.fillRect(0, 0, W, H);
+  }
+  const CUE = [[-1, -.5, .1, .15], [.2, .24, .33, .38], [.52, .56, .63, .68], [.87, .92, 2, 3]];
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const r = road.getBoundingClientRect();
+    if (r.bottom < 0 && !calm) { if (vid.b && !vid.b.v.paused) vid.b.v.pause(); return; }
+    const goal = calm ? .58 : clamp(-r.top / (r.height - innerHeight - roof)), dt = Math.min(60, now - last); last = now;
+    P += (goal - P) * (1 - Math.exp(-dt / 110)); if (Math.abs(goal - P) < .0002) P = goal;
+    if (P < .58) forest(P, now);
+    let at; const inside = P >= .85 && vid.c && vid.c.ready; if (P > .27 && !inside) at = house(P, now);
+    if (P >= .58 && !at && !inside) { g.fillStyle = "#0b1226"; g.fillRect(0, 0, W, H); }
+    if (!calm) snow(P, now, .9 * (1 - seg(P, .6, .7)));
+    if (P > .6) room(P, at || { h: HOME[tall ? "tall" : "wide"], b: { x: 0, y: 0, w: W, h: H }, cx: W / 2, cy: H / 2, k: 9 });
+    let dark = 0;
+    cues.forEach((el, i) => {
+      const [a, b, c, d] = CUE[i], v = calm ? +(i === 0 || i === 3) : ease(Math.min(seg(P, a, b), 1 - seg(P, c, d)));
+      dark = Math.max(dark, v);
+      if (calm) { el.style.cssText = i === 0 ? "opacity:1;visibility:visible" : "display:none"; return; }
+      el.style.opacity = v; el.style.visibility = v > .01 ? "visible" : "hidden"; el.style.transform = `translateY(${(1 - v) * (P < (b + c) / 2 ? 18 : -18)}px)`;
+    });
+    shade(dark, P > .75);
+  }
+  size(); let rs; addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(size, 120); });
+  document.fonts.load("400 100px 'Dela Gothic One'", "ПЛАЙ");
+  requestAnimationFrame(frame);
+  window.__plai = () => ({ P, vid: Object.fromEntries(Object.entries(vid).map(([k, s]) => [k, [s.ready, s.v.currentTime]])) });
+})();
+</script>
+<script>
+(() => {
+  const root = document.documentElement, $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+  const flat = !root.classList.contains("js") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (flat) root.classList.add("flat");
+  const clamp = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+
+  // Кімнати: фото відкривається трикутником, як дах дому
+  const pics = $$("#pics img"), rows = $$("#rows button");
+  rows.forEach((b, i) => b.onclick = () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    rows.forEach((r, k) => r.setAttribute("aria-pressed", k === i));
+    pics.forEach((p) => { p.classList.remove("was", "go"); if (p.classList.replace("on", "was")) return; });
+    pics[i].classList.remove("was"); pics[i].classList.add("on", "go");
+  });
+
+  // Доба: стрічка їде вбік, годинник і колір ідуть за фотографіями
+  const doba = $("#doba"), pin = $(".pin"), strip = $(".strip"), clock = $(".clock"), digits = $$(".clock span"), figs = $$(".strip figure"), sun = $("#sun"), ranok = $("#ranok");
+  const SKY = { 420: [255, 90, 31], 455: [255, 194, 176], 490: [255, 194, 176], 760: [214, 229, 255], 1040: [255, 190, 64], 1105: [196, 84, 72], 1190: [24, 44, 88], 1370: [11, 18, 38], 1410: [11, 18, 38] };
+  const HAND = { 420: [29, 7, 0], 455: [255, 75, 23], 800: [255, 75, 23], 980: [88, 18, 0], 1105: [40, 8, 0] };
+  const tint = (map, t) => { const h = Object.keys(map).map(Number); let i = 1; while (i < h.length - 1 && h[i] < t) i++; const a = map[h[i - 1]], b = map[h[i]], k = clamp((t - h[i - 1]) / (h[i] - h[i - 1])); return a.map((v, j) => Math.round(v + (b[j] - v) * k)); };
+  let max = 0, marks = [], hill = 0, shown = "", queued = false;
+  function measure() {
+    if (flat) return;
+    const vw = innerWidth; max = strip.scrollWidth - vw; hill = parseFloat(getComputedStyle($("#bron")).marginTop) * -1 || 0;
+    doba.style.height = pin.offsetHeight + max + hill + "px";
+    marks = [[0, 420], ...figs.map((f) => [clamp((f.offsetLeft + f.offsetWidth / 2 - vw / 2) / max), +f.dataset.t])];
+    if (marks.at(-1)[0] < 1) marks.push([1, 1410]);
+    draw();
+  }
+  const between = (table, x) => { let i = 1; while (i < table.length - 1 && table[i][0] < x) i++; const [a, u] = table[i - 1], [b, v] = table[i]; return u + (v - u) * clamp((x - a) / (b - a || 1)); };
+  function draw() {
+    queued = false;
+    const r = doba.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) {
+      const p = clamp(-r.top / max), t = between(marks, p);
+      strip.style.transform = `translate3d(${-p * max}px,0,0)`;
+      const m = Math.round(t), s = String(m / 60 | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+      if (s !== shown) { shown = s; digits.forEach((d, i) => { if (d.textContent !== s[i]) d.textContent = s[i]; }); }
+      const c = tint(SKY, t);
+      clock.style.color = t < 1105 ? `rgb(${tint(HAND, t)})` : "#ffc83c"; // надвечір годинник «вмикається»
+      doba.style.backgroundColor = `rgb(${c})`;
+      pin.style.color = c[0] * .3 + c[1] * .59 + c[2] * .11 < 120 ? "#f3f6ff" : "#0b1226";
+    }
+    const e = ranok.getBoundingClientRect();
+    if (e.top < innerHeight && e.bottom > 0) { const q = clamp((innerHeight - e.top) / e.height * 1.35 - .35); sun.style.transform = `translate3d(0,${(1 - q * (2 - q)) * 95}%,0) scaleY(${innerWidth < innerHeight * .8 ? 1.5 : 1})`; }
+  }
+  if (!flat) {
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+    let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(measure, 120); });
+    measure(); document.fonts.ready.then(measure); addEventListener("load", measure);
+  }
+
+  // Календар: справжні дати, ціна рахується за ночами
+  const MONTH = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
+  const OF = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+  const IN = ["у неділю", "у понеділок", "у вівторок", "у середу", "у четвер", "у п’ятницю", "у суботу"];
+  const PRICE = { day: 3200, end: 4200, tub: 1200, food: 450 }, money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0грн";
+  const many = (n, a, b, c) => n + "\u00a0" + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c);
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const weekend = (d) => d.getDay() === 5 || d.getDay() === 6;
+  let from = plus(today, (5 - today.getDay() + 7) % 7 || 7), to = plus(from, 2), page = 0;
+  const months = $("#months"), arrow = (d) => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="${d}"/></svg>`;
+  const first = () => new Date(today.getFullYear(), today.getMonth() + page, 1);
+  page = (from.getFullYear() - today.getFullYear()) * 12 + from.getMonth() - today.getMonth();
+  function calendar() {
+    const keep = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : "";
+    months.innerHTML = [0, 1].map((n) => {
+      const m = new Date(first().getFullYear(), first().getMonth() + n, 1), days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), pad = (m.getDay() + 6) % 7;
+      let h = `<div><div class="mhead"><button type="button" data-key="p${n}" data-go="-1" aria-label="Попередній місяць"${page ? "" : " disabled"}>${arrow("M13 3 6 10l7 7")}</button><b>${MONTH[m.getMonth()]} ${m.getFullYear()}</b><button type="button" data-key="n${n}" data-go="1" aria-label="Наступний місяць"${page < 10 ? "" : " disabled"}>${arrow("m7 3 7 7-7 7")}</button></div><div class="days">`;
+      h += ["пн", "вт", "ср", "чт", "пт", "сб", "нд"].map((d) => `<i>${d}</i>`).join("") + "<span></span>".repeat(pad);
+      for (let i = 1; i <= days; i++) {
+        const d = new Date(m.getFullYear(), m.getMonth(), i), c = [weekend(d) ? "we" : ""];
+        if (+d === +from) c.push("a", to ? "" : "solo"); else if (to && +d === +to) c.push("z"); else if (to && d > from && d < to) c.push("mid");
+        h += `<button type="button" data-key="${+d}" data-d="${+d}" class="${c.join(" ").trim()}" aria-label="${i} ${OF[d.getMonth()]}"${+d === +from || to && d > from && d <= to ? ' aria-pressed="true"' : ""}${d < today ? " disabled" : ""}>${i}</button>`;
+      }
+      return h + "</div></div>";
+    }).join("");
+    if (keep) { const b = months.querySelector(`[data-key="${keep}"]`); if (b) b.focus({ preventScroll: true }); }
+  }
+  function count() {
+    $("#said").textContent = "";
+    const say = (d) => `${IN[d.getDay()]}, ${d.getDate()}\u00a0${OF[d.getMonth()]}`;
+    if (!to) { $("#trip").textContent = `Заїзд ${say(from)}. Тепер оберіть день виїзду.`; $("#lines").innerHTML = ""; $("#total").textContent = "0\u00a0грн"; return; }
+    let day = 0, end = 0; for (let d = from; d < to; d = plus(d, 1)) weekend(d) ? end++ : day++;
+    const n = day + end, line = (a, b) => `<div class="line"><span>${a}</span><span>${b}</span></div>`;
+    $("#trip").textContent = `Заїзд ${say(from)}, виїзд ${say(to)}`;
+    $("#lines").innerHTML = (day ? line(many(day, "ніч", "ночі", "ночей") + " у будні", money(day * PRICE.day)) : "") + (end ? line(many(end, "ніч", "ночі", "ночей") + " у пт і сб", money(end * PRICE.end)) : "");
+    $("#total").textContent = money(day * PRICE.day + end * PRICE.end + ($("#xtub").checked ? PRICE.tub : 0) + ($("#xfood").checked ? PRICE.food * n : 0));
+  }
+  months.onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.go) page = Math.max(0, Math.min(10, page + +b.dataset.go));
+    else { const d = new Date(+b.dataset.d); if (to || d <= from) { from = d; to = null; } else to = d; count(); }
+    calendar();
+  };
+  ["#xtub", "#xfood", "#xdog"].forEach((s) => $(s).onchange = count);
+  $("#send").onclick = () => { $("#said").textContent = to ? "Це концепт: на справжньому сайті заявка прийде в Telegram." : "Спершу оберіть день виїзду."; };
+  calendar(); count();
+})();
+</script>
+</body>
+</html>

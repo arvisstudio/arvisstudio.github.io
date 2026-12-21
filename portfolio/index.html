@@ -46,7 +46,7 @@ h1 { font: 800 clamp(34px, 8.4vw, 88px)/1.02 var(--head); letter-spacing: -.03em
 .chart b { font: 800 18px/1.1 var(--head); letter-spacing: -.02em; }
 .chart span { font-size: 14px; font-weight: 600; }
 .chart a:hover { transform: translateY(-3px); }
-.chart li:last-child:nth-child(odd) { grid-column: span 2; }
+.chart li:first-child { grid-column: span 2; }
 
 .works { padding: 28px 0 40px; display: grid; gap: 22px; }
 .work { background: var(--c); color: var(--t); border: 2px solid var(--ink); border-radius: 28px; padding: 24px 20px 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; overflow: hidden; scroll-margin-top: 80px; }
@@ -73,11 +73,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: s
 
 @media (min-width: 700px) {
   .chart { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .chart li:last-child:nth-child(odd) { grid-column: auto; }
 }
 @media (min-width: 980px) {
   .hero { padding: 72px 0 36px; }
-  .chart { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .chart { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .chart a { min-height: 150px; }
   .work { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding: 44px; gap: 40px; align-items: center; }
   .shots { padding: 0 0 40px 20%; }
