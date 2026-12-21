@@ -21,7 +21,7 @@ body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--bg); c
 a { color: inherit; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-.plate { position: relative; z-index: 5; background: #1a1210; color: #fff8ec; font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
+.plate { position: relative; background: #1a1210; color: #fff8ec; font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
 .plate a { color: #ffd23f; font-weight: 700; }
 
 /* велике слово позаду банки: їде вбік, поки гортаєш */
@@ -30,7 +30,7 @@ a { color: inherit; }
   letter-spacing: -.04em; will-change: transform; padding-left: 4vw; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
-header { position: absolute; top: 38px; left: 0; right: 0; z-index: 4; }
+header { position: absolute; top: 0; left: 0; right: 0; z-index: 4; }
 .bar { width: min(1240px, 100% - 32px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { font: 400 26px/1 "Dela Gothic One", sans-serif; text-decoration: none; letter-spacing: -.02em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 2.5px solid currentColor;
@@ -41,7 +41,7 @@ main { position: relative; z-index: 2; }
 section { min-height: 100vh; min-height: 100svh; display: grid; align-items: end; padding: 0 0 9vh; }
 .in { width: min(1240px, 100% - 32px); margin: 0 auto; }
 .txt { max-width: 25em; }
-h1, h2 { overflow-wrap: break-word; font: 400 clamp(44px, 12vw, 120px)/.92 "Dela Gothic One", sans-serif; letter-spacing: -.03em; margin: 0 0 18px; }
+h1, h2 { overflow-wrap: break-word; font: 400 clamp(36px, 11vw, 120px)/.92 "Dela Gothic One", sans-serif; letter-spacing: -.03em; margin: 0 0 18px; }
 h2 { font-size: clamp(40px, 10vw, 96px); }
 .txt p { margin: 0 0 22px; font-size: clamp(18px, 2vw, 21px); }
 .facts { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 4px; }
@@ -70,10 +70,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div class="plate">Концепт-сайт від <b>Arvis</b>: такого лимонаду немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
 <div class="word" aria-hidden="true"><span id="word">Бульк Бульк</span></div>
 <canvas id="can" aria-hidden="true"></canvas>
-<header><div class="bar"><a class="logo" href="#top">Бульк</a><a class="btn" href="#taste">Обрати смак</a></div></header>
+<header><div class="plate">Концепт-сайт від <b>Arvis</b>: такого лимонаду немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div><div class="bar"><a class="logo" href="#top">Бульк</a><a class="btn" href="#taste">Обрати смак</a></div></header>
 
 <main id="top">
   <section class="hero" data-bg="#e5243b" data-fg="#1a1210">
