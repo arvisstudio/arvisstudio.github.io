@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Луска — стіна, на якій пише вітер</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: тисячі лусочок перевертаються від вітру, пишуть ваше слово й збираються в рибу.">
+<meta property="og:title" content="Луска — стіна, на якій пише вітер">
+<meta property="og:description" content="Концепт-сайт від Arvis: тисячі лусочок пишуть ваше слово й збираються в рибу.">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/luska-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00806e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;800&display=swap">
+<style>
+:root { --sign: #06302b; --ink: #fff6e4; --bg: #00806e; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 19px/1.5 "Sofia Sans", system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.plate { background: #06211e; color: #fff6e4; font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
+.plate a { color: #ffb13d; font-weight: 800; }
+header { position: absolute; inset: 0 0 auto; z-index: 3; }
+
+main { position: relative; z-index: 2; }
+section { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; padding: 0 16px 20px; }
+/* табличка — теж лусочка: рівний верх, круглий низ */
+.sign { background: var(--sign); color: var(--ink); padding: 26px 26px 34px; border-radius: 6px 6px 90px 6px; transition: background .5s; max-width: 560px; }
+h1, h2 { font: 900 clamp(56px, 17vw, 82px)/.84 "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; letter-spacing: -.012em; margin: 0 0 14px; text-wrap: balance; }
+h2 { font-size: clamp(48px, 14vw, 70px); }
+p { margin: 0; max-width: 32em; }
+p + p, p + form, p + .btn { margin-top: 18px; }
+form { display: flex; gap: 8px; }
+input { flex: 1 1 0; width: 0; min-width: 0; height: 58px; padding: 0 16px; border: 0; border-radius: 6px 6px 29px 6px; background: #fff6e4; color: #17120c; font: 900 36px/1 "Sofia Sans Extra Condensed", sans-serif; text-transform: uppercase; }
+input::placeholder { color: #8d8271; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 26px; border: 0; border-radius: 6px 6px 29px 6px; background: #ffb13d; color: #17120c; font: 800 18px/1 "Sofia Sans", sans-serif; text-decoration: none; cursor: pointer; transition: border-radius .3s; }
+.btn:hover { border-radius: 6px 6px 6px 29px; }
+label { display: block; margin: 18px 0 8px; font-weight: 600; }
+label + form { margin: 0; }
+footer { position: relative; z-index: 2; background: #06211e; padding: 14px 16px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 0 28px; }
+footer span, footer a.l { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 900px) {
+  section { padding: 0 44px 44px; }
+  .sign { padding: 36px 44px 44px 36px; width: 37vw; max-width: 580px; border-radius: 8px 8px 140px 8px; }
+  section.mid { align-items: center; padding-bottom: 0; }
+  h1 { font-size: clamp(84px, 8.6vw, 132px); }
+  h2 { font-size: clamp(66px, 6.6vw, 102px); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><div class="plate">Концепт-сайт від <b>Arvis</b>: такої компанії немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div></header>
+
+<main id="top">
+  <section data-sign="#06302b"><div class="sign">
+    <h1>Стіна, на якій пише вітер</h1>
+    <p>«Луска» вкриває будинок тисячами рухомих пластин. Проведіть по них рукою, а потім гортайте.</p>
+  </div></section>
+  <section data-sign="#3b0d1e"><div class="sign">
+    <h2>Напишіть своє слово</h2>
+    <p>Кожна лусочка має два кольори: лицьовий і зворотний. Перевернулася одна — вийшла крапка. Перевернулася сотня — вийшла літера.</p>
+    <label for="w">Слово до восьми літер</label>
+    <form id="f"><input id="w" maxlength="8" autocomplete="off" spellcheck="false" placeholder="вітер"><button class="btn">Написати</button></form>
+  </div></section>
+  <section data-sign="#0b1f5c"><div class="sign">
+    <h2>Жодного мотора</h2>
+    <p>Лусочка висить на одній осі, як білизна на мотузці. Подув вітер, і стіною біжить хвиля. Буря на фасаді виглядає найкраще.</p>
+  </div></section>
+  <section data-sign="#5a0a2c"><div class="sign">
+    <h2>Гнеться, як тканина</h2>
+    <p>Пластини не з'єднані між собою, тому стіну можна згорнути в арку, купол або тунель. Ви саме в ньому.</p>
+  </div></section>
+  <section class="mid" data-sign="#063a5e"><div class="sign">
+    <h2>Придумала це риба</h2>
+    <p>У риби лусочки лежать внапуск, як черепиця: захищають усе тіло й не заважають згинатися. Ми просто повторили.</p>
+  </div></section>
+  <section data-sign="#06302b"><div class="sign">
+    <h2>Ваш сайт теж може ожити</h2>
+    <p>Тут усе намальовано кодом: жодного фото чи відео. Це зробила студія Arvis.</p>
+    <a class="btn" href="https://t.me/arvisstudio_bot" target="_blank" rel="noopener">Написати в Telegram</a>
+  </div></section>
+</main>
+<footer><span>Сайт зроблено командою&nbsp;<a href="https://arvisstudio.github.io">Arvis</a></span><a class="l" href="../">Інші роботи</a></footer>
+
+<script type="module">
+import { mountStage, damp, smooth } from '../3d/stage.js';
+const $ = (id) => document.getElementById(id), STILL = /still/.test(location.search);
+const secs = [...document.querySelectorAll('section')];
+
+/* форма: 0 — стіна, 1 — тунель, 2 — риба; a — лице, b — зворот; storm — сила вітру */
+const KEY = [
+  { shape: 0, a: '#00907a', b: '#ff7a00', bg: '#00806e', storm: .16, word: 'ЛУСКА' },
+  { shape: 0, a: '#f5341d', b: '#ffe45c', bg: '#d8351f', storm: .12, word: null },
+  { shape: 0, a: '#ffa800', b: '#1f49ff', bg: '#e09a00', storm: 1,   word: '' },
+  { shape: 1, a: '#ff2f6d', b: '#ffc53d', bg: '#ffe9a8', storm: .5,  word: '' },
+  { shape: 2, a: '#ff4a12', b: '#ffd9b0', bg: '#12b3cf', storm: .1,  word: '' },
+  { shape: 0, a: '#00907a', b: '#ffc21a', bg: '#00806e', storm: .2,  word: 'ARVIS' },
+];
+let mine = 'ВІТЕР', sent = 0;
+$('f').addEventListener('submit', (e) => { e.preventDefault(); mine = ($('w').value.trim() || 'вітер').toUpperCase().slice(0, 8); sent++; $('w').blur(); });
+$('w').addEventListener('input', () => { mine = ($('w').value.trim() || 'вітер').toUpperCase(); });
+
+function where() {
+  const y = scrollY + innerHeight / 2; let i = 0;
+  for (let k = 0; k < secs.length; k++) if (secs[k].offsetTop <= y) i = k;
+  const x = (y - secs[i].offsetTop) / secs[i].offsetHeight - .5;
+  return Math.min(5, Math.max(0, x >= 0 ? i + (x < .16 ? 0 : (x - .16) / .68) : i - (x > -.16 ? 0 : (-x - .16) / .68)));
+}
+
+const model = {
+  create(THREE, { weak, renderer, scene, camera }) {
+    renderer.toneMapping = THREE.LinearToneMapping;
+    const phone = Math.min(innerWidth, innerHeight) < 600, C = phone ? 64 : 132, R = phone ? 92 : (weak ? 60 : 72), DX = .3, DY = .25, count = C * R;
+    scene.children.filter((o) => o.isLight).forEach((l) => { l.visible = false; });
+    const sun = new THREE.DirectionalLight(0xfff3dd, 2.3), sky = new THREE.HemisphereLight(0xffffff, 0x8a8078, .95); scene.add(sun, sky);
+
+    /* небо для відблисків */
+    const env = new THREE.Scene(); env.background = new THREE.Color(0x6f7c86);
+    const lamp = (x, y, z, w, h, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+    lamp(-4, 6, 5, 5, 3, '#fff6e6', 7); lamp(6, 2, 4, 1.4, 8, '#e8f6ff', 4); lamp(0, 9, 0, 9, 9, '#cfe9ff', 1.6); lamp(0, -7, 2, 12, 6, '#5a4a3c', 1); lamp(-7, -1, 1, 1, 6, '#ffffff', 2.5);
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(env, .03).texture;
+
+    /* одна лусочка: прямий верх, круглий низ, трохи опукла */
+    const g = new THREE.InstancedBufferGeometry(), pos = [], nor = [], idx = [], NX = 4, NY = 6;
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) {
+      const v = j / NY, u = i / NX * 2 - 1, half = v < .45 ? 1 : Math.sqrt(Math.max(0, 1 - ((v - .45) / .55) ** 2)), x = u * half * .5;
+      pos.push(x, -v, .2 * (1 - u * u) * (.35 + .65 * v) * .5); const nx = u * .55, ny = .12; const l = Math.hypot(nx, ny, 1); nor.push(nx / l, ny / l, 1 / l);
+    }
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + NX + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+    const q = new Float32Array(count * 4); let n = 0;
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { q[n++] = (c + .5 + (r % 2 ? .25 : -.25)) / C; q[n++] = (r + .5) / R; q[n++] = Math.random(); q[n++] = Math.random(); }
+    g.setAttribute('q', new THREE.InstancedBufferAttribute(q, 4)); g.instanceCount = count;
+
+    /* слово → маска: яка лусочка показує зворот */
+    const mask = new Uint8Array(C * R * 4), maskTex = new THREE.DataTexture(mask, C, R, THREE.RGBAFormat); maskTex.minFilter = maskTex.magFilter = THREE.LinearFilter;
+    const big = document.createElement('canvas'), small = document.createElement('canvas'); small.width = C; small.height = R; const sx = small.getContext('2d', { willReadFrequently: true });
+    let view = { w: 20, h: 12 };
+    function write(word) {
+      for (let i = 0; i < count; i++) mask[i * 4 + 1] = mask[i * 4];
+      const PX = 12, PY = PX * DY / DX; big.width = C * PX; big.height = Math.round(R * PY); const b = big.getContext('2d');
+      if (word) {
+        const vw = Math.min(C, view.w / DX), vh = Math.min(R, view.h / DY), wide = innerWidth >= 900;
+        const max = vw * (wide ? .5 : .82) * PX, tall = vh * (wide ? .56 : .36) * PY; let f = 400; b.font = `900 ${f}px "Sofia Sans Extra Condensed"`;
+        const m = b.measureText(word), ch = m.actualBoundingBoxAscent; f *= Math.min(max / m.width, tall / ch, (tall * 1.0) / ch); b.font = `900 ${f}px "Sofia Sans Extra Condensed"`;
+        const sX = Math.min(1.5, max / b.measureText(word).width);
+        b.save(); b.translate((C / 2 + (wide ? vw * .205 : 0)) * PX, (R / 2 - vh * (wide ? .03 : .235)) * PY); b.scale(sX, 1); b.fillStyle = '#fff'; b.textAlign = 'center'; b.textBaseline = 'alphabetic'; b.fillText(word, 0, b.measureText(word).actualBoundingBoxAscent / 2); b.restore();
+      }
+      sx.clearRect(0, 0, C, R); sx.imageSmoothingQuality = 'high'; sx.drawImage(big, 0, 0, C, R); const d = sx.getImageData(0, 0, C, R).data;
+      for (let i = 0; i < count; i++) mask[i * 4] = d[i * 4 + 3];
+      maskTex.needsUpdate = true;
+    }
+
+    const U = { sA: { value: 0 }, sB: { value: 0 }, k: { value: 0 }, t: { value: 0 }, tw: { value: 9 }, storm: { value: 0 }, gust: { value: new THREE.Vector4(0, 0, 0, 0) }, mask: { value: maskTex },
+      a0: { value: new THREE.Color() }, a1: { value: new THREE.Color() }, b0: { value: new THREE.Color() }, b1: { value: new THREE.Color() }, fr: { value: new THREE.Matrix3() }, dim: { value: new THREE.Vector4(C, R, C * DX, R * DY) } };
+    const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: .2, roughness: .42, clearcoat: phone ? 0 : .45, clearcoatRoughness: .16, side: THREE.DoubleSide, envMapIntensity: .55 });
+    mat.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, U);
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+        attribute vec4 q; uniform float sA, sB, k, t, tw, storm; uniform vec4 gust, dim; uniform sampler2D mask; uniform vec3 a0, a1, b0, b1; uniform mat3 fr;
+        varying vec3 vF, vB; varying float vAO, vG;
+        float h1(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+        float ns(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + 1.), f.x), f.y); }
+        vec3 fish(float s, float th) {
+          float tb = clamp(s / .8, 0., 1.), body = 3.05 * pow(tb + .004, .46) * pow(1. - tb, .78), tail = smoothstep(.77, 1., s);
+          float h = body * .98 + .3 * smoothstep(0., .5, s) + 1.75 * pow(tail, 1.25), w = body * .6 + .17 * smoothstep(0., .5, s) * (1. - tail * .85);
+          float cy = cos(th), fin = smoothstep(.93, 1., cy) * smoothstep(.2, .3, s) * smoothstep(.72, .3, s) * 1.05 + smoothstep(.95, 1., -cy) * smoothstep(.55, .62, s) * smoothstep(.76, .66, s) * .5;
+          vec3 p = vec3(-4.6 + 9. * s + tail * abs(cy) * 1.15 + fin * .75, h * cy * (cy > 0. ? 1. : .86) + sign(cy) * fin, -w * sin(th));
+          p.z += .78 * pow(s, 1.3) * sin(s * 5.2 - t * 3.1); p.y += .06 * sin(t * 1.1);
+          return p;
+        }
+        void place(float sh, vec2 c, out vec3 o, out vec3 r, out vec3 u, out vec2 sz) {
+          if (sh < .5) { o = vec3((c.x - .5) * dim.z, (.5 - c.y) * dim.w, 0.); r = vec3(1, 0, 0); u = vec3(0, 1, 0); sz = vec2(dim.z / dim.x * 1.36, dim.w / dim.y * 2.35); }
+          else if (sh < 1.5) { float a = c.x * 6.28318 + (c.y - .5) * 1.2, rad = 5.4 + .5 * sin(c.y * 9. - t * .8); vec3 d = vec3(sin(a), cos(a), 0.); o = d * rad; o.z = mix(17., -40., c.y); o.xy += vec2(sin(c.y * 3.), cos(c.y * 2.4) - 1.) * 2.6 * c.y;
+            u = vec3(0, 0, 1); r = cross(u, -d); sz = vec2(6.28318 * rad / dim.x * 1.36, 57. / dim.y * 2.2); }
+          else { float e = .012, th = c.x * 6.28318; o = fish(c.y, th); vec3 dt = (fish(c.y, th + .05) - fish(c.y, th - .05)) / .1, ds = (fish(min(1., c.y + e), th) - fish(max(0., c.y - e), th)) / (min(1., c.y + e) - max(0., c.y - e));
+            r = normalize(dt + vec3(0, 0, 1e-5)); u = -normalize(ds); sz = vec2(length(dt) * 6.28318 / dim.x * 1.5, length(ds) / dim.y * 2.5); sz = clamp(sz, vec2(.03), vec2(.5, .62)); o = fr * o; r = fr * r; u = fr * u; }
+        }`)
+        .replace('#include <beginnormal_vertex>', `
+          vec3 oA, rA, uA, oB, rB, uB; vec2 zA, zB; place(sA, q.xy, oA, rA, uA, zA); place(sB, q.xy, oB, rB, uB, zB);
+          float dl = q.y * .3 + abs(q.x - .5) * .24 + q.z * .16, kk = smoothstep(dl, dl + .3, k);
+          float same = abs(sA - sB) < .5 ? 1. : 0.;
+          vec3 oo = mix(oA, oB, kk), rr = normalize(mix(rA, rB, kk) + vec3(1e-4, 0., 0.)), uu = mix(uA, uB, kk); uu = normalize(uu - rr * dot(uu, rr) + vec3(0., 1e-4, 0.)); vec3 nn = cross(rr, uu);
+          vec2 sz = mix(zA, zB, kk); oo += nn * sin(kk * 3.14159) * (1. - same) * (q.w - .3) * 3.;
+          /* вітер: хвилі, порив від пальця */
+          float fishy = mix(step(1.5, sA), step(1.5, sB), kk), wall = 1. - mix(step(.5, sA), step(.5, sB), kk);
+          vec2 wp = vec2(mix(abs(q.x - .5) * 1.4, q.x, wall) * dim.z, q.y * dim.w); float wv = ns(wp * .16 + vec2(-t * .9, t * .22)) * .75 + ns(wp * .45 + vec2(-t * 1.9, 0.)) * .35;
+          float lift = .06 + .05 * q.z + storm * (pow(max(0., wv - .28), 1.5) * 1.5 + .1 * sin(t * 9. + q.z * 40.) * wv);
+          float gd = length(oo.xy - gust.xy); lift += wall * gust.z * exp(-gd * gd * .16) * 1.5; lift = min(lift, 1.45) * mix(1., .28, fishy);
+          /* переворот: слово + зміна кольору між сценами (повний оберт) */
+          vec4 mk = texture2D(mask, q.xy); float del = q.x * .55 + q.z * .22, fw = mix(mk.g, mk.r, smoothstep(del, del + .55, tw));
+          float back = max(smoothstep(.34, .66, fw), smoothstep(.5, .62, wv + q.z * .05) * smoothstep(.45, .9, storm)) * wall; float spin = back * 3.14159 + kk * 6.28318 * same;
+          float cl = cos(lift), sl = sin(lift), cs = cos(spin), ss = sin(spin);
+          float acs = abs(cs), sg = cs < 0. ? -1. : 1.; vec3 np = normal; np = vec3(np.x * cs + np.z * ss * sg, np.y, -np.x * ss * sg + np.z * acs) * sg; np = vec3(np.x, np.y * cl + np.z * sl, -np.y * sl + np.z * cl);
+          vec3 objectNormal = rr * np.x + uu * np.y + nn * np.z;
+          vec3 fA = a0, fB = a1; float koi = smoothstep(.5, .56, ns(vec2(q.y * 6.5, abs(q.x - .5) * 5.) + 3.7) + (abs(q.x - .5) > .33 ? .16 : -.12));
+          vec3 white = vec3(1.2, 1.12, 1.); if (sA > 1.5) fA = mix(white, a0, koi); if (sB > 1.5) fB = mix(white, a1, koi);
+          float sw = step(.5, kk); vec3 jit = vec3(.9 + .2 * q.w); vF = mix(fA, fB, sw) * jit; vB = mix(b0, b1, sw) * jit;
+          float deep = mix(1. - step(.5, abs(sA - 1.)), 1. - step(.5, abs(sB - 1.)), sw) * smoothstep(.55, 1., q.y); vG = deep;
+          #ifdef USE_TANGENT
+            vec3 objectTangent = vec3(tangent.xyz);
+          #endif`)
+        .replace('#include <begin_vertex>', `
+          vec3 lp = vec3(position.x * sz.x, position.y * sz.y, position.z * sz.x); vAO = -position.y;
+          lp = vec3(lp.x * cs + lp.z * ss, lp.y, -lp.x * ss + lp.z * acs); lp.z += abs(ss) * sz.x * .5 + q.z * .012 + back * .05;
+          lp = vec3(lp.x, lp.y * cl + lp.z * sl, -lp.y * sl + lp.z * cl);
+          vec3 transformed = oo + rr * lp.x + uu * (lp.y + sz.y * .5) + nn * lp.z;`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vF, vB; varying float vAO, vG;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.25, .62, .16) * vG * vG * (.35 + .65 * smoothstep(.1, .9, vAO)) + vec3(.5, .02, .1) * smoothstep(0., .5, vG) * .5;')
+        .replace('#include <color_fragment>', 'diffuseColor.rgb = (gl_FrontFacing ? vF : vB) * mix(.22, 1., smoothstep(.12, .72, vAO));');
+    };
+    const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false;
+    const root = new THREE.Group(); root.add(mesh);
+
+    /* тло: вода з променями згори, світло в кінці тунелю */
+    const BK = { c: { value: new THREE.Color() }, ray: { value: 0 }, glow: { value: 0 }, t: U.t, asp: { value: 1.6 }, src: { value: new THREE.Vector2(.55, 1.25) } };
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: BK, depthTest: false, depthWrite: false,
+      vertexShader: 'varying vec2 v; void main(){ v = position.xy; gl_Position = vec4(position.xy, 1., 1.); }',
+      fragmentShader: `varying vec2 v; uniform vec3 c; uniform float ray, glow, t, asp; uniform vec2 src;
+        float s1(float a) { return .5 + .5 * sin(a); }
+        void main() { vec2 d = (v - src) * vec2(asp, 1.); float a = atan(d.x, -d.y), l = length(d);
+          float r = s1(a * 17. + t * .21) * s1(a * 29. - t * .33 + 1.) * .8 + s1(a * 7. - t * .12) * .35; r = smoothstep(.12, 1., r) * smoothstep(3.1, .3, l);
+          vec3 w = mix(c * vec3(.18, .5, .72), c * vec3(1.1, 1.12, 1.08), smoothstep(-1.2, 1.1, v.y + .25 * v.x)) + vec3(.62, .85, .75) * r * .5 + vec3(.9, 1., .9) * exp(-l * l * 2.2) * .7;
+          vec3 g = c * (.9 + .5 * exp(-dot(v, v) * 3.));
+          gl_FragColor = vec4(mix(mix(c, g, glow), w, ray), 1.);
+          #include <colorspace_fragment>
+        }` })); back.frustumCulled = false; back.renderOrder = -10; root.add(back);
+
+    /* око */
+    const eyes = new THREE.Group(), em = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0c, roughness: .05, clearcoat: 1 }), rim = new THREE.MeshStandardMaterial({ color: 0xffc64a, metalness: .6, roughness: .25 });
+    [-1, 1].forEach((s) => { const a = new THREE.Mesh(new THREE.SphereGeometry(.19, 24, 16), em), b = new THREE.Mesh(new THREE.SphereGeometry(.25, 24, 16), rim); a.position.set(-3.86, .24, .63 * s); b.position.set(-3.83, .24, .54 * s); b.scale.z = .5; eyes.add(a, b); });
+    root.add(eyes);
+    /* бульбашки навколо риби */
+    const BN = phone ? 26 : 60, bub = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .05, metalness: .1, transparent: true, opacity: .38 }), BN), bs = Array.from({ length: BN }, () => [Math.random(), Math.random(), Math.random(), Math.random()]), dm = new THREE.Object3D(); bub.frustumCulled = false; root.add(bub);
+
+    /* ---------- рух ---------- */
+    const col = KEY.map((x) => ({ a: new THREE.Color(x.a), b: new THREE.Color(x.b), bg: new THREE.Color(x.bg) }));
+    scene.background = new THREE.Color(KEY[0].bg);
+    const lerp = (a, b, k) => a + (b - a) * k, eu = new THREE.Euler(), m4 = new THREE.Matrix4(), look = new THREE.Vector3(), ray = new THREE.Vector3();
+    let P = where(), gs = 0, pmx = 0, pmy = 0, gx = 0, gy = 0, wind = 0, sy = scrollY, shown = null, mark = '', lastBg = '', near0 = -1;
+    let touch = null; addEventListener('pointerdown', (e) => { touch = [e.clientX, e.clientY]; gs = 1.2; }, { passive: true });
+    addEventListener('touchmove', (e) => { const p = e.touches[0]; touch = [p.clientX, p.clientY]; gs = Math.min(1, gs + .08); }, { passive: true });
+    document.fonts.load('900 100px "Sofia Sans Extra Condensed"', 'ЛУСКАВІТЕР').then(() => { mark = ''; });
+    return { object: root, update(f) {
+      const inst = STILL || f.reduce; P = inst ? where() : damp(P, where(), 5, f.dt);
+      const i = Math.min(4, Math.floor(P)), k = P - i, e = smooth(0, 1, k), A = KEY[i], B = KEY[i + 1], near = Math.round(P);
+      U.sA.value = A.shape; U.sB.value = B.shape; U.k.value = k; U.t.value = inst ? 2.2 : f.t;
+      U.a0.value.copy(col[i].a); U.a1.value.copy(col[i + 1].a); U.b0.value.copy(col[i].b); U.b1.value.copy(col[i + 1].b);
+      scene.background.copy(col[i].bg).lerp(col[i + 1].bg, e);
+      BK.c.value.copy(scene.background); BK.asp.value = innerWidth / innerHeight; BK.glow.value = Math.max(0, 1 - Math.abs(P - 3) * 1.6);
+      const v = Math.min(1, Math.abs(scrollY - sy) / 60); sy = scrollY; wind = damp(wind, v, v > wind ? 8 : 1.4, f.dt || .016); U.storm.value = lerp(A.storm, B.storm, e) + (inst ? 0 : wind * .55);
+
+      /* камера: стіна → всередину тунелю → збоку від риби */
+      const wide = innerWidth >= 900, asp = innerWidth / innerHeight, Dw = wide ? 21 : 34;
+      const cam = (s) => s === 0 ? [0, 0, Dw, 0, 0, 0] : s === 1 ? (wide ? [0, .2, 13, -2.4, -1.6, -20] : [0, .2, 13, .8, -4.6, -20]) : [0, .5, wide ? 21 : 41, 0, 0, 0];
+      const a = cam(A.shape), b = cam(B.shape), c = a.map((x, j) => lerp(x, b[j], e)), into = near === 3 ? (P - 3) * 4 : 0;
+      camera.fov = 33; camera.position.set(c[0] + f.mx * 1.1, c[1] - f.my * .8, c[2] - into); look.set(c[3], c[4], c[5]); camera.lookAt(look);
+      const fw = A.shape === 2 ? 1 - e : B.shape === 2 ? e : 0, W = innerWidth, H = innerHeight; if (fw > .001) camera.setViewOffset(W, H, wide ? -W * .175 * fw : 0, wide ? 0 : H * .2 * fw, W, H); else if (camera.view) camera.clearViewOffset();
+      const vh = 2 * Dw * Math.tan(camera.fov * Math.PI / 360); view = { w: vh * asp, h: vh };
+
+      /* вітер від курсора */
+      const mv = Math.hypot(f.mx - pmx, f.my - pmy); pmx = f.mx; pmy = f.my; gs = Math.min(1, damp(gs, 0, 1.6, f.dt) + (mv < .4 ? mv * 5 : 0));
+      const px = touch && !wide ? touch[0] / W - .5 : f.mx, py = touch && !wide ? touch[1] / H - .5 : f.my; gx = damp(gx, px * view.w, 9, f.dt); gy = damp(gy, -py * view.h, 9, f.dt); U.gust.value.set(gx, gy, inst ? 0 : gs, 0);
+
+      /* слово */
+      const w = KEY[near].word ?? mine, m = w + '|' + sent + '|' + Math.round(view.w * 2) + (KEY[near].shape ? 'x' : ''); if (m !== mark) { const redo = w !== shown || mark === '' || KEY[near].word == null; mark = m; if (redo || true) { write(KEY[near].shape ? '' : w); shown = w; U.tw.value = inst ? 9 : 0; } }
+      if (!inst) U.tw.value += f.dt * 1.15;
+
+      /* риба */
+      eu.set(.08 + (inst ? 0 : Math.sin(f.t * .5) * .06), -.42 + f.mx * .5 + (inst ? 0 : Math.sin(f.t * .37) * .18), -.06); m4.makeRotationFromEuler(eu); U.fr.value.setFromMatrix4(m4);
+      BK.ray.value = fw; mat.roughness = .42 - .24 * fw; mat.metalness = .2 + .12 * fw; if (!phone) mat.clearcoat = .45 + .55 * fw; mat.envMapIntensity = .55 + .75 * fw; eyes.rotation.copy(eu); const ev = smooth(.8, 1, fw); eyes.visible = ev > .01; eyes.scale.setScalar(Math.max(.001, ev)); eyes.position.y = .06 * Math.sin(U.t.value * 1.1);
+      bub.visible = fw > .02; if (bub.visible) { for (let j = 0; j < BN; j++) { const [r1, r2, r3, r4] = bs[j], life = (U.t.value * (.04 + r1 * .07) + r2) % 1; dm.position.set((r3 - .5) * 16 + Math.sin(U.t.value + r1 * 9) * .2, life * 15 - 7.5, (r4 - .6) * 7); dm.scale.setScalar((.035 + r4 * r4 * .17) * fw); dm.updateMatrix(); bub.setMatrixAt(j, dm.matrix); } bub.instanceMatrix.needsUpdate = true; }
+
+      const tn = A.shape === 1 ? 1 - e : B.shape === 1 ? e : 0; sky.intensity = .95 + tn * 1.5;
+      /* сонце ковзає — лак переливається */
+      sun.position.set(-3 + f.mx * 7 + (inst ? 0 : Math.sin(f.t * .3) * 2), 5 - f.my * 3, 5);
+      const bg = '#' + scene.background.getHexString(); if (bg !== lastBg) { lastBg = bg; document.documentElement.style.setProperty('--bg', bg); }
+      if (near !== near0) { near0 = near; }
+    } };
+  }
+};
+secs.forEach((s) => s.querySelector('.sign').style.setProperty('--sign', s.dataset.sign));
+window.__st = await mountStage($('c'), model, { z: 21, exposure: .82, dpr: 1.35 });
+</script>
+</body>
+</html>

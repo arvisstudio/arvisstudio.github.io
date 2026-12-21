@@ -24,7 +24,8 @@ export async function mountStage(canvas, model, opts = {}) {
     canvas.style.display = 'none';
     return null; // без WebGL сайт просто працює без 3D
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, weak ? 1.25 : (opts.dpr ?? 1.75)));
+  let ratio = Math.min(devicePixelRatio, weak ? 1.25 : (opts.dpr ?? 1.75));
+  renderer.setPixelRatio(ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = opts.exposure ?? 1.05;
 
@@ -52,6 +53,15 @@ export async function mountStage(canvas, model, opts = {}) {
   }
   addEventListener('resize', size); size();
 
+  // Автоякість: якщо кадри не встигають (довше 21 мс), знижуємо чіткість кроками до 0.8. Угору не повертаємо — щоб не блимало.
+  let slow = 0, seen = 0;
+  function tune(ms) {
+    if (ms > 100 || ratio <= .8) return;            // вкладка була у фоні — не рахуємо
+    slow += ms; if (++seen < 45) return;
+    if (slow / seen > 21) { ratio = Math.max(.8, ratio * .84); renderer.setPixelRatio(ratio); size(); }
+    slow = seen = 0;
+  }
+
   let running = true, last = performance.now(), t = 0, onScreen = true;
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) kick(); }) : null;
   if (io && opts.fill === 'parent') io.observe(canvas);
@@ -60,6 +70,7 @@ export async function mountStage(canvas, model, opts = {}) {
   const frameInfo = { t: 0, dt: 0, p: 0, mx: 0, my: 0, weak, reduce, camera, viewW: 0, viewH: 0, instant: !!opts.instant };
   function frame(now) {
     if (!running || document.hidden || !onScreen) { looping = false; return; }
+    if (opts.auto !== false) tune(now - last);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     t += reduce ? 0 : dt;
     frameInfo.t = t; frameInfo.dt = reduce ? 0 : dt;

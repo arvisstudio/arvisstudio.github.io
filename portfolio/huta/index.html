@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гута — скло, яке видувають на ваших очах</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: крапля розплавленого скла стає вазою, поки гортаєш, і кидає кольорове світло на стіну.">
+<meta property="og:title" content="Гута — скло, яке видувають на ваших очах">
+<meta property="og:description" content="Концепт-сайт від Arvis: від розплавленої краплі до вази за одну прокрутку.">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/huta-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7d1607">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Yeseva+One&display=swap">
+<style>
+:root { --fg: #fff1dc; --bg: #7d1607; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #7d1607; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--bg); color: var(--fg); font: 400 18px/1.55 "Golos Text", system-ui, sans-serif; transition: color .5s; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.plate { background: rgba(36, 7, 3, .55); color: #fff1dc; font-size: 14px; line-height: 1.4; padding: 9px 16px; text-align: center; }
+.plate a { color: #ffc65c; font-weight: 700; }
+header { position: absolute; inset: 0 0 auto; z-index: 3; }
+.bar, .in { width: min(1280px, 100% - 40px); margin: 0 auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font: 400 30px/1 "Yeseva One", serif; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.bar a:last-child { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; }
+
+/* градусник: справжня температура скла в кожній сцені */
+.temp { position: fixed; right: max(20px, calc(50vw - 640px)); bottom: 26px; z-index: 3; text-align: right; pointer-events: none; }
+.temp b { display: block; font: 400 clamp(34px, 4.4vw, 62px)/1 "Yeseva One", serif; font-variant-numeric: tabular-nums; }
+.temp span { font-size: 15px; }
+
+main { position: relative; z-index: 2; }
+section { min-height: 100vh; min-height: 100svh; display: grid; align-items: end; padding: 0 0 112px; }
+h1, h2 { font: 400 clamp(44px, 12.4vw, 66px)/.98 "Yeseva One", serif; letter-spacing: -.015em; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-size: clamp(38px, 10.4vw, 58px); }
+.txt { max-width: 27em; }
+.txt p { margin: 0 0 20px; font-size: clamp(17px, 1.45vw, 20px); max-width: 30em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border: 0; border-radius: 27px 27px 27px 8px; cursor: pointer;
+  font: 700 17px/1 "Golos Text", sans-serif; text-decoration: none; background: #2a0804; color: #fff1dc; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .15s, border-radius .3s; }
+.btn:active, .btn.hold { transform: scale(.96); border-radius: 27px; }
+
+.glass { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+.glass button { display: grid; justify-items: center; gap: 6px; width: 72px; padding: 8px 0; border: 0; background: none; color: inherit; font: 500 15px/1.2 "Golos Text", sans-serif; cursor: pointer; }
+.glass i { width: 38px; height: 50px; background: linear-gradient(100deg, transparent 24%, rgba(255,255,255,.75) 27% 33%, transparent 37%), linear-gradient(90deg, rgba(0,0,0,.28), transparent 30% 72%, rgba(0,0,0,.3)), var(--c); clip-path: path("M10 0H28C27 8 24 11 25 15 26 21 38 25 38 36 38 45 32 50 25 50H13C6 50 0 45 0 36 0 25 12 21 13 15 14 11 11 8 10 0Z"); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.glass [aria-pressed="true"] i { transform: scale(1.18) translateY(-3px); }
+.glass [aria-pressed="true"] { font-weight: 700; }
+.why { min-height: 4.7em; }
+.note { font-size: 15px !important; opacity: .85; }
+.last .btn, #colour .btn { background: #1233c9; }
+footer { position: relative; z-index: 2; padding: 0 0 30px; font-size: 15px; }
+footer .in { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 900px) {
+  section { align-items: center; padding: 90px 0 40px; }
+  .txt { width: 41%; }
+  h1 { font-size: clamp(60px, 6.7vw, 104px); }
+  h2 { font-size: clamp(48px, 5vw, 78px); }
+}
+@media (max-width: 899px) { .bar span { display: none; } .glass { gap: 0; justify-content: space-between; } .glass button { width: 62px; } .last { padding-bottom: 6px; } .temp { bottom: 18px; } footer { padding-bottom: 104px; } }
+@media (max-height: 700px) and (max-width: 899px) { .txt p { font-size: 16px; margin-bottom: 14px; } section { padding-bottom: 92px; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header>
+  <div class="plate">Концепт-сайт від <b>Arvis</b>: такої майстерні немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
+  <div class="bar"><a class="logo" href="#top">Гута</a><a href="#colour"><span>Обрати&nbsp;</span>колір скла</a></div>
+</header>
+<div class="temp" aria-hidden="true"><b id="deg">1180 °C</b><span id="state">скло тече, як мед</span></div>
+
+<main id="top">
+  <section data-fg="#fff1dc"><div class="in"><div class="txt">
+    <h1>Тут скло ще рідке</h1>
+    <p>Гутою в Карпатах звуть майстерню, де видувають скло. Гортайте: крапля з печі за шість екранів стане вазою.</p>
+  </div></div></section>
+  <section data-fg="#2a0804"><div class="in"><div class="txt">
+    <h2>Перший видих робить порожнечу</h2>
+    <p>Майстер дме в залізну трубку, і всередині краплі з'являється бульбашка. Спробуйте самі: натисніть і тримайте.</p>
+    <button class="btn" id="blow" type="button">Дмухнути</button>
+  </div></div></section>
+  <section data-fg="#2a0804"><div class="in"><div class="txt">
+    <h2>Форму дає вага</h2>
+    <p>Трубку крутять і розгойдують, щоб скло витягнулося під власною вагою. Зупинишся на мить, і ваза стече вбік. На все є хвилина, доки жар не згас.</p>
+  </div></div></section>
+  <section data-fg="#14202b"><div class="in"><div class="txt">
+    <h2>А потім приходить світло</h2>
+    <p>Вистигле скло саме не світиться. Воно бере сонце з вікна, збирає його ребрами й кладе на стіл кольоровою плямою.</p>
+  </div></div></section>
+  <section id="colour" data-fg="#14202b"><div class="in"><div class="txt">
+    <h2>Колір дає метал</h2>
+    <ul class="glass" id="glass"></ul>
+    <p class="why" id="why" aria-live="polite"></p>
+  </div></div></section>
+  <section class="last" data-fg="#14202b"><div class="in"><div class="txt">
+    <h2>Жодна не повториться</h2>
+    <p>Ваш товар теж можна показати так: не фотографією, а сценою, яку людина крутить сама. Це зробила студія Arvis.</p>
+    <a class="btn" href="https://t.me/arvisstudio_bot" target="_blank" rel="noopener">Написати в Telegram</a>
+  </div></div></section>
+</main>
+<footer style="color:#14202b"><div class="in"><span style="display:inline-flex;align-items:center;min-height:44px">Сайт зроблено командою&nbsp;<a href="https://arvisstudio.github.io">Arvis</a></span><a href="../">Інші роботи</a></div></footer>
+
+<script type="module">
+import { mountStage, damp, smooth } from '../3d/stage.js';
+const $ = (id) => document.getElementById(id);
+const STILL = /still/.test(location.search);
+
+/* ---------- скло: метал → колір (справжня хімія) ---------- */
+const METAL = [
+  { name: 'Кобальт', c: '#1747e8', wall: '#6b9bff', why: 'Кілька грамів кобальту на відро піску, і скло стає синім. Найсильніший барвник із усіх.' },
+  { name: 'Мідь', c: '#00a99b', wall: '#58d8c7', why: 'Мідь дає бірюзу: той самий колір, що й у патини на старих дахах.' },
+  { name: 'Золото', c: '#e0103a', wall: '#ff7f86', why: 'Щоб отримати рубінове скло, у нього справді додають золото. Дрібку, але справжнього.' },
+  { name: 'Срібло', c: '#ffab00', wall: '#ffcb3a', why: 'Срібло фарбує скло в бурштиновий. Так робили жовтий колір ще для вітражів.' },
+  { name: 'Хром', c: '#1f9d3a', wall: '#86d568', why: 'Хром дає густий зелений, колір лісу після дощу.' },
+];
+let pick = 0;
+$('glass').innerHTML = METAL.map((m, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === 0}"><i style="--c:${m.c}"></i>${m.name}</button></li>`).join('');
+$('why').textContent = METAL[0].why;
+$('glass').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  pick = +b.dataset.i;
+  document.querySelectorAll('#glass button').forEach((x, i) => x.setAttribute('aria-pressed', i === pick));
+  $('why').textContent = METAL[pick].why;
+});
+let blowing = false;
+const hold = (v) => (e) => { blowing = v; $('blow').classList.toggle('hold', v); if (v && e.pointerId != null) $('blow').setPointerCapture?.(e.pointerId); };
+$('blow').addEventListener('pointerdown', hold(true));
+['pointerup', 'pointercancel', 'blur'].forEach((n) => $('blow').addEventListener(n, hold(false)));
+$('blow').addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') hold(true)(e); });
+$('blow').addEventListener('keyup', hold(false));
+$('blow').addEventListener('contextmenu', (e) => e.preventDefault());
+
+/* ---------- сцени ---------- */
+// base — колір стіни, amb — розсіяне світло, sun — сонце з вікна, heat — жар скла, deg — градуси
+const KEY = [
+  { base: '#c4360c', amb: .15, sun: 0,   heat: 1,   deg: 1180, state: 'скло тече, як мед', word: 'гута',  wc: '#ff9a3a', wa: .5, rib: 0,    wall: 1.2 },
+  { base: '#f0500f', amb: .42, sun: 0,   heat: .9,  deg: 1050, state: 'можна видувати',    word: 'видих', wc: '#ffd08a', wa: .55, rib: .012, wall: .30 },
+  { base: '#ffa81f', amb: .72, sun: .1,  heat: .6,  deg: 820,  state: 'густішає щосекунди', word: 'оберт', wc: '#fff0c4', wa: .6, rib: .035, wall: .16 },
+  { base: '#6b9bff', amb: .85, sun: 1.5,   heat: 0,   deg: 21,   state: 'можна взяти в руки', word: 'день',  wc: '#ffffff', wa: .8, rib: .045, wall: .09 },
+  { base: '#6b9bff', amb: .85, sun: 1.5,   heat: 0,   deg: 21,   state: 'можна взяти в руки', word: null,    wc: '#ffffff', wa: .8, rib: .045, wall: .09 },
+  { base: '#ffffff', amb: 1.1, sun: 1.35, heat: 0,  deg: 21,   state: 'можна взяти в руки', word: '',      wc: '#ffffff', wa: 0,  rib: .045, wall: .09 },
+];
+const secs = [...document.querySelectorAll('section')];
+function where() {
+  const y = scrollY + innerHeight / 2; let i = 0;
+  for (let k = 0; k < secs.length; k++) if (secs[k].offsetTop <= y) i = k;
+  const top = secs[i].offsetTop, h = secs[i].offsetHeight, x = (y - top) / h - .5;   // −.5…+.5 усередині розділу
+  return Math.min(5, Math.max(0, x >= 0 ? i + (x < .18 ? 0 : (x - .18) / .64) : i - (x > -.18 ? 0 : (-x - .18) / .64)));
+}
+
+const N = 46;                                           // точок у профілі (від шийки до дна)
+const SHAPES = [                                        // [радіус, висота] — 9 точок у кожній формі
+  [[.13, 3.3], [.15, 3.12], [.3, 2.92], [.62, 2.6], [.78, 2.2], [.74, 1.86], [.55, 1.58], [.28, 1.42], [0, 1.38]],
+  [[.14, 3.3], [.17, 3.1], [.42, 2.86], [.88, 2.42], [1.12, 1.86], [1.06, 1.3], [.78, .88], [.4, .66], [0, .6]],
+  [[.17, 3.36], [.19, 3.16], [.24, 2.9], [.52, 2.48], [.86, 1.9], [.94, 1.3], [.76, .74], [.4, .42], [0, .34]],
+  [[.66, 3.32], [.46, 3.14], [.33, 2.84], [.5, 2.36], [.96, 1.72], [1.1, 1.12], [.92, .5], [.6, .05], [0, .02]],
+];
+const EXTRA = [                                         // сусідки для фіналу
+  [[.3, 2.5], [.24, 2.36], [.2, 2.0], [.24, 1.5], [.5, 1.1], [.78, .74], [.74, .32], [.5, .04], [0, .02]],
+  [[.92, 1.5], [.9, 1.36], [.84, 1.14], [.76, .9], [.66, .66], [.54, .44], [.42, .22], [.4, .04], [0, .02]],
+  [[.44, 3.7], [.36, 3.5], [.3, 3.0], [.3, 2.4], [.34, 1.8], [.42, 1.2], [.5, .6], [.46, .05], [0, .02]],
+  [[.26, 1.9], [.2, 1.76], [.22, 1.58], [.62, 1.36], [.86, .98], [.84, .6], [.62, .24], [.42, .04], [0, .02]],
+];
+
+const model = {
+  create(THREE, { weak, renderer, scene, camera }) {
+    // сцену «за склом» малюємо в половинному розмірі: у склі різниці не видно, а кадр удвічі дешевший
+    const full = renderer.getDrawingBufferSize.bind(renderer);
+    renderer.getDrawingBufferSize = (v) => full(v).multiplyScalar(.5).floor();
+    const root = new THREE.Group();
+    scene.children.filter((o) => o.isLight).forEach((l) => { l.intensity *= .35; });
+    const S = weak ? 56 : 96, H = 4;
+
+    /* віконне світло для відблисків */
+    const env = new THREE.Scene(); env.background = new THREE.Color(0x4a5052);
+    const lamp = (x, y, z, w, h, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+    [[-1.1, 1.2], [1.1, 1.2], [-1.1, -1.2], [1.1, -1.2]].forEach(([a, b]) => lamp(-6, 2.4 + b, 4 + a, 1.9, 2.1, '#ffffff', 11));
+    lamp(7, 1, 1, 1, 7, '#dff1ff', 4); lamp(0, 8, 0, 7, 3, '#ffffff', 2.2); lamp(2, 1, -7, 9, 5, '#ffffff', 1.3); lamp(0, -5, 0, 9, 9, '#c9c4ba', .7);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, .015).texture;
+
+    /* ---------- тіло обертання, що змінює форму ---------- */
+    const curve = (pts) => { const c = new THREE.CatmullRomCurve3(pts.map(([r, y]) => new THREE.Vector3(r, y, 0)), false, 'centripetal'); return Array.from({ length: N }, (_, i) => { const p = c.getPoint(i / (N - 1)); return [Math.max(0, p.x), p.y]; }); };
+    const cos = [], sin = []; for (let j = 0; j <= S; j++) { cos.push(Math.cos(j / S * Math.PI * 2)); sin.push(Math.sin(j / S * Math.PI * 2)); }
+    function vessel() {
+      const M = N * 2, g = new THREE.BufferGeometry(), pos = new Float32Array(M * (S + 1) * 3), nor = new Float32Array(M * (S + 1) * 3), idx = [];
+      for (let i = 0; i < M - 1; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setIndex(idx);
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1.8, 0), 3);
+      const pr = Array.from({ length: M }, () => [0, 0, 0]);
+      return { g, set(prof, wall, rib, twist, waves) {
+        for (let i = 0; i < N; i++) {                   // спершу внутрішня стінка (дно → шийка), потім зовнішня (шийка → дно)
+          const s = i / (N - 1), [r, y] = prof[i], w = wall * (.55 + .45 * s), amp = rib * Math.sin(Math.PI * Math.min(1, s * 1.08));
+          const o = pr[N + i]; o[0] = r; o[1] = y; o[2] = amp;
+          const q = pr[N - 1 - i]; q[0] = Math.max(0, r - w * .55); q[1] = y + w * 1.7 * s ** 7; q[2] = amp * .35;
+        }
+        let k = 0;
+        for (let i = 0; i < M; i++) { const [r, y, a] = pr[i], tw = y * twist;
+          for (let j = 0; j <= S; j++) { const rr = r + (a ? a * Math.cos(waves * (j / S * Math.PI * 2) + tw) * Math.min(1, r * 2) : 0); pos[k++] = cos[j] * rr; pos[k++] = y; pos[k++] = sin[j] * rr; } }
+        k = 0;
+        for (let i = 0; i < M; i++) { const i0 = i === N ? i : Math.max(0, i - 1), i1 = i === N - 1 ? i : Math.min(M - 1, i + 1);
+          for (let j = 0; j <= S; j++) {
+            const a = (i0 * (S + 1) + j) * 3, b = (i1 * (S + 1) + j) * 3, c = (i * (S + 1) + (j ? j - 1 : S - 1)) * 3, d = (i * (S + 1) + (j < S ? j + 1 : 1)) * 3;
+            const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2]; let vx = pos[d] - pos[c], vz = pos[d + 2] - pos[c + 2];
+            if (vx * vx + vz * vz < 1e-9) { vx = -sin[j]; vz = cos[j]; }
+            let nx = -uy * vz, ny = -(uz * vx - ux * vz), nz = uy * vx; const l = Math.hypot(nx, ny, nz) || 1;
+            nor[k++] = nx / l; nor[k++] = ny / l; nor[k++] = nz / l;
+          } }
+        g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true;
+      } };
+    }
+    /* радіус за висотою → текстура: за нею стіна рахує тінь і кольорове світло */
+    const PW = 128, prof = new Float32Array(PW * 5 * 4), profTex = new THREE.DataTexture(prof, PW, 5, THREE.RGBAFormat, THREE.FloatType);
+    profTex.minFilter = profTex.magFilter = THREE.NearestFilter;
+    function bake(row, p) { for (let i = 0; i < PW; i++) { const y = i / (PW - 1) * H; let r = 0; for (let k = 0; k < N - 1; k++) { const a = p[k], b = p[k + 1]; if ((a[1] >= y && b[1] <= y) || (a[1] <= y && b[1] >= y)) { const t = Math.abs(a[1] - b[1]) < 1e-5 ? 0 : (y - a[1]) / (b[1] - a[1]); r = Math.max(r, a[0] + (b[0] - a[0]) * t); } } prof[(row * PW + i) * 4] = r; } profTex.needsUpdate = true; }
+
+    /* скло: прозоре, а коли гаряче — світиться зсередини */
+    function glassMat(color) {
+      const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff,  roughness: .02, metalness: 0, transmission: 1, thickness: .8, ior: 1.42, attenuationColor: new THREE.Color(color), attenuationDistance: 1.15, envMapIntensity: 1.1, specularIntensity: 1, side: weak ? THREE.FrontSide : THREE.DoubleSide });
+      m.userData.h = { value: 0 };
+      m.onBeforeCompile = (s) => {
+        s.uniforms.uHeat = m.userData.h;
+        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = position.y;');
+        s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uHeat; varying float vY;')
+          .replace('#include <transmission_fragment>', THREE.ShaderChunk.transmission_fragment.replace('material.thickness = thickness;', 'float edge = 1. - abs(dot(normalize(vViewPosition), normalize(vNormal))); material.thickness = thickness * (.22 + 2.4 * edge * edge + .8 * smoothstep(.5, .0, vY));'))
+          .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+            { float nv = abs(dot(normalize(vViewPosition), normalize(vNormal)));
+              float core = pow(nv, 1.5) * (.72 + .28 * smoothstep(3.2, 1., vY)) * uHeat;
+              vec3 hot = mix(vec3(.75, .03, .0), vec3(1.5, .2, .01), smoothstep(.05, .5, core));
+              hot = mix(hot, vec3(2.3, .95, .14), smoothstep(.42, .95, core));
+              totalEmissiveRadiance += hot * smoothstep(0., .55, uHeat); }`);
+      };
+      return m;
+    }
+    const base = SHAPES.map(curve), cur = base[0].map((a) => [...a]);
+    const vase = vessel(), mat = glassMat(METAL[0].c), mesh = new THREE.Mesh(vase.g, mat), swing = new THREE.Group();
+    swing.position.y = 9; mesh.position.y = -9; swing.add(mesh); root.add(swing);
+
+    /* залізна трубка */
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(.085, .085, 9, 24), new THREE.MeshStandardMaterial({ color: 0x55504c, metalness: 1, roughness: .32, emissive: 0xff5a10, emissiveIntensity: 0 }));
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(.095, .115, .5, 24), new THREE.MeshStandardMaterial({ color: 0x3a2a22, metalness: .8, roughness: .5, emissive: 0xff4208, emissiveIntensity: 1.6 }));
+    pipe.position.y = 4.75 + 3.2 - 9; tip.position.y = 3.42 - 9; swing.add(pipe, tip);
+
+    /* сусідки */
+    const NEAR = [[-1.75, -.9, 0, 2, 1.05], [1.8, .35, 1, 1, .82], [1.5, -2.1, 2, 3, 1.12], [-1.0, 1.35, 3, 4, .62]];
+    const mates = NEAR.map(([x, z, sh, col, k], i) => { const p = curve(EXTRA[sh]), v = vessel(); v.set(p, .09, .035, [1.4, 0, -1.1, 2][i], [12, 16, 9, 12][i]); bake(i + 1, p.map(([r, y]) => [r, y]));
+      const m = new THREE.Mesh(v.g, glassMat(METAL[col].c)); m.position.set(x, 0, z); m.scale.setScalar(k); m.visible = false; root.add(m); return m; });
+
+    /* ---------- стіл і стіна одним вигином: тут живе все світло ---------- */
+    const word = document.createElement('canvas'); word.width = 1536; word.height = 512; const wx = word.getContext('2d');
+    const wordTex = new THREE.CanvasTexture(word); wordTex.anisotropy = 4;
+    let shown = null;
+    const paint = (s) => { shown = s; wx.clearRect(0, 0, 1536, 512); wx.fillStyle = '#fff'; wx.textAlign = 'center'; wx.textBaseline = 'middle'; let f = 430; wx.font = `${f}px "Yeseva One"`; const w = wx.measureText(s).width; if (w > 1480) f *= 1480 / w; wx.font = `${f}px "Yeseva One"`; wx.fillText(s, 768, 250); wordTex.needsUpdate = true; };
+    paint('гута'); document.fonts.load('100px "Yeseva One"', 'гутаКобальт').then(() => paint(shown));
+
+    const U = { base: { value: new THREE.Color() }, amb: { value: 0 }, sun: { value: 0 }, heat: { value: 1 }, hp: { value: new THREE.Vector3(0, 2.1, 0) }, L: { value: new THREE.Vector3(-.62, .62, .5).normalize() },
+      V: { value: [new THREE.Vector4(0, 0, 1, 1), ...NEAR.map(([x, z, , , k]) => new THREE.Vector4(x, z, k, 0))] }, C: { value: [new THREE.Color(METAL[0].c), ...NEAR.map((n) => new THREE.Color(METAL[n[3]].c))] },
+      prof: { value: profTex }, word: { value: wordTex }, wc: { value: new THREE.Color() }, wa: { value: 0 }, ww: { value: 7.4 }, t: { value: 0 }, lift: { value: 0 } };
+    const line = []; line.push([60, 0, 0, 1], [-2.2, 0, 0, 1]);
+    for (let i = 1; i <= 24; i++) { const a = i / 24 * Math.PI / 2; line.push([-2.2 - Math.sin(a) * 2.2, 2.2 - Math.cos(a) * 2.2, Math.sin(a), Math.cos(a)]); }
+    line.push([-4.4, 16, 1, 0]);
+    const cp = [], cn = [], ci = [];
+    line.forEach(([z, y, nz, ny], i) => { for (const x of [-34, 34]) { cp.push(x, y, z); cn.push(0, ny, nz); } if (i) { const a = i * 2; ci.push(a - 2, a - 1, a, a, a - 1, a + 1); } });
+    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3)); cg.setAttribute('normal', new THREE.Float32BufferAttribute(cn, 3)); cg.setIndex(ci);
+    const cove = new THREE.Mesh(cg, new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide,
+      vertexShader: 'varying vec3 P, N; void main(){ P = position; N = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `
+        varying vec3 P, N; uniform vec3 base, hp, L, wc, C[5]; uniform vec4 V[5]; uniform float amb, sun, heat, wa, ww, t, lift; uniform sampler2D prof, word;
+        float R(float y, float row) { float x = clamp(y / ${H.toFixed(1)}, 0., 1.) * 127., f = fract(x); float v = (row + .5) / 5.;
+          return mix(texture2D(prof, vec2((floor(x) + .5) / 128., v)).r, texture2D(prof, vec2((min(floor(x) + 1., 127.) + .5) / 128., v)).r, f); }
+        float bar(float x, float w, float s) { return smoothstep(w + s, w - s, abs(x)); }
+        float h2(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+        float ns(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + 1.), f.x), f.y); }
+        void main() {
+          vec3 n = normalize(N); float wall = smoothstep(.55, .95, n.z);
+          vec3 paint = base * (.97 + .06 * ns(P.xy * vec2(1.3, 1.1) + P.z) * (.4 + .6 * wall));
+          vec2 uv = vec2(P.x / ww + .5, (P.y - 1.55) / (ww / 3.) + .16);
+          float m = (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) ? texture2D(word, uv).a : 0.;
+          paint = mix(paint, wc, m * wa * smoothstep(.2, .9, n.z));
+          vec3 lit = vec3(amb * (.82 + .18 * n.y)) ;
+          /* сонце крізь вікно й крізь скло */
+          if (sun > .001) {
+            vec3 A = normalize(cross(vec3(0, 1, 0), L)), B = cross(L, A); vec3 Q = P - vec3(.2, 1.35, 0); float u = dot(Q, A), v = dot(Q, B), sf = .05 + .02 * length(Q);
+            float win = bar(u, 3.7, sf) * bar(v, 2.55, sf) * (1. - bar(u + 1.25, .055, sf * .7)) * (1. - bar(u - 1.25, .055, sf * .7)) * (1. - bar(v - .7, .055, sf * .7));
+            vec3 thru = vec3(1.), cut = vec3(1.); vec2 Lh = normalize(L.xz); float ll = length(L.xz);
+            for (int i = 0; i < 5; i++) {
+              if (V[i].w < .01) continue;
+              vec2 q = P.xz - V[i].xy; float s = -dot(q, Lh); if (s < 0.) { s = max(s, 0.); }
+              float d = q.x * Lh.y - q.y * Lh.x; float y = (P.y + s * L.y / ll - (i == 0 ? lift : 0.)) / V[i].z; float r = R(y, float(i)) * V[i].z;
+              if (-dot(q, Lh) < -r || y < 0. || y > ${H.toFixed(1)} || r < .02) continue;
+              float k = d / r, blur = .02 + .015 * s, in_ = smoothstep(1. + blur, 1. - blur, abs(k)) * smoothstep(0., .04, y);
+              float far = smoothstep(.2, 3.2, s);
+              float ribs = pow(.5 + .5 * sin(asin(clamp(k, -1., 1.)) * 12. + y * 1.7 + .25 * sin(y * 5. + t * .35)), 5.);
+              float web = pow(1. - abs(sin(k * 5. + 2.4 * ns(vec2(k * 3., y * 2.2 + t * .1)) + y * 1.3)), 6.);
+              float focus = exp(-k * k * 9.) * (.5 + .5 * far);
+              float light = .5 + .55 * ribs + .8 * web * (.4 + far) + 1.3 * focus;
+              light *= mix(.38, 1., smoothstep(1., .82, abs(k)));
+              vec3 tint = pow(C[i], vec3(.8)) * 1.5 + .02;
+              thru *= mix(vec3(1.), tint * light, in_ * V[i].w);
+              cut *= mix(vec3(1.), pow(C[i], vec3(.55)), in_ * V[i].w * exp(-s * .07));
+            }
+            lit *= mix(vec3(1.), cut, .8);
+            lit += sun * win * thru * (.35 + .65 * max(dot(n, L), 0.)) * vec3(1.16, 1.06, .92) * 1.05;
+            for (int i = 0; i < 5; i++) { float g = length((P - vec3(V[i].x, 0., V[i].y)) * vec3(1., 1.4, 1.)); lit *= 1. - .38 * V[i].w * exp(-g * g * 2.6) * n.y * (i == 0 ? 1. - smoothstep(0., .5, lift) : 1.); }
+          }
+          vec3 col = paint * lit;
+          /* жар: скло саме світить на стіл і стіну */
+          vec3 D = hp - P; float d2 = dot(D, D); float g = max(dot(n, D) / sqrt(d2), 0.) * .75 + .25;
+          col += (paint * .9 + vec3(.05, .012, 0.)) * vec3(1., .56, .24) * heat * g * 9. / (1. + d2 * .62);
+          col *= 1. - .22 * smoothstep(5., 13., length(P.xy - vec2(0., 2.)));
+          gl_FragColor = vec4(col, 1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }` }));
+    root.add(cove);
+
+    /* ореол навколо розплаву й іскри */
+    const hc = document.createElement('canvas'); hc.width = hc.height = 128; const hx = hc.getContext('2d'), hg = hx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    hg.addColorStop(0, 'rgba(255,190,90,1)'); hg.addColorStop(.25, 'rgba(255,120,30,.42)'); hg.addColorStop(.6, 'rgba(255,70,10,.09)'); hg.addColorStop(1, 'rgba(255,60,0,0)'); hx.fillStyle = hg; hx.fillRect(0, 0, 128, 128);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hc), blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true })); root.add(halo);
+    const SP = weak ? 26 : 60, sp = new Float32Array(SP * 3), seed = Array.from({ length: SP }, () => [Math.random(), Math.random(), Math.random(), Math.random()]);
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    const sparks = new THREE.Points(sg, new THREE.PointsMaterial({ map: halo.material.map, size: .1, color: 0xffb060, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); sparks.frustumCulled = false; root.add(sparks);
+
+    /* ---------- рух ---------- */
+    const col = KEY.map((k) => ({ base: new THREE.Color(k.base), wc: new THREE.Color(k.wc) })), glassC = new THREE.Color(METAL[0].c), wallC = new THREE.Color(METAL[0].wall), tmp = new THREE.Color();
+    let pos = where(), air = 0, spin = 0, fam = 0, tilt = 0, lastKey = '', lastDeg = '', lastFg = -1, lastBg = '';
+    const lerp = (a, b, k) => a + (b - a) * k;
+    return { object: root, update(f) {
+      const inst = STILL || f.reduce, target = where(); pos = inst ? target : damp(pos, target, 5.5, f.dt);
+      const i = Math.min(4, Math.floor(pos)), k = smooth(0, 1, pos - i), a = KEY[i], b = KEY[i + 1], v = (n) => lerp(a[n], b[n], k);
+      air = inst ? 0 : damp(air, blowing ? 1 : 0, blowing ? 1.5 : 2.6, f.dt);
+
+      /* форма */
+      const si = Math.min(2, i), sk = i > 2 ? 1 : k; let changed = false;
+      const puff = 1 + air * .34 + (inst ? 0 : Math.sin(f.t * 1.3) * .012 * v('heat')), sag = air * .3;
+      for (let n = 0; n < N; n++) { const s = n / (N - 1), bulge = Math.sin(Math.PI * Math.pow(s, .8)), r = lerp(base[si][n][0], base[si + 1][n][0], sk) * lerp(1, puff, bulge), y = lerp(base[si][n][1], base[si + 1][n][1], sk) - sag * s * s; cur[n][0] = r; cur[n][1] = y; }
+      const key = [pos.toFixed(4), puff.toFixed(3)].join(); changed = key !== lastKey; lastKey = key;
+      if (changed) { vase.set(cur, v('wall') * (1 - air * .4), v('rib'), 1.7, 12); bake(0, cur); }
+
+      /* обертання й гойдання */
+      const hot = v('heat'); spin += f.dt * lerp(.22, 1.7, Math.min(1, hot * 1.2)) * (1 - .4 * air); mesh.rotation.y = inst ? .4 : spin;
+      const sw = Math.max(0, 1 - Math.abs(pos - 2) * 1.5); tilt = inst ? sw * .1 : Math.sin(f.t * 1.55) * .15 * sw; swing.rotation.z = tilt;
+      const up = smooth(2.35, 2.8, pos) * 6; pipe.position.y = -1.05 + up; tip.position.y = 3.42 - 9 + up; pipe.visible = tip.visible = up < 5.9;
+      tip.material.emissiveIntensity = hot * 1.8; mat.userData.h.value = hot; mat.envMapIntensity = lerp(1.15, .35, hot);
+
+      /* колір скла */
+      glassC.lerp(tmp.set(METAL[pick].c), inst ? 1 : 1 - Math.exp(-4 * f.dt)); mat.attenuationColor.copy(glassC).lerp(tmp.set('#ff7a1c'), smooth(.02, .35, hot)); U.C.value[0].copy(glassC);
+
+      /* стіна й світло */
+      U.base.value.copy(col[i].base).lerp(col[i + 1].base, k); U.wc.value.copy(col[i].wc).lerp(col[i + 1].wc, k);
+      wallC.lerp(tmp.set(METAL[pick].wall), inst ? 1 : 1 - Math.exp(-4 * f.dt)); if (pos > 2) U.base.value.lerp(wallC, smooth(2.5, 3, pos) * (1 - smooth(4.4, 5, pos)));
+      U.amb.value = v('amb'); U.sun.value = v('sun') * smooth(2.3, 3, pos) + (pos < 2.4 ? 0 : 0); U.heat.value = hot * hot * (1 + (inst ? 0 : Math.sin(f.t * 9) * .012 + Math.sin(f.t * 23) * .01)); U.t.value = f.t;
+      const az = lerp(-1.15, -.44, smooth(2.4, 4.2, pos)) + f.mx * .16; U.L.value.set(Math.sin(az), lerp(.34, .52, smooth(2.6, 5, pos)), Math.cos(az)).normalize();
+      const cy = (cur[4][1] + cur[N - 1][1]) / 2; U.hp.value.set(Math.sin(tilt) * (9 - cy), 9 - Math.cos(tilt) * (9 - cy), 0); U.lift.value = 0;
+      fam = smooth(4.25, 4.95, pos); mates.forEach((m, n) => { const e = smooth(n * .12, .62 + n * .12, fam); const mc = NEAR[n][3] === pick ? 0 : NEAR[n][3]; if (pick === 0 || mc !== m.userData.c) { m.userData.c = mc; m.material.attenuationColor.set(METAL[mc].c); U.C.value[n + 1].set(METAL[mc].c); } m.visible = e > .01; m.position.y = (1 - e) * 5; U.V.value[n + 1].w = smooth(.75, 1, e); if (!inst) m.rotation.y += f.dt * .12; });
+
+      /* слово на стіні: ховаємо на переході, міняємо, показуємо */
+      const near = Math.round(pos), w = KEY[near].word ?? METAL[pick].name.toLowerCase(), vis = 1 - smooth(.2, .46, Math.abs(pos - near));
+      if (w !== shown && (vis < .05 || U.wa.value < .04 || inst)) paint(w);
+      const goal = w === shown ? vis * KEY[near].wa : 0; U.wa.value = inst ? goal : damp(U.wa.value, goal, 9, f.dt);
+
+      halo.position.copy(U.hp.value); halo.scale.setScalar(lerp(3.6, 6.4, Math.min(1, pos)) * (1 + air * .2)); halo.material.opacity = hot * hot * .55; halo.visible = hot > .03;
+      sparks.visible = hot > .25; if (sparks.visible) { for (let n = 0; n < SP; n++) { const [q, w2, e, z] = seed[n], life = (f.t * (.1 + q * .16) + w2) % 1; sp[n * 3] = (e - .5) * 7 + Math.sin(f.t * .7 + q * 40) * .3; sp[n * 3 + 1] = life * 6 - .2; sp[n * 3 + 2] = (z - .5) * 4 - .6; } sg.attributes.position.needsUpdate = true; sparks.material.opacity = (hot - .25) * .9; }
+
+      /* камера: на комп'ютері ваза праворуч, на телефоні — згори */
+      const wide = innerWidth >= 900, W = innerWidth, Hh = innerHeight, pull = fam;
+      const dist = wide ? lerp(10.2, 11.6, pull) : lerp(lerp(13.2, 16.2, smooth(.2, 1, pos)), 18.6, pull) * Math.max(1, (W / Hh < .5 ? .5 / (W / Hh) : 1));
+      camera.fov = 30; camera.position.set(f.mx * .5, 2.5 - f.my * .35 + pull * .5, dist); camera.lookAt(0, 1.85, 0);
+      if (wide) camera.setViewOffset(W, Hh, -W * lerp(.18, .19, pull), Hh * -.01, W, Hh); else camera.setViewOffset(W, Hh, 0, Hh * lerp(.205, .225, smooth(.2, 1, pos)), W, Hh);
+      U.ww.value = wide ? 7.4 : 4.7;
+
+      /* текст і градусник */
+      const deg = Math.round(lerp(a.deg, b.deg, k) / (hot > .02 ? 10 : 1)) * (hot > .02 ? 10 : 1) + ' °C';
+      if (deg !== lastDeg) { $('deg').textContent = lastDeg = deg; $('state').textContent = KEY[near].state; }
+      const bg = '#' + U.base.value.getHexString(); if (bg !== lastBg) { lastBg = bg; document.documentElement.style.setProperty('--bg', bg); }
+      if (near !== lastFg) { lastFg = near; document.documentElement.style.setProperty('--fg', secs[near].dataset.fg); }
+    } };
+  }
+};
+const st = await mountStage($('c'), model, { z: 10, exposure: 1.12, dpr: 1.35 });
+if (st) st.scene.background = null;
+window.__st = st;
+</script>
+</body>
+</html>
