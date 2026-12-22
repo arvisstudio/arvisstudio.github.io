@@ -8,7 +8,7 @@
      21.12 — по образцу карточки заказа Довеземо: цветная волна сверху, тёмный низ, чипы, крупный номер, порядок мессенджеров.
      Параметры: n — название, k — кто это, c — город, p — номер («067 123 45 67»), pk — mobile|city|foreign|"" , pl — чей номер,
      s — сайт уже есть, но слабый (1/0), w — что с ним не так, eu — Европа (цену решает Льова), dm — путь к демо (/demo/…/),
-     ig — есть Instagram (1/0), d — демо готово (1/0), t — paid|barter, m — имя менеджера, no — номер клиента у менеджера.
+     ig — есть Instagram (1/0), d — демо готово (1/0), t — paid|barter|ai|video, o и o2 — что предложить, если это не сайт, m — имя менеджера, no — номер клиента у менеджера.
      Текст ставится через textContent. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,10 +127,11 @@
   const kind = g('pk'), demo = g('d') === '1', ig = g('ig') === '1', msg = kind === 'mobile' || kind === 'foreign';
   const chips = [weak ? ['сайт слабый', 'no'] : ['сайта не нашли', 'no'], [msg ? 'мобильный номер' : (kind === 'city' ? 'городской номер' : 'номер — в Google Картах'), msg ? '' : 'no']];
   if (ig) chips.push(['Instagram есть', '']);
-  chips.push([demo ? 'демо готово' : 'демо будет позже', demo ? '' : 'no']);
+  if (g('o')) chips[0] = g('s') === '1' ? ['сайт у них есть', ''] : ['пример готов', '']; else chips.push([demo ? 'демо готово' : 'демо будет позже', demo ? '' : 'no']);
   for (const [t, c] of chips) { const ch = el('span', 'chip ' + c); ch.append(el('i'), document.createTextNode(t)); $('chips').append(ch); }
 
-  if (g('t') === 'barter') { set('kp', 'Сайт бесплатно'); set('kp2', 'взамен — отметка в сторис и отзыв'); }
+  if (g('o')) { set('kp', g('o')); set('kp2', g('o2')); }
+  else if (g('t') === 'barter') { set('kp', 'Сайт бесплатно'); set('kp2', 'взамен — отметка в сторис и отзыв'); }
   else {
     set('kp', g('eu') === '1' ? (weak ? 'Новый сайт' : 'Сайт') + ', цену уточни у Льовы' : (weak ? 'Новый сайт' : 'Сайт') + ' за 2 000 грн');
     set('kp2', weak && g('w') ? g('w') : demo ? 'бесплатно только демо, про это так и пиши' : 'покажи пример из портфолио');
