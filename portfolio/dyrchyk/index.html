@@ -509,7 +509,7 @@ void main(){
 
     /* Сонце росте й відкриває відео */
     const g = cl((p - 3.42) / .5);
-    if (p > 3) { const k = got(3), s = Math.max(w * 1.06 / k.userData.a, V0.F / k.userData.fl), sy = ph ? .5895 : .52, sx = ph ? .4905 : .5, x0 = w / 2 + (sx - .5 - U.mA.value.z) * s * k.userData.a, y0 = V0.F - (k.userData.fl - sy) * s, r0 = s * (ph ? .0855 : .117); U.uS.value.set(mix(x0, w / 2, sm(g)), mix(y0, h * .36, sm(g)), r0 * .98 + (Math.hypot(w, h) * .82) * g * g * g, g); }
+    if (p > 3 && got(3)) { const k = got(3), s = Math.max(w * 1.06 / k.userData.a, V0.F / k.userData.fl), sy = ph ? .5895 : .52, sx = ph ? .4905 : .5, x0 = w / 2 + (sx - .5 - U.mA.value.z) * s * k.userData.a, y0 = V0.F - (k.userData.fl - sy) * s, r0 = s * (ph ? .0855 : .117); U.uS.value.set(mix(x0, w / 2, sm(g)), mix(y0, h * .36, sm(g)), r0 * .98 + (Math.hypot(w, h) * .82) * g * g * g, g); }
     else U.uS.value.w = 0;
     stage.classList.toggle("bye", p > 3.12); stage.classList.toggle("there", p > 3.96);
     const need = g > .05; if (need != (vid.style.visibility == "visible")) { vid.style.visibility = need ? "visible" : "hidden"; if (need) { if (!vid.src) vid.src = ph ? "v/doroha-m.mp4" : "v/doroha.mp4"; vid.play().catch(() => { }); } else vid.pause(); }
