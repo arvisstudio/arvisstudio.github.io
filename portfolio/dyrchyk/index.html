@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дирчик — прокат скутерів</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: оберіть колір скутера й посуньте його дорогою, а ціна гойдатиметься на бирці.">
+<meta property="og:title" content="Дирчик — прокат скутерів">
+<meta property="og:description" content="Концепт-сайт від Arvis: чотири кольори, чотири світи й ціна на мотузці.">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/dyrchyk-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07424c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,600;1,900&display=swap">
+<link rel="preload" as="fetch" href="f/skuter.bin" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>
+:root { --pad: clamp(18px, 3.4vw, 56px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); --b: env(safe-area-inset-bottom, 0px); --pl: 38px; --deep: #07424c; --deep2: #07424c; --ink: #52000f; --paint: #a80b2b; --on: #fff; }
+* { box-sizing: border-box; }
+html { background: #07424c; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; font: 400 17px/1.45 "Rubik", system-ui, sans-serif; color: #1b1206; }
+button, input, select { font: inherit; color: inherit; }
+button { touch-action: manipulation; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+h2, h3, p { margin: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.big { font: italic 900 1em/1 "Rubik", "Arial Black", sans-serif; }
+.plate { position: fixed; inset: 0 0 auto; z-index: 9; padding: 8px calc(16px + var(--r)) 8px calc(16px + var(--l)); background: #14090a; color: #fff; font-size: 16px; line-height: 1.35; text-align: center; }
+.plate a { font-weight: 600; color: #ffd23f; white-space: nowrap; }
+
+#road { position: relative; height: 570vh; }
+#stage { --e: 200%; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: #79d3da center 40%/cover no-repeat; color: var(--ink); transition: color .25s; user-select: none; -webkit-user-select: none; }
+#c, #vid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#vid { object-fit: cover; object-position: 50% 30%; visibility: hidden; }
+#c { touch-action: pan-y; cursor: grab; }
+#c:active { cursor: grabbing; }
+.brand { position: absolute; left: calc(var(--pad) + var(--l)); top: calc(var(--pl) + 14px); font-size: 28px; }
+.gas { position: absolute; left: calc(var(--pad) + var(--l) + 146px); top: calc(var(--pl) + 6px); min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 600; display: flex; align-items: center; gap: 9px; }
+.gas svg { width: 26px; height: 26px; }
+.gas:active svg, .gas.on svg { animation: rattle .07s linear infinite alternate; }
+@keyframes rattle { from { transform: translate(-1px, 1px) rotate(-3deg); } to { transform: translate(1px, -1px) rotate(3deg); } }
+
+/* Бирка на мотузці */
+.tag { position: absolute; left: 0; top: 0; width: 148px; margin-left: -74px; padding: 34px 12px 13px; border: 0; background: #fffaf0; color: #1b1206; text-align: center; transform-origin: 74px -46px; will-change: transform; clip-path: polygon(-50% -80px, 150% -80px, 150% 0, 82% 0, 100% 24px, 100% 100%, 0 100%, 0 24px, 18% 0, -50% 0); visibility: hidden; opacity: 0; }
+.tag.on { visibility: visible; opacity: 1; }
+.tag::before { content: ""; position: absolute; left: 50%; top: 11px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--hole, #1c6b78); }
+.tag::after { content: ""; position: absolute; left: 50%; top: -46px; width: 2px; height: 62px; margin-left: -1px; background: #fffaf0; }
+.tag b { display: block; white-space: nowrap; font: italic 900 42px/1 "Rubik", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.tag b small { font-size: .5em; }
+.tag.four b { font-size: 34px; letter-spacing: -.03em; }
+.tag:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px #1b1206; }
+.tag span { display: block; font-size: 16px; line-height: 1.25; }
+.tag em { display: block; margin-top: 7px; padding-top: 7px; border-top: 2px dashed currentColor; font-style: normal; font-weight: 600; font-size: 16px; line-height: 1.2; }
+
+.pan { position: absolute; left: 0; bottom: calc(85px + var(--b)); width: calc(clamp(180px, 24vw, 460px) + var(--pad) + var(--l) + 74px); padding: 22px 84px 14px calc(var(--pad) + var(--l)); color: #fff; clip-path: polygon(0 0, calc(100% - 52px) 0, 100% 100%, 0 100%); }
+.say h2 { font-size: clamp(26px, 1.7vw, 38px); line-height: 1.14; font-weight: 600; text-wrap: balance; }
+.say p { margin: 6px 0 16px; font-size: clamp(17px, 1.05vw, 23px); text-wrap: pretty; }
+.go { min-height: 56px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--paint); color: var(--on); font-weight: 600; font-size: 19px; transition: background-color .25s, color .25s; }
+.go:hover { filter: brightness(1.06); }
+.go:active { transform: translateY(2px); }
+.park { position: absolute; right: calc(var(--pad) + var(--r)); bottom: calc(96px + var(--b)); display: flex; gap: 6px; margin: 0; padding: 0; border: 0; }
+.park button { position: relative; width: clamp(62px, 6.6vw, 104px); min-height: 60px; padding: 0 0 5px; border: 0; background: none; }
+.park img { display: block; width: 100%; height: auto; transition: transform .35s cubic-bezier(.2, .8, .2, 1.3), opacity .25s; transform-origin: 22% 92%; }
+.park button:hover img { transform: rotate(-7deg); }
+.park button[aria-pressed="true"] img { transform: translateX(26%); opacity: 0; }
+.park button::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 2px; height: 3px; background: currentColor; opacity: 0; transition: opacity .2s; }
+.park button[aria-pressed="true"]::after { opacity: 1; }
+
+/* Дорога-повзунок */
+.lane { position: absolute; left: 0; right: 0; bottom: 0; height: calc(86px + var(--b)); color: #fff; }
+.lane, .pan { background: linear-gradient(101.3deg, var(--deep) var(--e), var(--deep2) 0); }
+.pan { --e: var(--e2, 200%); }
+.lane::before { content: ""; position: absolute; left: 0; right: 0; top: 26px; height: 4px; background: repeating-linear-gradient(90deg, #fff 0 34px, transparent 34px 62px) var(--dash, 0) 0; opacity: .85; }
+.lane ol { position: absolute; inset: 40px var(--sx) auto; height: 40px; margin: 0; padding: 0; list-style: none; }
+.lane li { position: absolute; left: calc(var(--k) * 20%); transform: translateX(-50%); white-space: nowrap; font-size: clamp(17px, 1vw, 21px); line-height: 40px; opacity: .8; transition: opacity .2s; }
+.lane li.on { opacity: 1; font-weight: 600; }
+.lane { --sx: max(calc(var(--pad) + var(--l) + 40px), 7vw); }
+.lane img { position: absolute; left: var(--sx); top: -33px; width: 84px; height: auto; margin-left: -42px; transform: translateX(var(--tx, 0px)) rotate(var(--rr, 0deg)); transition: transform .5s cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
+.lane.drag img { transition-duration: .12s; }
+.lane input { position: absolute; left: calc(var(--sx) - 42px); right: calc(var(--sx) - 42px); width: auto; top: -30px; height: 112px; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+.lane input { width: calc(100% - 2 * var(--sx) + 84px); }
+.lane input::-webkit-slider-thumb { width: 84px; height: 112px; }
+.lane input::-moz-range-thumb { width: 84px; height: 112px; }
+.lane:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: -5px; }
+.ui > *, .brand, .gas { transition: opacity .3s, visibility .3s; }
+.tag { transition: opacity .16s, visibility .16s; }
+#stage.bye :is(.ui > *, .tag), #stage.there .gas { opacity: 0; visibility: hidden; }
+
+/* За обрієм: справжня дорога */
+.far { position: absolute; left: calc(var(--pad) + var(--l)); right: calc(var(--pad) + var(--r)); bottom: calc(clamp(28px, 7vh, 72px) + var(--b)); color: #fff; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .5s, transform .7s cubic-bezier(.2, .8, .2, 1), visibility .5s; text-shadow: 0 1px 18px rgb(20 6 0 / .6); }
+#stage.there .far { opacity: 1; visibility: visible; transform: none; }
+#stage.there { color: #fff; }
+.far .big { font-size: clamp(46px, 9.4vw, 168px); line-height: .92; letter-spacing: -.02em; }
+.far p { margin-top: 14px; max-width: 34em; font-size: clamp(17px, 1.5vw, 21px); }
+#stage.there::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(18 6 2 / .72)); pointer-events: none; }
+.far { z-index: 1; }
+
+/* Знаки */
+#rules { position: relative; overflow: hidden; padding: clamp(64px, 10vh, 130px) calc(var(--pad) + var(--r)) 0 calc(var(--pad) + var(--l)); background: #ffcb1f; color: #1b1206; }
+#rules h2 { font-size: clamp(44px, 8vw, 132px); line-height: .95; letter-spacing: -.02em; }
+#rules > p { margin: 14px 0 0; max-width: 30em; }
+.signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: clamp(34px, 6vh, 70px) 0 0; padding: 0; list-style: none; }
+.signs li { display: grid; grid-template-rows: auto 1fr auto; }
+.signs svg { order: 1; }
+.signs h3 { margin: 0 0 4px; font-size: 24px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+.signs p { padding-bottom: 26px; text-wrap: pretty; max-width: 19em; }
+.signs svg { display: block; width: min(100%, 190px); height: auto; overflow: visible; transform-origin: 50% 100%; }
+.signs li:hover svg .s { animation: wob .5s ease-in-out; transform-origin: 50% 92%; transform-box: fill-box; }
+@keyframes wob { 25% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } }
+.kerb { position: relative; height: 92px; margin: 0 calc(-1 * var(--pad) - var(--r)) 0 calc(-1 * var(--pad) - var(--l)); background: #1b1206; }
+.kerb::before { content: ""; position: absolute; left: 0; right: 0; top: 52px; height: 5px; background: repeating-linear-gradient(90deg, #fff 0 60px, transparent 60px 104px); }
+.kerb img { position: absolute; left: 0; bottom: 34px; width: clamp(150px, 17vw, 250px); height: auto; will-change: transform; }
+
+/* Парад */
+#parad { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); color: #fff; }
+#parad button { position: relative; height: min(88vh, 62vw); min-height: 360px; padding: 0; border: 0; overflow: hidden; background: var(--w); color: var(--t); }
+#parad img { position: absolute; left: 50%; bottom: 7%; height: 66%; width: auto; max-width: none; transform: translateX(-50%); transition: transform .4s cubic-bezier(.2, .8, .2, 1.4); transform-origin: 50% 100%; }
+#parad button:hover img, #parad button:focus-visible img { transform: translateX(-50%) scale(1.07) rotate(-2deg); }
+#parad b { position: absolute; left: 0; right: 0; top: 7%; font-size: clamp(19px, 4.3vw, 74px); line-height: .95; letter-spacing: -.02em; }
+#parad button:focus-visible { outline-offset: -6px; }
+footer { padding: 32px calc(var(--pad) + var(--r)) calc(36px + var(--b)) calc(var(--pad) + var(--l)); background: #14090a; color: #fff; font-size: 16px; }
+footer p { margin: 0 0 6px; }
+footer a { color: inherit; display: inline-block; padding: 6px 0; }
+
+/* Велика бирка */
+dialog { width: min(440px, calc(100vw - 28px)); max-height: calc(100dvh - 20px); margin: auto; padding: 0; border: 0; background: none; overflow: visible; color: #1b1206; }
+dialog::backdrop { background: rgb(20 9 10 / .62); }
+.bt { position: relative; max-height: calc(100dvh - 20px); overflow: auto; padding: 58px 26px 26px; background: #fffaf0; clip-path: polygon(13% 0, 87% 0, 100% 62px, 100% 100%, 0 100%, 0 62px); }
+.bt::before { content: ""; position: absolute; left: 50%; top: 18px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #14090a; }
+dialog[open] .bt { animation: drop .55s cubic-bezier(.2, 1.1, .3, 1) both; transform-origin: 50% -30vh; }
+@keyframes drop { from { transform: translateY(-60vh) rotate(9deg); } }
+@media (min-width: 1000px) { dialog { margin-right: clamp(28px, 3.4vw, 190px); } dialog::backdrop { background: rgb(20 9 10 / .3); } }
+.bt h2 { font-size: 34px; }
+.bt fieldset { margin: 16px 0 0; padding: 0; border: 0; }
+.bt legend, .bt .lb { padding: 0; font-weight: 600; margin-bottom: 6px; display: block; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.days label { position: relative; display: grid; place-items: center; height: 58px; border: 2px solid #1b1206; border-radius: 8px; line-height: 1.1; cursor: pointer; font-size: 16px; }
+.days input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.days b { font-size: 19px; }
+.days label:has(:checked) { background: #1b1206; color: #fffaf0; }
+.days label:has(:focus-visible) { outline: 3px solid #1b1206; outline-offset: 2px; }
+.bt select { width: 100%; height: 50px; padding: 0 12px; border: 2px solid #1b1206; border-radius: 8px; background: #fffaf0; font-size: 17px; }
+.bt dl { margin: 16px 0; padding: 12px 0; border: dashed #1b1206; border-width: 2px 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; }
+.bt dd { margin: 0; text-align: right; }
+.bt .all { font-size: 22px; font-weight: 600; }
+.bt .go { width: 100%; }
+.bt .x { position: absolute; right: 8px; top: 62px; width: 46px; height: 46px; border: 0; background: none; }
+.bt .x svg { width: 20px; height: 20px; }
+.done { padding: 14px 0 0; font-weight: 600; }
+
+/* Запасний вигляд: без скрипту, без WebGL */
+.w { position: relative; min-height: 88vh; padding: 88px var(--pad) 40px; overflow: hidden; background: center/cover; color: #fff; }
+.w strong { display: block; font: italic 900 min(17vw, 34vh)/.9 "Rubik", "Arial Black", sans-serif; letter-spacing: -.02em; }
+.w img { position: absolute; left: 50%; bottom: 5%; width: min(92vw, 74vh); height: auto; transform: translateX(-50%); }
+.w p { position: relative; width: fit-content; max-width: 17em; margin: 18px 0 0; padding: 10px 14px; background: #14090a; color: #fff; }
+.js:not(.flat) .w, html:not(.js) #road, .flat #road { display: none; }
+
+@media (max-aspect-ratio: 4/5), (max-width: 760px) and (min-height: 481px) {
+  .plate span { display: none; }
+  .brand { top: calc(var(--pl) + 8px); font-size: 24px; }
+  .gas { top: calc(var(--pl) - 2px); left: auto; right: calc(var(--pad) + var(--r)); }
+  .ui { position: absolute; left: 0; right: 0; bottom: 0; color: #fff; display: grid; padding-bottom: calc(14px + var(--b)); background: linear-gradient(101.3deg, var(--deep) var(--e), var(--deep2) 0); transition: opacity .3s, visibility .3s; }
+  .lane, .pan { background: none; }
+  #stage.bye .ui { opacity: 0; visibility: hidden; }
+  .ui > *, .pan > * { position: relative; margin-inline: calc(var(--pad) + var(--l)) calc(var(--pad) + var(--r)); }
+  .lane { height: 84px; bottom: auto; margin: 0; --sx: calc(var(--pad) + 28px); }
+  .lane::before { top: 24px; background-size: auto; }
+  .lane ol { top: 38px; }
+  .lane li { font-size: 16px; line-height: 36px; }
+  .lane img { width: 70px; margin-left: -35px; top: -25px; }
+  .pan { display: contents; }
+  .say h2 { font-size: clamp(17px, 5.9vw, 22px); }
+  .say p { margin: 3px 0 0; line-height: 1.34; min-height: 2.68em; }
+  .park { order: 2; left: auto; right: auto; bottom: auto; justify-content: space-between; margin-block: 8px 10px; }
+  .pan .go { order: 3; width: auto; }
+  .park button { width: 21%; min-height: 52px; }
+  .pan .go { min-height: 52px; }
+  .tag { width: 104px; margin-left: -52px; padding: 28px 4px 9px; transform-origin: 52px -40px; }
+  .tag::after { top: -40px; height: 56px; }
+  .tag b { font-size: 31px; }
+  .tag.four b { font-size: 25px; }
+  .tag em { display: none; }
+  .signs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .signs li { grid-template: auto 1fr / 104px 1fr; column-gap: 18px; padding: 14px 0; }
+  .signs svg { grid-row: 1 / 3; width: 104px; order: 0; }
+  .signs svg .post { display: none; }
+  .signs h3 { margin: 4px 0 3px; font-size: 22px; }
+  .signs p { padding: 0; }
+  .kerb { margin-top: 110px; }
+  #parad button { height: 74vw; min-height: 300px; }
+  #parad img { height: auto; width: 96%; bottom: 6%; }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 4/5) { .say p { display: none; } }
+@media (max-height: 640px) and (min-aspect-ratio: 4/5) { .say p { margin: 2px 0 8px; font-size: 16px; line-height: 1.3; } .say h2 { font-size: 21px; } .go { min-height: 46px; } }
+@media (max-height: 480px) and (min-aspect-ratio: 4/5) { #stage { min-height: 300px; } .say p { display: none; } .say h2 { margin-bottom: 8px; } .lane { height: 70px; } .lane ol { top: 32px; } .lane::before { top: 20px; } .park { bottom: 78px; } .pan { bottom: 69px; padding-top: 12px; } .tag { width: 108px; margin-left: -54px; padding: 30px 4px 8px; transform-origin: 54px -46px; } .tag b { font-size: 31px; } .tag.four b { font-size: 26px; } .tag :is(em, span) { display: none; } }
+@media (max-width: 340px) { .tag span { display: none; } }
+@media (max-width: 300px) { .gas { min-width: 44px; justify-content: center; font-size: 0; gap: 0; } .lane li:not(.on) { opacity: 0; } .signs li { grid-template-columns: 72px 1fr; column-gap: 12px; } .signs svg { width: 72px; } .signs p { overflow-wrap: anywhere; } .signs h3 { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { dialog[open] .bt, .gas svg, .signs svg { animation: none !important; } .lane img, .park img, .far { transition: none; } }
+</style>
+</head>
+<body>
+<div class="plate">Концепт-сайт від <b>Arvis</b>: такого прокату немає<span>, це приклад нашої роботи</span>. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
+<main>
+<h1 class="vh">Дирчик: прокат скутерів</h1>
+<section id="road" aria-label="Оберіть скутер і час">
+  <div id="stage">
+    <video id="vid" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <p class="brand big">Дирчик</p>
+    <button type="button" class="gas" id="gas"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v6h4l7 5V5L7 10zM18 9.5q2.4 3.5 0 7M21.5 6.5q4.6 6.500 0 13"/></svg>Дати газу</button>
+    <div class="ui" id="ui">
+      <div class="lane" id="lane">
+        <ol id="stops" aria-hidden="true"></ol>
+        <img id="mini" src="f/s0.webp" alt="" width="480" height="340">
+        <input type="range" id="len" min="0" max="5" step="1" value="2" aria-label="На скільки берете скутер">
+      </div>
+      <div class="pan">
+        <div class="say" aria-live="polite"><h2 id="nm">Рушник під сидіння, і поїхали</h2><p id="tx">Гранатовий скутер не боїться ні піску, ні мокрих ніг.</p></div>
+        <button type="button" class="go" id="go">Забронювати</button>
+      </div>
+      <div class="park" role="group" aria-label="Колір скутера" id="park"></div>
+    </div>
+    <button type="button" class="tag" id="tag" aria-label="Відкрити бронювання"><span id="t1">за день</span><b id="t2">650<small> грн</small></b><em id="t3">і ще завернути</em></button>
+    <div class="far"><h2 class="big">Далі тільки дорога</h2><p>Повний бак, два шоломи й тримач для телефона вже в ціні.</p></div>
+  </div>
+</section>
+<section class="w" style="background-image:url(f/voda-d.webp);color:#52000f"><strong>ДО ВОДИ</strong><img src="f/s0.webp" alt="Гранатовий скутер" loading="lazy" width="480" height="340"><p>Гранатовий скутер, 650 грн за день. Приклад цін.</p></section>
+<section class="w" style="background-image:url(f/kava-d.webp)"><strong>НА КАВУ</strong><img src="f/s1.webp" alt="Лимонний скутер" loading="lazy" width="480" height="340"><p>Лимонний скутер, 250 грн за дві години.</p></section>
+<section class="w" style="background-image:url(f/tebe-d.webp)"><strong>ДО ТЕБЕ</strong><img src="f/s2.webp" alt="Рожевий скутер" loading="lazy" width="480" height="340"><p>Рожевий скутер, 400 грн за чотири години.</p></section>
+<section class="w" style="background-image:url(f/obrii-d.webp)"><strong>ЗА ОБРІЙ</strong><img src="f/s3.webp" alt="Бірюзовий скутер" loading="lazy" width="480" height="340"><p>Бірюзовий скутер, 3200 грн за тиждень.</p></section>
+
+<section id="rules">
+  <h2 class="big">Чотири знаки, і&nbsp;все</h2>
+  <p>Довгого договору не буде. Умови для прикладу, на вашому сайті стоятимуть ваші.</p>
+  <ul class="signs">
+    <li><svg viewBox="0 0 190 250" aria-hidden="true"><path class="post" d="M95 150V250" stroke="#1b1206" stroke-width="9"/><g class="s"><circle cx="95" cy="92" r="88" fill="#d5122b"/><circle cx="95" cy="92" r="64" fill="#fff"/><text x="93" y="122" text-anchor="middle" font-family="Rubik" font-weight="600" font-size="84" letter-spacing="-4" fill="#1b1206">16</text></g></svg><h3>Від 16 років</h3><p>І права категорії А1 або А. Покажете, коли забиратимете ключ.</p></li>
+    <li><svg viewBox="0 0 190 250" aria-hidden="true"><path class="post" d="M95 150V250" stroke="#1b1206" stroke-width="9"/><g class="s"><path d="M95 14 180 164H10Z" fill="#d5122b" stroke="#d5122b" stroke-width="18" stroke-linejoin="round"/><path d="M95 48 152 149H38Z" fill="#fff"/><path d="M95 78V118" stroke="#1b1206" stroke-width="13" stroke-linecap="round"/><circle cx="95" cy="136" r="7.500" fill="#1b1206"/></g></svg><h3>Застава 2000 грн</h3><p>Повертаємо тієї ж хвилини, як скутер став на місце.</p></li>
+    <li><svg viewBox="0 0 190 250" aria-hidden="true"><path class="post" d="M95 150V250" stroke="#1b1206" stroke-width="9"/><g class="s"><rect x="11" y="8" width="168" height="168" rx="16" fill="#1a4fd0"/><rect x="19" y="16" width="152" height="152" rx="10" fill="none" stroke="#fff" stroke-width="5"/><path d="M72 142V44h30a28 28 0 0 1 0 57H72" fill="none" stroke="#fff" stroke-width="19"/></g></svg><h3>Тут буде ваша адреса</h3><p>І години, коли ви відчинені, з кнопкою «Прокласти маршрут».</p></li>
+    <li><svg viewBox="0 0 190 250" aria-hidden="true"><path class="post" d="M95 150V250" stroke="#1b1206" stroke-width="9"/><g class="s"><circle cx="95" cy="92" r="86" fill="#fff" stroke="#1b1206" stroke-width="4"/><path d="M29 135 139 25M37 144 148 33M46 152 156 42M55 159 163 51M65 165 169 61" stroke="#1b1206" stroke-width="5"/></g></svg><h3>Кілометри не рахуємо</h3><p>Платите за час. Скільки накрутите, стільки й ваше.</p></li>
+  </ul>
+  <div class="kerb"><img id="rider" src="f/s0.webp" alt="" width="480" height="340"></div>
+</section>
+<section id="parad" aria-label="Обрати колір"></section>
+</main>
+<footer>
+  <p>Концепт <a href="https://arvisstudio.github.io/">Arvis</a>. Ціни й умови для прикладу, замовлення тут не приймають.</p>
+  <p>Картинки й скутер створені нейромережами Z-Image і TRELLIS.2. Відео дороги: <a href="https://www.pexels.com/video/41680497/">Pexels</a>.</p>
+</footer>
+<dialog id="dlg" aria-labelledby="bh"><form class="bt" method="dialog" id="bt">
+  <button class="x" value="no" aria-label="Закрити" formnovalidate><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button>
+  <h2 class="big" id="bh">Гранатовий</h2>
+  <fieldset><legend>Коли забираєте</legend><div class="days" id="days"></div></fieldset>
+  <label style="display:block;margin-top:12px"><span class="lb">О котрій</span><select id="hr"></select></label>
+  <dl id="sum"></dl>
+  <div id="fin" aria-live="polite"><button type="button" class="go" id="send">Забронювати</button></div>
+</form></dialog>
+<script type="module">
+import * as T from "three";
+const $ = i => document.getElementById(i), H = document.documentElement;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+/* m: [частка висоти, де закінчується стіна (комп'ютер, телефон)], paint: фарба скутера, wc: фарба слова на стіні */
+const W = [
+  { k: "voda", w: ["ДО", "ВОДИ"], n: "Гранатовий", h: "Рушник під сидіння, і поїхали", p: "Гранатовий скутер не боїться ні піску, ні мокрих ніг.", fl: [.665, .592], paint: "#a3082a", wc: "#a3082a", lum: .74, ink: "#52000f", deep: "#07424c", on: "#fff", flat: "#79d3da", hz: .42 },
+  { k: "kava", w: ["НА", "КАВУ"], n: "Лимонний", h: "Паркується біля столика", p: "Лимонний займає місця, як стілець, тож шукати стоянку не доведеться.", fl: [.86, .842], paint: "#ffc814", wc: "#ffd75a", lum: .34, ink: "#fff", deep: "#0a1f73", on: "#1d1400", flat: "#1c57de", hz: .42 },
+  { k: "tebe", w: ["ДО", "ТЕБЕ"], n: "Рожевий", h: "Другий шолом під сидінням", p: "Здогадайтеся, для кого. Рожевий сам знає дорогу до того балкона.", fl: [.822, .808], paint: "#f58fa6", wc: "#ffc2cc", lum: .36, ink: "#fff", deep: "#04402b", on: "#33000d", flat: "#1c8a5d", hz: .42 },
+  { k: "obrii", w: ["ЗА", "ОБРІЙ"], n: "Бірюзовий", h: "Повний бак і жодного плану", p: "Бірюзового видно здалеку, навіть коли сонце сідає просто в очі.", fl: [.9, .815], paint: "#12b5b0", wc: "#8fe9dd", lum: .56, ink: "#fff", deep: "#4a1204", on: "#00211f", flat: "#ee7a26", hz: .2 }
+];
+const LEN = [
+  { t: "2 год", d: "за дві години", p: 250, n: "якраз на каву", h: 2 }, { t: "4 год", d: "за чотири години", p: 400, n: "до озера й назад", h: 4 },
+  { t: "день", d: "за день", p: 650, n: "і ще завернути", h: 10 }, { t: "2 дні", d: "за два дні", p: 1150, n: "з ночівлею", h: 48 },
+  { t: "3 дні", d: "за три дні", p: 1590, n: "довгі вихідні", h: 72 }, { t: "7 днів", d: "за тиждень", p: 3200, n: "майже ваш", h: 168 }
+];
+const uah = n => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " грн";
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => (x = cl(x)) * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
+
+/* ---------- Вибір: колір, час, бирка, бронювання ---------- */
+let cur = 0, len = 2, kick = 0;
+const stage = $("stage"), tag = $("tag"), lane = $("lane");
+$("stops").innerHTML = LEN.map((l, i) => `<li style="--k:${i}">${l.t}</li>`).join("");
+$("park").innerHTML = W.map((w, i) => `<button type="button" aria-label="${w.n}, ${w.w.join(" ").toLowerCase()}" aria-pressed="${!i}"><img src="f/s${i}.webp" alt="" width="480" height="340"></button>`).join("");
+$("parad").innerHTML = W.map((w, i) => `<button type="button" style="--w:${w.flat};--t:${i ? "#fff" : w.ink}" aria-label="${w.n} скутер: ${w.w.join(" ").toLowerCase()}"><b class="big">${w.w.join("<br>")}</b><img src="f/a${i}.webp" alt="" loading="lazy" width="420" height="600"></button>`).join("");
+let shown = LEN[2].p, roll = 0;
+function price() {
+  const l = LEN[len], from = shown, t0 = performance.now();
+  $("t1").textContent = l.d; tag.classList.toggle("four", l.p > 999); $("t3").textContent = l.n; $("len").setAttribute("aria-valuetext", l.d + ", " + uah(l.p));
+  [...$("stops").children].forEach((e, i) => e.classList.toggle("on", i == len));
+  cancelAnimationFrame(roll);
+  (function f(now) { const k = calm.matches ? 1 : sm((now - t0) / 420); shown = k < 1 ? Math.round(mix(from, l.p, k) / 10) * 10 : l.p; $("t2").firstChild.data = uah(shown).slice(0, -4); if (k < 1) roll = requestAnimationFrame(f); })(t0);
+  lane.style.setProperty("--tx", (lane.clientWidth - 2 * parseFloat(getComputedStyle($("mini")).left)) * len / 5 + "px");
+}
+$("len").addEventListener("input", e => { const d = e.target.value - len; len = +e.target.value; kick += d * 2.2; hop = 1; price(); wake(); });
+for (const [a, b] of [["pointerdown", 1], ["pointerup", 0], ["pointercancel", 0]]) $("len").addEventListener(a, () => lane.classList.toggle("drag", !!b));
+function setWorld(i) {
+  if (i == cur) return; cur = i; const w = W[i];
+  $("nm").textContent = w.h; $("tx").textContent = w.p; $("mini").src = $("rider").src = `f/s${i}.webp`;
+  [...$("park").children].forEach((b, k) => b.setAttribute("aria-pressed", k == i));
+  skin();
+}
+function skin() { const w = W[cur], s = stage.style; s.setProperty("--ink", w.ink); s.setProperty("--paint", w.paint); s.setProperty("--on", w.on); s.setProperty("--hole", w.deep); }
+const unit = () => stage.clientHeight;
+function goTo(i) { scrollTo({ top: $("road").offsetTop + i * unit(), behavior: calm.matches ? "auto" : "smooth" }); }
+[...$("park").children].forEach((b, i) => b.onclick = () => goTo(i));
+[...$("parad").children].forEach((b, i) => b.onclick = () => goTo(i));
+
+const dlg = $("dlg"), WD = ["нд", "пн", "вт", "ср", "чт", "пт", "сб"], MO = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+const dayN = n => { const d = new Date(day0); d.setDate(d.getDate() + n); return d; };
+$("days").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => { const d = dayN(n); return `<label><input type="radio" name="d" value="${n}"${n < 2 ? " checked" : ""} aria-label="${d.getDate()} ${MO[d.getMonth()]}"><span>${WD[d.getDay()]}</span><b>${d.getDate()}</b></label>`; }).join("");
+$("hr").innerHTML = [9, 10, 11, 12, 13, 14, 15, 16].map(h => `<option value="${h}"${h == 10 ? " selected" : ""}>${h}:00</option>`).join("");
+function sum() {
+  const l = LEN[len], a = dayN(+$("bt").elements.d.value); a.setHours(+$("hr").value);
+  const b = new Date(a); if (l.h == 10) b.setHours(20); else if (l.h > 24) b.setDate(b.getDate() + l.h / 24); else b.setHours(b.getHours() + l.h);
+  $("bh").textContent = W[cur].n;
+  $("sum").innerHTML = `<dt>Повернути</dt><dd>${WD[b.getDay()]}, ${b.getDate()} ${MO[b.getMonth()]}, ${b.getHours()}:00</dd><dt>Два шоломи</dt><dd>у ціні</dd><dt>Застава</dt><dd>2000 грн, повернемо</dd><dt class="all">Разом</dt><dd class="all">${uah(l.p)}</dd>`;
+}
+const book = () => { sum(); $("send").hidden = false; const d = $("fin").querySelector(".done"); if (d) d.remove(); dlg.style.setProperty("--paint", W[cur].paint); dlg.style.setProperty("--on", W[cur].on); dlg.showModal(); };
+$("go").onclick = tag.onclick = book;
+$("bt").addEventListener("change", sum);
+dlg.addEventListener("click", e => { if (e.target == dlg) dlg.close(); });
+$("send").onclick = () => { $("send").hidden = true; $("fin").insertAdjacentHTML("beforeend", '<p class="done" tabindex="-1">Це концепт: на справжньому сайті заявка прийде в Telegram.</p>'); $("fin").querySelector(".done").focus(); };
+
+/* ---------- Мотор: звук із коду ---------- */
+let ac, gasT = 0;
+function engine() {
+  ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+  const t = ac.currentTime, out = ac.createGain(), lp = ac.createBiquadFilter(), sh = ac.createWaveShaper(), o = ac.createOscillator(), o2 = ac.createOscillator();
+  sh.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh((i / 128 - 1) * 5) * (i > 128 ? 1 : .45));
+  o.type = "sawtooth"; o2.type = "triangle"; lp.type = "lowpass"; lp.Q.value = 3;
+  for (const [f, k] of [[o, 1], [o2, 2.02]]) { f.frequency.setValueAtTime(24 * k, t); f.frequency.linearRampToValueAtTime(30 * k, t + .35); f.frequency.exponentialRampToValueAtTime(92 * k, t + 1.1); f.frequency.exponentialRampToValueAtTime(58 * k, t + 1.5); f.frequency.exponentialRampToValueAtTime(110 * k, t + 2.1); f.frequency.exponentialRampToValueAtTime(23 * k, t + 3.2); }
+  lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(1500, t + 1.1); lp.frequency.linearRampToValueAtTime(700, t + 1.5); lp.frequency.linearRampToValueAtTime(1900, t + 2.1); lp.frequency.linearRampToValueAtTime(300, t + 3.2);
+  out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(.3, t + .05); out.gain.setValueAtTime(.3, t + 2.6); out.gain.linearRampToValueAtTime(0, t + 3.4);
+  o.connect(sh); o2.connect(sh); sh.connect(lp).connect(out).connect(ac.destination); o.start(); o2.start(); o.stop(t + 3.5); o2.stop(t + 3.5);
+}
+$("gas").onclick = () => { if (gasT > 0) return; try { engine(); } catch { } gasT = 3.3; $("gas").classList.add("on"); setTimeout(() => $("gas").classList.remove("on"), 3300); wake(); };
+
+/* ---------- Сцена ---------- */
+let wake = () => { }, hop = 0;
+const FN = `uniform vec4 uE; // край: x, нахил, хвиля, час
+float edgeX(float y){ return uE.x + uE.y*y + uE.z*sin(y*.013+uE.w*5.); }`;
+async function scene() {
+  const cv = $("c"), R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" });
+  R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.autoClear = false;
+  const S = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60), D = 2.62;
+  cam.matrixAutoUpdate = true;
+
+  /* Студійне світло: довгі софтбокси, їх видно у відблисках на фарбі */
+  {
+    const e = new T.Scene(), box = (c, i, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
+    e.background = new T.Color(.42, .42, .43);
+    box("#fff", 9, 0, 6, .5, 3.2, 7); box("#fff", 6, -6, 2.4, 2, 1.2, 6); box("#fff", 4.5, 6, 2, -1, 1, 6); box("#fff", 3.2, 1.5, 2.2, 7, 7, 1); box("#fff", 2, 0, 3, -7, 6, 1.4); box("#222", 1, 0, -5, 0, 14, 14);
+    const pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(e, .012).texture; pm.dispose();
+  }
+  S.environmentIntensity = .95;
+  const sun = new T.DirectionalLight("#fff6e6", 2.1); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.normalBias = .006; sun.shadow.bias = -.0004;
+  Object.assign(sun.shadow.camera, { left: -.85, right: .85, top: .85, bottom: -.85, near: .5, far: 6 }); S.add(sun, sun.target);
+
+  /* Картинки світів і слова */
+  const tl = new T.TextureLoader(), tall = () => innerWidth / innerHeight < .8 || (innerWidth <= 760 && innerHeight > 480);
+  const tries = async (f, n = 3) => { for (let i = 0; ; i++) try { return await f(); } catch (e) { if (i >= n) throw e; await new Promise(r => setTimeout(r, 500 * 2 ** i)); } };
+  const tex = {}, bgTex = i => { const k = W[i].k + (tall() ? "-m" : "-d"); return tex[k] ||= tries(() => tl.loadAsync(`f/${k}.webp`)).then(t => { t.colorSpace = T.NoColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; t.wrapS = T.MirroredRepeatWrapping; t.userData = { fl: W[i].fl[tall() ? 1 : 0], a: t.image.width / t.image.height }; return (tex[k].t = t); }); };
+  const got = i => tex[W[i].k + (tall() ? "-m" : "-d")]?.t;
+  const word = W.map(() => { const c = document.createElement("canvas"), t = new T.CanvasTexture(c); t.colorSpace = T.NoColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; return t; });
+
+  const U = { uE: { value: new T.Vector4(1e5, 0, 0, 0) }, uK: { value: 1 }, uR: { value: new T.Vector2() }, uF: { value: 0 }, uB: { value: new T.Vector2() }, tA: { value: null }, tB: { value: null }, mA: { value: new T.Vector4() }, mB: { value: new T.Vector4() }, wA: { value: null }, wB: { value: null }, cA: { value: new T.Color() }, cB: { value: new T.Color() }, uW: { value: new T.Vector4() }, uS: { value: new T.Vector4(0, 0, 0, 0) }, pA: { value: new T.Color() }, pB: { value: new T.Color() }, gA: { value: new T.Color() }, gB: { value: new T.Color() }, uL: { value: new T.Vector2() }, tR: { value: null }, uWet: { value: 0 } };
+  const bgM = new T.ShaderMaterial({
+    uniforms: U, depthTest: false, depthWrite: false, toneMapped: false, blending: T.NoBlending,
+    vertexShader: "void main(){gl_Position=vec4(position.xy,1.,1.);}",
+    fragmentShader: `precision highp float; ${FN}
+uniform float uK,uF; uniform vec2 uR,uB; uniform sampler2D tA,tB,wA,wB; uniform vec4 mA,mB,uW,uS; uniform vec2 uL; uniform vec3 cA,cB;
+vec3 wall(sampler2D t, sampler2D w, vec4 m, vec3 c, float c4, float bt, vec2 p){
+  float s=max(uR.x*1.06/m.x,uF/m.y); vec2 u; u.x=.5+(p.x-uR.x*.5)/(s*m.x)+m.z;
+  float f=(p.y-uF)/max(1.,bt-uF); u.y=p.y<uF?m.y-(uF-p.y)/s:m.y+f*(1.-m.y);
+  if(m.w>0.&&f>0.){ float k=min(1.,f*2.); u.x+=(sin(p.y*.05+uE.w*1.7)+sin(p.y*.021-uE.w*1.1+p.x*.008))*.0032*k; u.y+=(sin(p.x*.02+uE.w*1.4)+sin(p.x*.011-uE.w))*.004*k; }
+  vec3 a=texture2D(t,vec2(u.x,1.-clamp(u.y,.002,.998))).rgb;
+  vec2 q=(p-uW.xy)/uW.zw; float k=q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.?texture2D(w,vec2(q.x,1.-q.y)).a:0.;
+  float l=dot(a,vec3(.3,.59,.11)); vec3 pt=c*clamp(.5+.5*l/c4,.74,1.16);
+  return mix(a,min(pt,1.),k*.95);
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uR.y*uK-gl_FragCoord.y)/uK; float e=edgeX(p.y), d=p.x-e, w=54.; vec2 q=p;
+  float n=clamp(1.-abs(d)/w,0.,1.), b=n*n*(3.-2.*n); q.x-=sign(d)*b*46.; q.y+=b*10.;
+  vec3 col=d<0.?wall(tA,wA,mA,cA,uL.x,uB.x,q):wall(tB,wB,mB,cB,uL.y,uB.y,q);
+  if(n>0.){ float r=d/w; col+=.34*pow(max(0.,1.-abs(r+.42)*3.6),2.)+.13*pow(max(0.,1.-abs(r-.6)*4.5),2.); col*=1.-.2*smoothstep(.12,0.,abs(r)); }
+  float al=1.;
+  if(uS.w>0.){ float r=distance(p,uS.xy); float in1=smoothstep(uS.z+1.,uS.z-1.,r); vec3 sc=mix(vec3(1.,.95,.78),vec3(1.,.74,.38),smoothstep(-1.,1.,(p.y-uS.y)/uS.z)); float op=smoothstep(.12,.5,uS.w);
+    float gl=exp(-max(0.,r-uS.z)/(60.+uS.z*.35))*smoothstep(0.,.3,uS.w); col=mix(col,vec3(1.,.72,.34),gl*.7); col=mix(col,sc,in1); al=1.-in1*op; float rim=exp(-max(0.,uS.z-r)/(26.+uS.z*.05))*in1*(1.-smoothstep(.8,1.,uS.w)); al=max(al,rim*.9); }
+  gl_FragColor=vec4(col*al,al);
+}` });
+  const bg = new T.Mesh(new T.PlaneGeometry(2, 2), bgM); bg.frustumCulled = false; bg.renderOrder = -9; S.add(bg);
+
+  /* Скутер */
+  const [bin, map, orm] = await Promise.all([
+    tries(async () => { const r = await fetch("f/skuter.bin"); if (!r.ok) throw r.status; return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }),
+    tries(() => tl.loadAsync("f/farba.webp")), tries(() => tl.loadAsync("f/blysk.webp")), bgTex(0), document.fonts.load('italic 900 60px "Rubik"', "ВОДИ").catch(() => { })]);
+  map.colorSpace = T.SRGBColorSpace; for (const t of [map, orm]) { t.flipY = false; t.anisotropy = 4; }
+  const B = new Uint8Array(bin), hl = new DataView(bin).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(B.subarray(4, 4 + hl))), n = J.n, tot = J.g[0] + J.g[1] + J.g[2]; let o = 4 + hl;
+  const col = () => { const a = new Uint16Array(n); let v = 0; for (let i = 0; i < n; i++) { const z = B[o + i] | B[o + n + i] << 8; v += z & 1 ? -(z + 1 >> 1) : z >> 1; a[i] = v; } o += 2 * n; return a; };
+  const C = [col(), col(), col(), col(), col(), col(), col()], P = new Float32Array(n * 3), N = new Float32Array(n * 3), V = new Float32Array(n * 2), I = new Uint32Array(tot);
+  for (let i = 0; i < n; i++) {
+    for (let c = 0; c < 3; c++) P[3 * i + c] = C[c][i] * J.s + J.o[c];
+    V[2 * i] = C[3][i] / 4095; V[2 * i + 1] = C[4][i] / 4095;
+    let x = C[5][i] / 127.5 - 1, y = C[6][i] / 127.5 - 1, z = 1 - Math.abs(x) - Math.abs(y); if (z < 0) { const t = (1 - Math.abs(y)) * (x < 0 ? -1 : 1); y = (1 - Math.abs(x)) * (y < 0 ? -1 : 1); x = t; } const l = Math.hypot(x, y, z); N[3 * i] = x / l; N[3 * i + 1] = y / l; N[3 * i + 2] = z / l;
+  }
+  for (let i = 0, h = 0; i < tot; i++) { const v = h - (B[o + i] | B[o + tot + i] << 8 | B[o + 2 * tot + i] << 16); I[i] = v; if (v == h) h++; }
+  const pa = new T.BufferAttribute(P, 3), na = new T.BufferAttribute(N, 3), ua = new T.BufferAttribute(V, 2);
+  const M = new T.MeshPhysicalMaterial({ map, roughnessMap: orm, metalnessMap: orm, metalness: 1, roughness: 1, clearcoat: 1, clearcoatRoughness: .05 });
+  M.onBeforeCompile = s => {
+    for (const k of ["uE", "uK", "uR", "pA", "pB", "gA", "gB"]) s.uniforms[k] = U[k];
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${FN}\nuniform float uK; uniform vec2 uR; uniform vec3 pA,pB,gA,gB; float pm, sd, ln;`)
+      .replace("#include <map_fragment>", `#include <map_fragment>
+ vec2 px=vec2(gl_FragCoord.x,uR.y*uK-gl_FragCoord.y)/uK; float ed=px.x-edgeX(px.y); sd=step(0.,ed); ln=smoothstep(2.6,1.4,abs(ed));
+ vec3 t0=diffuseColor.rgb; float mg=max(t0.g,t0.b); pm=smoothstep(.45,.75,(t0.r-mg)/max(t0.r,.004))*smoothstep(.004,.03,t0.r);
+ diffuseColor.rgb=mix(t0,mix(pA,pB,sd)*clamp(.62+t0.r*.95,.55,1.12),pm);`)
+      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\n metalnessFactor=mix(metalnessFactor,.12,pm); roughnessFactor=mix(max(roughnessFactor,.16),.34,pm);")
+      .replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\n material.clearcoat*=pm;")
+      .replace("#include <opaque_fragment>", ` vec3 wn=inverseTransformDirection(normal,viewMatrix); vec3 g=mix(gA,gB,sd);
+ outgoingLight*=mix(vec3(1.),g*1.25,.55*smoothstep(.35,-.9,wn.y)); outgoingLight+=g*.05*smoothstep(.2,-1.,wn.y); outgoingLight=mix(outgoingLight,vec3(1.6),ln*.9);
+#include <opaque_fragment>`);
+  };
+  const bike = new T.Group(), body = new T.Group(), wh = []; S.add(bike); bike.add(body);
+  J.g.reduce((a, c, i) => {
+    const g = new T.BufferGeometry(); g.setAttribute("position", pa); g.setAttribute("normal", na); g.setAttribute("uv", ua); g.setIndex(new T.BufferAttribute(I.subarray(a, a + c), 1));
+    const m = new T.Mesh(g, M); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+    if (i) { const [z, y] = J.w[i - 1], p = new T.Group(); p.position.set(0, y, z); m.position.set(0, -y, -z); p.add(m); body.add(p); wh.push(p); } else body.add(m);
+    return a + c;
+  }, 0);
+
+  /* Підлога: тінь, а у воді ще й відображення */
+  const rt = new T.WebGLRenderTarget(4, 4, { samples: 0 }); U.tR.value = rt.texture;
+  const fm = new T.ShadowMaterial({ transparent: true, depthWrite: false }); fm.toneMapped = false;
+  const FU = { uC: { value: new T.Vector3() } };
+  fm.onBeforeCompile = s => {
+    for (const k of ["uE", "uK", "uR", "gA", "gB", "tR", "uWet"]) s.uniforms[k] = U[k]; s.uniforms.uC = FU.uC;
+    s.vertexShader = s.vertexShader.replace("void main() {", "varying vec3 vW; void main() { vW=(modelMatrix*vec4(position,1.)).xyz;");
+    s.fragmentShader = s.fragmentShader.replace("uniform vec3 color;", `uniform vec3 color; ${FN}\nuniform float uK,uWet; uniform vec2 uR; uniform vec3 gA,gB,uC; uniform sampler2D tR; varying vec3 vW;`)
+      .replace("gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );", `
+ vec2 px=vec2(gl_FragCoord.x,uR.y*uK-gl_FragCoord.y)/uK; float sd=step(0.,px.x-edgeX(px.y));
+ vec2 v=vW.xz-uC.xy; float c=cos(uC.z),sn=sin(uC.z); v=vec2(c*v.x-sn*v.y, sn*v.x+c*v.y);
+ vec2 c1=(v-vec2(0.,.345))/vec2(.05,.085), c2=(v+vec2(0.,.325))/vec2(.055,.085); float ao=1.-(1.-.5*exp(-dot(v/vec2(.13,.34),v/vec2(.13,.34))))*(1.-.8*exp(-dot(c1,c1)))*(1.-.8*exp(-dot(c2,c2))), sh=(1.-getShadowMask())*.5; float wet=uWet*(1.-sd);
+ float k=1.-(1.-ao*(1.-.5*wet))*(1.-sh*(1.-.55*wet)); vec3 cc=mix(gA,gB,sd)*.09;
+ if(wet>0.){ vec2 u=gl_FragCoord.xy/(uR*uK); float rr=sin(px.y*.16-uE.w*2.6)+.6*sin(px.y*.07+px.x*.02+uE.w*1.9); u.x+=rr*4.5/uR.x; u.y+=rr*1.6/uR.y; vec4 r=texture2D(tR,u); float a=r.a*wet*.62; cc=mix(cc,r.rgb/max(r.a,.001),a/max(.001,a+k*(1.-a))); k=a+k*(1.-a); }
+ gl_FragColor=vec4(cc,k);`);
+  };
+  const floor = new T.Mesh(new T.PlaneGeometry(9, 60), fm); floor.rotation.x = -Math.PI / 2; floor.position.z = -26; floor.receiveShadow = true; floor.renderOrder = -5; S.add(floor);
+
+  /* Розкладка */
+  let w = 0, h = 0, dpr = 1, q = 1, V0 = {}, slow = 0;
+  function words() {
+    const t = tall(), wd = t ? w * .92 : w * .955, lines = t ? 2 : 1, room = V0.cy - V0.u * .56 - V0.top;
+    W.forEach((a, i) => {
+      const c = word[i].image, x = c.getContext("2d"), L = t ? a.w : [a.w.join(" ")], d = Math.min(2, dpr); let fs = 1000; x.font = `italic 900 ${fs}px Rubik, "Arial Black", sans-serif`;
+      fs = Math.min(...L.map(s => 1000 * wd / (x.measureText(s).width * .985))); if (t) fs = Math.min(1000 * wd / (x.measureText("ВОДИ").width * 1.02), fs * 1.6);
+      fs = Math.min(fs, (V0.cy - V0.top) * (t ? .37 : .45)); const lh = fs * .8, ch = V0.wh = V0.whm = Math.ceil((lines == 2 ? 2 * lh : lh) + fs * .28);
+      if (c.width != Math.round(w * d) || c.height != Math.round(V0.box * d)) { c.width = Math.round(w * d); c.height = Math.round(V0.box * d); word[i].dispose(); }
+      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, V0.box); x.font = `italic 900 ${fs}px Rubik, "Arial Black", sans-serif`; x.textAlign = "center"; x.fillStyle = "#fff"; x.letterSpacing = -.02 * fs + "px";
+      L.forEach((s, k) => { let f = fs, ww = x.measureText(s).width; if (ww > wd) { f = fs * wd / ww; x.font = `italic 900 ${f}px Rubik, "Arial Black", sans-serif`; } x.fillText(s, w / 2, 40 + fs * (t ? .8 : .84) + k * lh); x.font = `italic 900 ${fs}px Rubik, "Arial Black", sans-serif`; });
+      word[i].needsUpdate = true;
+    });
+  }
+  function size() {
+    w = stage.clientWidth; h = stage.clientHeight; if (!w) return; const t = tall(); dpr = Math.min(devicePixelRatio || 1, t ? 2 : 1.75) * q;
+    R.setPixelRatio(dpr); R.setSize(w, h, false); rt.setSize(Math.round(w * dpr / 2), Math.round(h * dpr / 2));
+    const s0 = stage.getBoundingClientRect().top, ui = lane.getBoundingClientRect().top - s0, pan = document.querySelector(".pan").getBoundingClientRect().top - s0, top = document.querySelector(".plate").offsetHeight + (t ? 40 : 44);
+    const cy = ui - (t ? 34 : h * .085), uu = t ? Math.min(w * .94, (cy - top) / .92) : Math.min((cy - top) / .9, w * .46);
+    V0 = { tw: tag.offsetWidth / 2, cy, u: uu, top, ui, pan, F: t ? cy - uu * .13 : cy - uu * .1, box: Math.ceil(cy - top + 40) };
+    U.uK.value = dpr; U.uR.value.set(w, h); U.uF.value = V0.F; U.uW.value.set(0, top - 40, w, V0.box);
+    words(); bgTex(cur).then(wake); W.forEach((_, i) => bgTex(i).then(wake)); price(); wake();
+  }
+
+  /* Дорога: 0–3 світи, 3–4 за обрій, далі відео */
+  const YK = [[0, 40], [.22, 40], [.36, 90], [.66, 90], [.92, 138], [1.1, 138], [1.32, 90], [1.66, 90], [2, 322], [2.14, 322], [2.36, 450], [2.66, 450], [2.94, 512], [3.08, 512], [3.3, 540], [9, 540]];
+  const yaw = p => { for (let i = 1; i < YK.length; i++) if (p <= YK[i][0]) { const [a, x] = YK[i - 1], [b, y] = YK[i]; return mix(x, y, sm((p - a) / (b - a))); } return 540; };
+  let p = -1, goal = 0, spin = 0, uy = 0, vy = 0, drag = null, tm = 0, last = 0, on = true, raf = 0, idle = 0, th = 0, om = 0, ax = -1, ay = 0, axv = 0, ayv = 0, first = true, lazy = false;
+  const read = () => { goal = cl((scrollY - $("road").offsetTop) / unit(), 0, 4.7); };
+  const A = [new T.Vector3(.19, .545, .11), new T.Vector3(-.19, .545, .11)], v3 = new T.Vector3();
+  const vid = $("vid");
+  function frame(now) {
+    raf = 0; if (lazy && now - last < 30) { raf = requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; tm += dt;
+    const p0 = p; p = p < 0 || calm.matches ? goal : Math.abs(goal - p) < .0004 ? goal : p + (goal - p) * (1 - Math.exp(-dt * 9)); const vel = p0 < 0 ? 0 : (p - p0) / dt;
+    const i = Math.min(2, Math.floor(p)), t = p >= 3 ? 1 : cl((p - i - .24) / .54), a = p >= 3 ? 3 : i, b = Math.min(3, a + 1), away = sm((p - 3.1) / .56), ph = tall();
+    let e = t <= 0 || p >= 3 ? 1e5 : mix(w + h * .11 + 60, -h * .11 - 60, sm(t)); if (calm.matches) e = t > .5 ? -1e5 : 1e5;
+    U.uE.value.set(e + h * .1, -.2, cl(Math.abs(vel) * 4, 0, 7), tm % 1000);
+    const A0 = got(a), B0 = got(b) || A0; if (!A0) { bgTex(a).then(wake); if (!U.tA.value) return; } else {
+      U.tA.value = A0; U.tB.value = B0; const sh = (k, l) => cl(p - k, -1, 1) * -.027;
+      U.mA.value.set(A0.userData.a, A0.userData.fl, sh(a), a ? 0 : 1); U.mB.value.set(B0.userData.a, B0.userData.fl, sh(b), 0);
+    }
+    const hx = (c, s) => c.setStyle(s, T.LinearSRGBColorSpace), li = (c, s) => c.set(s);
+    U.wA.value = word[a]; U.wB.value = word[b]; hx(U.cA.value, W[a].wc); hx(U.cB.value, W[b].wc); li(U.pA.value, W[a].paint); li(U.pB.value, W[b].paint); li(U.gA.value, W[a].flat); li(U.gB.value, W[b].flat); U.uWet.value = a ? 0 : 1; U.uL.value.set(W[a].lum, W[b].lum); U.uB.value.set(ph && a < 3 ? V0.ui + 2 : h, ph && b < 3 ? V0.ui + 2 : h);
+    setWorld(p >= 3 ? 3 : t > .5 ? b : a);
+    const es = e > 9e4 ? "200%" : e < -9e4 ? "-20%" : ((e + h * .1 - .2 * V0.ui) / 1.02).toFixed(1) + "px";
+    stage.style.setProperty("--e", es); stage.style.setProperty("--e2", es.endsWith("%") ? es : ((e + h * .1 - .2 * V0.pan) / 1.02).toFixed(1) + "px"); stage.style.setProperty("--deep", W[a].deep); stage.style.setProperty("--deep2", W[b].deep);
+
+    /* Рух: дуга колеса, підскок, тремтіння мотора */
+    if (!drag) { uy += vy * dt; vy *= Math.exp(-dt * 2.4); if (Math.abs(p - Math.round(p)) > .12 || p > 3.05) uy += (Math.round(uy / 360) * 360 - uy) * (1 - Math.exp(-dt * 6)); }
+    hop *= Math.exp(-dt * 7); if (hop < .003) hop = 0; gasT = Math.max(0, gasT - dt); const rev = gasT > 0 ? sm(gasT / .5) * sm((3.3 - gasT) / .4) : 0;
+    const ride = t > 0 && t < 1 ? Math.sin(Math.PI * t) : 0, go = calm.matches ? 0 : 1; spin += vel * dt * 26;
+    bike.rotation.y = (yaw(p) + uy) * Math.PI / 180; bike.position.set(ride * .1 * Math.cos(Math.PI * t), 0, -away * away * 26);
+    const pit = go * (.12 * Math.sin(Math.PI * cl(t * 1.7)) * (t < .6 ? 1 : 0) + rev * .035 * (1 + Math.sin(tm * 3)) + hop * .05 * Math.sin(tm * 26)); body.rotation.x = -pit; body.position.set(0, .3313 * 0 + go * (Math.abs(Math.sin(tm * 21)) * .004 * ride + rev * .003 * Math.sin(tm * 95)), 0);
+    body.position.z = -.3313 * (1 - Math.cos(pit)); body.position.y += .3313 * Math.sin(-pit) * -1 * 1; body.rotation.z = go * rev * .006 * Math.sin(tm * 88);
+    wh[0].rotation.x = spin; wh[1].rotation.x = spin + tm * rev * 9;
+
+    /* Камера: горизонт і точка опори задані в пікселях */
+    const H0 = mix(p > 2 ? mix(.42, W[3].hz, sm((p - 2.2) / .6)) : .42, .2, 0) * (ph ? .92 : 1), f = V0.u * D, hz = V0.cy - f * H0 / D;
+    cam.position.set(0, H0, D); cam.updateMatrixWorld(); const m = cam.projectionMatrix.elements; m.fill(0); m[0] = 2 * f / w; m[5] = 2 * f / h; m[8] = 0; m[9] = -(1 - 2 * hz / h); m[10] = -60.1 / 59.9; m[11] = -1; m[14] = -2 * 60 * .1 / 59.9; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    sun.position.set(bike.position.x - 1.5, 2.7, bike.position.z + 1.25); sun.target.position.set(bike.position.x, .2, bike.position.z); FU.uC.value.set(bike.position.x, bike.position.z, bike.rotation.y);
+
+    /* Сонце росте й відкриває відео */
+    const g = cl((p - 3.42) / .5);
+    if (p > 3) { const k = got(3), s = Math.max(w * 1.06 / k.userData.a, V0.F / k.userData.fl), sy = ph ? .5895 : .52, sx = ph ? .4905 : .5, x0 = w / 2 + (sx - .5 - U.mA.value.z) * s * k.userData.a, y0 = V0.F - (k.userData.fl - sy) * s, r0 = s * (ph ? .0855 : .117); U.uS.value.set(mix(x0, w / 2, sm(g)), mix(y0, h * .36, sm(g)), r0 * .98 + (Math.hypot(w, h) * .82) * g * g * g, g); }
+    else U.uS.value.w = 0;
+    stage.classList.toggle("bye", p > 3.12); stage.classList.toggle("there", p > 3.96);
+    const need = g > .05; if (need != (vid.style.visibility == "visible")) { vid.style.visibility = need ? "visible" : "hidden"; if (need) { if (!vid.src) vid.src = ph ? "v/doroha-m.mp4" : "v/doroha.mp4"; vid.play().catch(() => { }); } else vid.pause(); }
+
+    if (p < 3.99) {
+      if (U.uWet.value && e > -1e4) { U.uK.value = dpr / 2; bg.visible = floor.visible = false; bike.scale.y = -1; const kx = U.uE.value.x; U.uE.value.x = 1e5; R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(); R.render(S, cam); R.setRenderTarget(null); U.uE.value.x = kx; bike.scale.y = 1; bg.visible = floor.visible = true; U.uK.value = dpr; }
+      R.shadowMap.needsUpdate = !lazy; bike.visible = g < .4; R.clear(); R.render(S, cam); cv.style.visibility = "";
+    } else cv.style.visibility = "hidden";
+
+    /* Бирка гойдається, як справжня */
+    const sc = A.map(k => { bike.updateMatrixWorld(); v3.copy(k); body.localToWorld(v3); v3.project(cam); return [(v3.x + 1) * w / 2, (1 - v3.y) * h / 2]; }), gk = sm(.5 + (sc[0][0] - sc[1][0]) / (V0.u * .26)), g1 = [mix(sc[1][0], sc[0][0], gk), mix(sc[1][1], sc[0][1], gk)], tk = cl(V0.u / (ph ? 330 : 600), ph ? .86 : .82, 1.5), tw = V0.tw * tk, X = Math.min(g1[0], w - tw - 14), Y = g1[1] + 2;
+    if (ax < 0) { ax = X; ay = Y; } const ka = 1 - Math.exp(-dt * 45), nx = ax + (X - ax) * ka, ny = ay + (Y - ay) * ka, na = (nx - ax) / dt; const acc = (na - axv) / dt; axv = na; ax = nx; ay = ny;
+    om += (-Math.sin(th - (ph ? .16 : .2)) * 34 - cl(acc, -9e3, 9e3) * .0026 * Math.cos(th) + kick * 9 + rev * 60 * Math.sin(tm * 40)) * dt; if (kick) kick = 0; om *= Math.exp(-dt * 2.4); th = cl(th + om * dt, -1.1, 1.1); if (calm.matches) { th = ph ? .16 : .2; om = 0; }
+    tag.style.transform = `translate(${ax.toFixed(1)}px,${(ay + (ph ? 40 : 46)).toFixed(1)}px) rotate(${(-th).toFixed(4)}rad) scale(${tk.toFixed(3)})`; const hid = p > 3.12 || (ride > .3 && !calm.matches); if (hid != tag.hid) { tag.hid = hid; tag.classList.toggle("on", !hid); if (!hid) { om = -2; th = .9; } }
+    if (first) { first = false; cv.style.opacity = 1; stage.classList.add("live"); }
+
+    /* Не гріти телефон, коли нічого не рухається */
+    slow = !lazy && dt > .028 ? slow + 1 : Math.max(0, slow - .5); if (slow > 40 && q > .6) { q -= .2; slow = -30; size(); }
+    const move = Math.abs(goal - p) > 0 || Math.abs(vy) > .5 || drag || hop || gasT > 0 || Math.abs(th - (ph ? .16 : .2)) + Math.abs(om) * .2 > .012 || Math.abs(X - ax) > .3 || (Math.abs(uy % 360) > .2 && (Math.abs(p - Math.round(p)) > .12 || p > 3.05)), busy = move || (a == 0 && e > -1e4 && !calm.matches); lazy = busy && !move;
+    idle = busy ? 0 : idle + 1; if (on && idle < 6) raf = requestAnimationFrame(frame);
+  }
+  wake = () => { idle = 0; lazy = false; if (!raf && on) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  addEventListener("scroll", () => { read(); wake(); }, { passive: true });
+  new ResizeObserver(() => { size(); read(); }).observe(stage); new ResizeObserver(() => size()).observe($("ui"));
+  new IntersectionObserver(x => { on = x[0].isIntersecting; if (on) wake(); else vid.pause(); }).observe(stage);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+  cv.addEventListener("pointerdown", e => { if (p > 3.1) return; drag = { x: e.clientX, t: e.timeStamp }; vy = 0; try { cv.setPointerCapture(e.pointerId); } catch { } wake(); });
+  cv.addEventListener("pointermove", e => { if (!drag) return; const d = (e.clientX - drag.x) * .55; uy += d; vy = mix(vy, d * 1000 / Math.max(8, e.timeStamp - drag.t), .5); drag = { x: e.clientX, t: e.timeStamp }; wake(); });
+  for (const k of ["pointerup", "pointercancel"]) cv.addEventListener(k, () => { drag = null; wake(); });
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); H.classList.add("flat"); });
+  read(); size(); if (W[3]) W.forEach((_, i) => bgTex(i));
+  if (location.hash == "#dev") window.dev = { T, R, S, cam, bike, body, U, bg, floor, sun, W, FU, set: x => { p = goal = x; wake(); }, info: () => ({ p, w, h, dpr, q, V0, tri: R.info.render.triangles }) };
+}
+const plate = document.querySelector(".plate"); new ResizeObserver(() => H.style.setProperty("--pl", plate.offsetHeight + "px")).observe(plate);
+skin(); price();
+/* Скутерик унизу їде разом із прокруткою */
+const rules = $("rules"), rider = $("rider");
+const ride = () => { const r = rules.getBoundingClientRect(), k = cl((innerHeight - r.bottom + 220) / (innerHeight * .9 + 220)); rider.style.transform = `translateX(${mix(-1.1 * rider.clientWidth, innerWidth * 1.02, k).toFixed(1)}px)`; };
+addEventListener("scroll", ride, { passive: true }); addEventListener("resize", () => { ride(); price(); }); ride();
+if (H.classList.contains("js")) scene().catch(e => { console.error(e); H.classList.add("flat"); });
+</script>
+</body>
+</html>
