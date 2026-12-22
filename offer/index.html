@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F4F0E6">
+<title>Пропозиція від Arvis</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../brand/arvis.css">
+<style>
+/* Кошторис для клієнта. Дані лежать поруч зашифровані (d/<id>.txt), ключ є лише в посиланні після «#» і на сервер не йде. */
+.o-wrap{max-width:680px;margin:0 auto;padding:0 18px 56px}
+.o-head{padding:22px 0 26px}
+.o-head h1{font-size:clamp(27px,7.4vw,46px);overflow-wrap:anywhere;text-wrap:balance}
+.o-head p{margin:12px 0 0;color:var(--a-muted)}
+.o-item{padding:18px var(--a-pad);border-bottom:1px solid var(--a-line)}
+.o-line{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.o-line h2{font:700 19px/1.3 var(--a-sans);letter-spacing:0;overflow-wrap:anywhere}
+.o-line b{font:700 18px/1.3 var(--a-mono);white-space:nowrap}
+.o-q{font-size:15px;color:var(--a-muted);margin-top:2px}
+.o-item ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.o-item li{position:relative;padding-left:26px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.o-item li::before{content:"";position:absolute;left:3px;top:3px;width:6px;height:11px;border:solid var(--a-teal-d);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.o-total{background:var(--a-sun);border-top:var(--a-border);margin-top:-1px;padding:18px var(--a-pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.o-total b{font:800 clamp(26px,8vw,40px)/1.1 var(--a-head);letter-spacing:-.02em;white-space:nowrap}
+.o-block{margin-top:34px}
+.o-block h2{font-size:21px;margin-bottom:14px}
+/* оплата: дві рівні половини, між ними вся робота */
+.o-pay{display:grid;grid-template-columns:1fr 1fr;border:var(--a-border);background:var(--a-sheet)}
+.o-pay div{padding:14px;min-width:0}
+.o-pay div:first-child{background:var(--a-teal);border-right:var(--a-border)}
+.o-pay b{display:block;font:700 clamp(17px,5vw,22px)/1.2 var(--a-mono)}
+.o-pay span{display:block;font-size:15px;line-height:1.35;margin-top:4px}
+.o-steps{margin:16px 0 0;padding:0;list-style:none;border-left:2px solid var(--a-ink)}
+.o-steps li{position:relative;padding:0 0 14px 20px;line-height:1.4}
+.o-steps li:last-child{padding-bottom:0}
+.o-steps li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--a-paper);border:var(--a-border)}
+.o-steps li.pay::before{background:var(--a-teal)}
+.o-notes{margin-top:18px;font-size:15px;color:var(--a-muted)}
+.o-notes p{margin:0 0 4px}
+.o-go{margin-top:34px;display:grid;gap:14px}
+.o-go .a-btn{min-height:58px;font-size:19px}
+.o-go p{margin:0;font-size:15px;color:var(--a-muted)}
+.o-msg{padding:26px var(--a-pad)}
+.o-msg h1{font-size:24px;margin-bottom:10px}
+@media (max-width:360px){.o-line{flex-direction:column;gap:2px}}
+@media print{.o-go{display:none}.a-card{box-shadow:none}}
+</style>
+</head>
+<body class="a">
+<div class="o-wrap">
+  <header class="a-top">
+    <a class="a-logo" href="https://arvisstudio.github.io/" aria-label="Arvis">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 98 L44 22 L74 98" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="10"/><rect x="88" y="72" width="18" height="26" fill="#FF5A3C"/></svg>arvis</a>
+  </header>
+  <main id="m" aria-live="polite"><noscript>Щоб побачити пропозицію, увімкніть JavaScript у браузері.</noscript></main>
+</div>
+<script>
+const T={
+ uk:{title:"Пропозиція для",term:"Термін",total:"Разом",pay:"Оплата двома частинами",first:"перед початком роботи",second:"коли все готово і ви перевірили",
+  steps:["Перша половина оплати","Показуємо дизайн, ви кажете, що змінити. Дві правки безкоштовно","Робимо й перевіряємо","Ви дивитеся готове, потім друга половина оплати","Місяць підтримки безкоштовно: щось зламалось — полагодимо"],
+  go:"Погоджуюсь",goNote:"Відкриється наш бот у Telegram і ще раз перепитає. Це не оплата.",noTg:"Немає Telegram або є питання? Напишіть нам там, де ми вже спілкуємось.",
+  lost:"Пропозицію не знайдено",lostNote:"Можливо, ми надіслали вам новішу або посилання скопіювалось не повністю. Напишіть нам там, де ми спілкуємось, і ми надішлемо його ще раз.",
+  net:"Немає зв'язку",netNote:"Перевірте інтернет і оновіть сторінку."},
+ en:{title:"Offer for",term:"Timing",total:"Total",pay:"Payment in two parts",first:"before we start",second:"when it is ready and you have checked it",
+  steps:["First half of the payment","We show you the design, you tell us what to change. Two rounds of changes are free","We build and test it","You check the result, then pay the second half","One month of free support: if something breaks, we fix it"],
+  go:"I agree",goNote:"This opens our Telegram bot, which asks you to confirm. It is not a payment.",noTg:"No Telegram, or a question? Write to us where we are already talking.",
+  lost:"Offer not found",lostNote:"We may have sent you a newer one, or the link was copied only in part. Write to us and we will send it again.",
+  net:"No connection",netNote:"Check your internet and reload the page."},
+ pl:{title:"Oferta dla",term:"Termin",total:"Razem",pay:"Płatność w dwóch częściach",first:"przed rozpoczęciem pracy",second:"gdy wszystko gotowe i sprawdzone",
+  steps:["Pierwsza połowa płatności","Pokazujemy projekt, Państwo mówią, co zmienić. Dwie poprawki gratis","Wykonujemy i sprawdzamy","Państwo sprawdzają gotową pracę, potem druga połowa płatności","Miesiąc wsparcia gratis: jeśli coś się zepsuje, naprawimy"],
+  go:"Akceptuję",goNote:"Otworzy się nasz bot w Telegramie i poprosi o potwierdzenie. To nie jest płatność.",noTg:"Brak Telegrama albo pytanie? Proszę napisać tam, gdzie już rozmawiamy.",
+  lost:"Nie znaleziono oferty",lostNote:"Być może wysłaliśmy nowszą albo link skopiował się nie w całości. Proszę napisać, wyślemy ponownie.",
+  net:"Brak połączenia",netNote:"Proszę sprawdzić internet i odświeżyć stronę."}};
+const m=document.getElementById("m");
+const el=(tag,cls,text,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;e.append(...kids);return e};
+const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+async function mac(key,data){const k=await crypto.subtle.importKey("raw",key,{name:"HMAC",hash:"SHA-256"},false,["sign"]);return new Uint8Array(await crypto.subtle.sign("HMAC",k,data))}
+async function open(key64,box){
+  const k=bytes(key64.replace(/-/g,"+").replace(/_/g,"/")+"=="),enc=new TextEncoder(),all=bytes(box.trim());
+  const k1=await mac(k,enc.encode("enc")),k2=await mac(k,enc.encode("mac")),tag=all.slice(0,32),c=all.slice(32),want=await mac(k2,c);
+  if(!tag.every((x,i)=>x===want[i]))throw Error("key");
+  for(let n=0;n*32<c.length;n++){const at=new Uint8Array(4);new DataView(at.buffer).setUint32(0,n);const pad=await mac(k1,at);for(let i=n*32;i<Math.min(c.length,n*32+32);i++)c[i]^=pad[i%32]}
+  return JSON.parse(new TextDecoder().decode(c));
+}
+function say(h,p){m.replaceChildren(el("div","a-card o-msg","",el("h1","",h),el("p","",p)))}
+function show(d){
+  const t=T[d.lang]||T.uk,name=({en:["“","”"],pl:["„","”"]}[d.lang]||["«","»"]).join(d.client);document.documentElement.lang=T[d.lang]?d.lang:"uk";document.title=t.title+" "+name;
+  const items=d.items.map(i=>{const b=el("section","o-item","",el("div","o-line","",el("h2","",i.t),el("b","",i.p)));
+    if(i.q)b.append(el("div","o-q",i.q));if(i.i.length)b.append(el("ul","","",...i.i.map(x=>el("li","",x))));return b});
+  const go=el("a","a-btn wide",t.go);if(/^https:\/\/t\.me\/arvisstudio_bot\?start=ok-[0-9a-f]{8}-[0-9a-f]{12}$/.test(d.ok))go.href=d.ok;
+  m.replaceChildren(
+    el("div","o-head","",el("h1","",t.title+" "+name),el("p","",t.term+": "+d.term)),
+    el("div","a-card","",...items,el("div","o-total","",el("span","",t.total),el("b","",d.total))),
+    el("section","o-block","",el("h2","",t.pay),
+      el("div","o-pay","",el("div","","",el("b","",d.first),el("span","",t.first)),el("div","","",el("b","",d.second),el("span","",t.second))),
+      el("ol","o-steps","",...t.steps.map((s,i)=>el("li",i===0||i===3?"pay":"",s))),
+      el("div","o-notes","",...d.notes.map(n=>el("p","",n)))),
+    el("div","o-go","",go,el("p","",t.goNote),el("p","",t.noTg)));
+}
+async function start(){
+  const g=/^#([0-9a-f]{8})\.([\w-]{22})$/.exec(location.hash),t=T[(navigator.language||"uk").slice(0,2)]||T.uk;
+  if(!g)return say(t.lost,t.lostNote);
+  let r;try{r=await fetch("d/"+g[1]+".txt",{cache:"no-cache"})}catch(e){return say(t.net,t.netNote)}
+  if(!r.ok)return say(t.lost,t.lostNote);
+  try{show(await open(g[2],await r.text()))}catch(e){say(t.lost,t.lostNote)}
+}
+addEventListener("hashchange",start);start();
+</script>
+</body>
+</html>
