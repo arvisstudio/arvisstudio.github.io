@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оберемок — букети, які кажуть за вас</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: оберіть, що хочете сказати, і рука простягне потрібний букет.">
+<meta property="og:title" content="Оберемок — букети, які кажуть за вас">
+<meta property="og:description" content="Концепт-сайт від Arvis: оберіть слово або складіть букет по одній квітці.">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/oberemok-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8fc4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@900&family=Geologica:wght@400;700&family=PT+Mono&display=swap">
+<style>
+:root { --bg: #ff8fc4; --ink: #38000f; --pad: clamp(18px, 3.4vw, 56px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); --b: env(safe-area-inset-bottom, 0px); --pl: 38px; }
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; font: 400 17px/1.45 "Geologica", system-ui, sans-serif; color: var(--ink); }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.plate { position: fixed; inset: 0 0 auto; z-index: 9; padding: 8px calc(16px + var(--r)) 8px calc(16px + var(--l)); background: #17070c; color: #fff; font-size: 16px; line-height: 1.35; text-align: center; }
+.plate a { font-weight: 700; color: #ffd23f; white-space: nowrap; }
+
+#road { position: relative; height: 580vh; }
+#stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: var(--bg); color: var(--ink); transition: color .3s; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.brand { position: absolute; left: calc(var(--pad) + var(--l)); top: calc(var(--pl) + 16px); margin: 0; font: 900 34px/1 "Alumni Sans", "Arial Narrow", sans-serif; letter-spacing: .01em; }
+
+.say { position: absolute; left: calc(var(--pad) + var(--l)); bottom: calc(clamp(20px, 4.4vh, 44px) + var(--b)); width: min(27vw, 360px); }
+.say h2 { margin: 0 0 6px; font-size: 25px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+.say p { margin: 0; text-wrap: pretty; }
+.sum { display: flex; align-items: center; gap: 14px; margin: 16px 0 14px; }
+.step { display: flex; align-items: center; border: 2px solid currentColor; border-radius: 28px; }
+.step button { width: 46px; height: 46px; padding: 0 0 3px; border: 0; background: none; font-size: 27px; line-height: 1; cursor: pointer; border-radius: 50%; }
+.step button:disabled { opacity: .35; cursor: default; }
+.step output { min-width: 2.1ch; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.price { font-size: 25px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.go { min-height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 19px; cursor: pointer; transition: background-color .3s, color .3s; }
+.go:active, .tear:active { transform: translateY(2px); }
+
+.pick { position: absolute; right: calc(var(--pad) + var(--r)); bottom: calc(clamp(20px, 4.4vh, 44px) + var(--b)); margin: 0; padding: 0; border: 0; display: grid; justify-items: end; }
+.pick legend { float: left; margin-bottom: 6px; padding: 0; }
+.pick button { min-height: 48px; padding: 0; border: 0; background: none; font: 900 46px/1 "Alumni Sans", "Arial Narrow", sans-serif; text-transform: uppercase; cursor: pointer; opacity: .6; transition: opacity .2s, transform .25s cubic-bezier(.2, .7, .1, 1); transform-origin: right center; }
+.pick button:hover { opacity: .85; }
+.pick button[aria-pressed="true"] { opacity: 1; transform: scale(1.18); }
+
+/* Свій букет */
+.own { position: absolute; left: calc(var(--pad) + var(--l)); bottom: calc(clamp(20px, 4.4vh, 44px) + var(--b)); width: min(29vw, 380px); margin: 0; }
+.own h2 { margin: 0 0 6px; font-size: 25px; line-height: 1.15; font-weight: 700; }
+.own p { margin: 0 0 14px; text-wrap: pretty; }
+.own label span { display: block; margin-bottom: 4px; }
+.own input { width: 100%; height: 56px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: #fffdf8; color: #1b1b1b; font: 900 38px/1 "Alumni Sans", "Arial Narrow", sans-serif; text-transform: uppercase; }
+.own .do { display: grid; gap: 8px; }
+.own .sum .step { border-width: 0; gap: 8px; }
+.own .step button { flex: none; border: 2px solid currentColor; }
+.own .step output { min-width: 0; }
+.keep { min-height: 52px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 28px; background: none; font-weight: 700; font-size: 17px; cursor: pointer; }
+.keep:active { transform: translateY(2px); }
+.sm { display: none; }
+.shelf { position: absolute; left: 61vw; right: calc(var(--pad) + var(--r)); bottom: calc(clamp(20px, 4.4vh, 44px) + var(--b)); height: min(36vh, 16.5vw + 50px); display: grid; grid-template-columns: repeat(6, 1fr); }
+.shelf button { position: relative; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; font-size: 16px; line-height: 1.25; }
+.shelf i { position: absolute; inset: -40px 0 50px; clip-path: inset(0 -70px); border-bottom: 3px solid currentColor; }
+.shelf img { position: absolute; top: 40px; left: 50%; width: var(--w); max-width: none; transform: translateX(-50%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.shelf b, .shelf span { position: absolute; left: -8px; right: -8px; bottom: 0; white-space: nowrap; }
+.shelf b { bottom: 21px; }
+.shelf u { text-decoration: none; }
+.shelf button:hover img, .shelf button:focus-visible img { transform: translate(-50%, -22px); }
+.shelf button:active img { transform: translate(-50%, -34px); }
+.shelf button:disabled { opacity: .4; cursor: default; }
+.fly { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; z-index: 2; }
+#stage:not(.mine) :is(.own, .shelf), #stage.mine .say { visibility: hidden; }
+#stage.mine .shelf img { animation: rise .7s cubic-bezier(.2, .9, .2, 1) backwards; animation-delay: calc(var(--i) * 60ms); }
+@keyframes rise { from { transform: translate(-50%, 110%); } }
+#stage.mine .pick { bottom: auto; top: calc(var(--pl) + 10px); display: flex; gap: 24px; }
+#stage.mine .pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#stage.mine .pick button { font-size: 30px; min-height: 44px; min-width: 44px; transform: none; }
+
+/* Чек: виїжджає зі щілини під шапкою */
+.slot { position: absolute; right: calc(var(--pad) + var(--r)); top: calc(var(--pl) + 14px); bottom: 0; width: 326px; overflow: hidden; pointer-events: none; z-index: 3; visibility: hidden; }
+.slot::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; border-radius: 5px; background: #17070c; z-index: 1; }
+.slot.on { visibility: visible; }
+.paper { position: absolute; top: 5px; left: 12px; right: 12px; padding: 26px 20px 34px; background: #fffdf8; color: #1b1b1b; font: 400 16px/1.45 "PT Mono", ui-monospace, monospace; pointer-events: auto; transform: translateY(-102%);
+  --z: 9px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--z)), 95% 100%, 90% calc(100% - var(--z)), 85% 100%, 80% calc(100% - var(--z)), 75% 100%, 70% calc(100% - var(--z)), 65% 100%, 60% calc(100% - var(--z)), 55% 100%, 50% calc(100% - var(--z)), 45% 100%, 40% calc(100% - var(--z)), 35% 100%, 30% calc(100% - var(--z)), 25% 100%, 20% calc(100% - var(--z)), 15% 100%, 10% calc(100% - var(--z)), 5% 100%, 0 calc(100% - var(--z))); }
+.slot.feed .paper { transform: translateY(-27px); transition: none; }
+.slot.on:not(.feed) .paper { transform: none; transition: transform 1.5s steps(17, end); }
+.slot.off { overflow: visible; }
+.slot.off .paper { transform: translate(-40px, 115vh) rotate(-16deg); transition: transform .75s cubic-bezier(.5, 0, .9, .6); }
+.paper b { display: block; font: 900 42px/1 "Alumni Sans", sans-serif; text-transform: uppercase; }
+.paper dl { margin: 14px 0; padding: 12px 0; border: dashed #1b1b1b; border-width: 2px 0; display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; }
+.paper dd { margin: 0; text-align: right; white-space: nowrap; }
+.paper .all { font-size: 21px; }
+.paper { max-height: calc(100vh - var(--pl) - 24px); max-height: calc(100svh - var(--pl) - 24px); display: flex; flex-direction: column; }
+.paper > * { flex: none; }
+.paper dl { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 0; }
+.paper .all { position: sticky; bottom: 0; background: #fffdf8; padding-bottom: 12px; }
+.paper p { margin: 0 0 16px; }
+.paper dt { overflow-wrap: anywhere; }
+.tear { width: 100%; min-height: 50px; border: 2px solid #1b1b1b; border-radius: 0; background: none; font: 700 18px/1 "Geologica", sans-serif; cursor: pointer; }
+.tear:hover { background: #1b1b1b; color: #fffdf8; }
+
+/* Запасний вигляд: без скрипту, без WebGL */
+.w { position: relative; min-height: 100vh; padding: 96px var(--pad) 40px; overflow: hidden; }
+.w strong { display: block; font: 900 min(33vw, 60vh)/.8 "Alumni Sans", "Arial Narrow", sans-serif; text-transform: uppercase; text-align: center; }
+.w img { position: absolute; left: 50%; bottom: 0; height: 74vh; width: auto; transform: translateX(-50%); }
+.w p { position: relative; max-width: 17em; margin: 20px 0 0; }
+.js:not(.flat) .w, html:not(.js) #road, .flat #road { display: none; }
+
+footer { position: relative; padding: 32px calc(var(--pad) + var(--r)) calc(36px + var(--b)) calc(var(--pad) + var(--l)); background: #17070c; color: #fff; font-size: 16px; }
+footer p { margin: 0 0 6px; }
+footer a { color: inherit; display: inline-block; padding: 6px 0; }
+
+@media (max-aspect-ratio: 4/5), (max-width: 760px) and (min-height: 481px) {
+  .plate span { display: none; }
+  .brand { top: calc(var(--pl) + 9px); font-size: 28px; }
+  .say { left: 0; right: 0; bottom: 0; width: auto; padding: 14px calc(var(--pad) + var(--r)) calc(14px + var(--b)) calc(var(--pad) + var(--l)); background: var(--bg); transition: background-color .3s; }
+  .say h2 { font-size: 22px; margin-bottom: 2px; }
+  .say p { font-size: 17px; line-height: 1.32; min-height: 2.64em; }
+  .sum { margin: 10px 0 0; gap: 4px 10px; flex-wrap: wrap; justify-content: space-between; }
+  .say .go { padding: 0 12px; font-size: min(19px, 6.4vw); white-space: nowrap; width: 100%; margin-top: 10px; min-height: 52px; }
+  .pick { isolation: isolate; left: calc(var(--pad) + var(--l)); bottom: calc(var(--say, 236px)); display: flex; justify-content: space-between; align-items: center; background: none; }
+  .pick::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--pad) * -1); background: var(--bg); transition: background-color .3s; }
+  .pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pick button { font-size: min(27px, 6.6vw); min-height: 50px; min-width: 44px; transform-origin: center; }
+  .pick button[aria-pressed="true"] { transform: scale(1.12); }
+  #stage .own { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; left: 0; right: 0; bottom: 0; width: auto; padding: 10px calc(var(--pad) + var(--r)) calc(14px + var(--b)) calc(var(--pad) + var(--l)); background: var(--bg); }
+  .own h2, .own label span, .own output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .own p { grid-column: 1 / -1; margin: 0 0 104px; font-size: 16px; line-height: 1.3; white-space: nowrap; }
+  .own input { height: 48px; font-size: 32px; }
+  .own .sum { margin: 0; flex-wrap: nowrap; }
+  .own .price { font-size: 21px; min-width: 4.6em; text-align: right; }
+  .own .do { grid-column: 1 / -1; grid-template-columns: 1fr 2fr; }
+  .own .go, .own .keep { min-height: 50px; padding: 0 8px; font-size: 17px; white-space: nowrap; }
+  .lg { display: none; } .sm { display: inline; }
+  .shelf { left: calc(var(--pad) + var(--l) - 4px); right: calc(var(--pad) + var(--r) - 4px); bottom: calc(128px + var(--b)); height: 104px; }
+  .shelf i { inset: -4px 0 24px; border-width: 2px; } .shelf img { top: 6px; } .shelf b { display: none; }
+  #stage.mine .pick { top: auto; bottom: var(--say, 236px); gap: 0; } #stage.mine .pick button { font-size: min(27px, 6.6vw); min-height: 50px; } #stage.mine .pick button[aria-pressed="true"] { transform: scale(1.1); }
+  .slot { right: 50%; margin-right: -163px; top: calc(var(--pl) + 8px); }
+}
+@media (max-height: 740px) { #stage.mine .paper p { display: none; } #stage.mine .paper { padding: 18px 20px 28px; } #stage.mine .paper dl { gap: 2px 10px; margin: 10px 0; padding: 8px 0 0; } #stage.mine .paper .all { padding-bottom: 8px; } }
+@media (max-width: 1280px) and (min-aspect-ratio: 4/5) { .shelf b { display: none; } .shelf i { bottom: 28px; } }
+@media (max-height: 760px) and (min-width: 761px) and (min-aspect-ratio: 4/5) { .own p { display: none; } .own .sum { margin: 8px 0; } .own input { height: 48px; font-size: 32px; } .own .do { grid-template-columns: 1fr 1fr; } .own .go, .own .keep { min-height: 48px; padding: 0 6px; font-size: 16px; white-space: nowrap; } .lg { display: none; } .sm { display: inline; } }
+@media (max-height: 640px) and (min-width: 761px) { .say p { display: none; } .pick button { font-size: 36px; min-height: 44px; } }
+@media (max-height: 480px) and (min-aspect-ratio: 4/5) {
+  #stage { min-height: 320px; } .brand { top: calc(var(--pl) + 9px); font-size: 26px; }
+  .say { bottom: calc(12px + var(--b)); width: auto; } .say h2 { font-size: 19px; } .say p { display: none; } .sum { margin: 6px 0 8px; } .go { min-height: 46px; }
+  .pick { bottom: calc(8px + var(--b)); } .pick legend { position: absolute; clip-path: inset(50%); } .pick button { font-size: 30px; min-height: 44px; }
+  .own { bottom: calc(10px + var(--b)); } .own h2 { display: none; } .own label span { position: absolute; clip-path: inset(50%); } .own input { height: 44px; font-size: 28px; } .own .sum { margin: 6px 0; } .own .go, .own .keep { min-height: 44px; } .shelf { height: 46vh; bottom: calc(8px + var(--b)); } .shelf i { bottom: 24px; } #stage.mine .pick { top: calc(var(--pl) + 1px); gap: 14px; } #stage.mine .pick button { font-size: 25px; }
+  .slot { top: calc(var(--pl) + 6px); } .paper { padding: 14px 20px 26px; } .paper b { font-size: 32px; } #stage .paper dl { margin: 8px 0; padding: 8px 0 0; } .paper p { display: none; }
+}
+@media (max-width: 345px), (max-height: 480px) { .shelf u { display: none; } }
+@media (min-width: 600px) and (max-aspect-ratio: 4/5) { .own p { margin-bottom: 196px; } .shelf { height: 196px; } }
+@media (prefers-reduced-motion: reduce) { #stage.mine .shelf img { animation: none; } .shelf img { transition: none; } .slot.on:not(.feed) .paper, .slot.off .paper { transition: none; } .slot.off { visibility: hidden; } }
+</style>
+</head>
+<body>
+<div class="plate">Концепт-сайт від <b>Arvis</b>: такої майстерні немає<span>, це приклад нашої роботи</span>. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
+<main>
+<h1 class="vh">Оберемок: букети, які кажуть за вас</h1>
+<section id="road" aria-label="Оберіть, що скаже букет">
+  <div id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <p class="brand">Оберемок</p>
+    <div class="say">
+      <div aria-live="polite"><h2 id="nm">Червоні тюльпани</h2><p id="tx">Коли хочеться сказати вголос, а слова застрягли.</p></div>
+      <div class="sum">
+        <div class="step" role="group" aria-label="Скільки квіток"><button type="button" id="less" aria-label="Менше">−</button><output id="n">9</output><button type="button" id="more" aria-label="Більше">+</button></div>
+        <span class="price" id="pr">585 грн</span>
+      </div>
+      <button type="button" class="go" id="go">Надрукувати чек</button>
+    </div>
+    <fieldset class="pick"><legend>Що сказати?</legend>
+      <button type="button" aria-pressed="true">Кохаю</button><button type="button" aria-pressed="false">Дякую</button><button type="button" aria-pressed="false">Вибач</button><button type="button" aria-pressed="false">Сумую</button><button type="button" aria-pressed="false">Своє</button>
+    </fieldset>
+    <form class="own" id="own">
+      <h2>Тепер ваш букет</h2>
+      <p id="tip" aria-live="polite">Торкніться квітки, вона піде в букет.</p>
+      <label><span>Слово за квітами</span><input id="wd" value="Мамі" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Слово за квітами"></label>
+      <div class="sum"><div class="step"><button type="button" id="undo" aria-label="Прибрати останню квітку">−</button><output id="on"></output></div><span class="price" id="op"></span></div>
+      <div class="do"><button type="button" class="go" id="go2"><span class="lg">Надрукувати чек</span><span class="sm">Чек</span></button><button type="button" class="keep" id="keep">Зберегти листівку</button></div>
+    </form>
+    <div class="shelf" id="shelf" role="group" aria-label="Додати в букет"></div>
+    <div class="slot" id="slot"><div class="paper" role="status" id="paper"></div></div>
+  </div>
+</section>
+<section class="w" style="background:#ff8fc4;color:#38000f"><strong style="color:#fff">Кохаю</strong><img src="f/kohayu.webp" alt="Рука з червоними тюльпанами" loading="lazy" width="1235" height="1800"><p>Червоні тюльпани, 65 грн за квітку.</p></section>
+<section class="w" style="background:#1546e8;color:#fff"><strong style="color:#ff9ed2">Дякую</strong><img src="f/dyakuyu.webp" alt="Рука з жовтою альстромерією" loading="lazy" width="1442" height="1800"><p>Жовта альстромерія, 85 грн за гілку.</p></section>
+<section class="w" style="background:#0f8f4f;color:#fff"><strong style="color:#a9f0c2">Вибач</strong><img src="f/vybach.webp" alt="Рука в білому халаті з рожевими тюльпанами" loading="lazy" width="1200" height="1800"><p>Рожеві тюльпани, 75 грн за квітку.</p></section>
+<section class="w" style="background:#ffd02e;color:#2b1200"><strong style="color:#ff5a1f">Сумую</strong><img src="f/sumuyu.webp" alt="Рука з синіми ірисами" loading="lazy" width="1200" height="1800"><p>Сині іриси, 70 грн за квітку.</p></section>
+</main>
+<footer>
+  <p>Концепт <a href="https://arvisstudio.github.io/">Arvis</a>. Ціни для прикладу, замовлення тут не приймають.</p>
+  <p>Фото з Pexels: <a href="https://www.pexels.com/@fotios-photos/">Fotios Photos</a>, <a href="https://www.pexels.com/@bilge-467050998/">Bilge</a>, <a href="https://www.pexels.com/@sora-shimazaki/">Sora Shimazaki</a>, <a href="https://www.pexels.com/@mart-production/">MART PRODUCTION</a>, <a href="https://www.pexels.com/@fida-kettunen-2075125/">Fida Kettunen</a>, <a href="https://www.pexels.com/@nietjuhart/">Ylanite Koppens</a>, <a href="https://www.pexels.com/@david-underland/">David Underland</a>, <a href="https://www.pexels.com/@plantsandgraphics/">Kulbir</a>, <a href="https://www.pexels.com/@nitish-kumar-680831702/">Nitish Kumar</a>, <a href="https://www.pexels.com/@anna-nekrashevich/">Hanna Pad</a>, <a href="https://www.pexels.com/@studio-naae-15863863/">Studio Naae</a>.</p>
+</footer>
+<script>
+(() => {
+const root = document.documentElement; if (!root.classList.contains("js")) return;
+const $ = id => document.getElementById(id), road = $("road"), stage = $("stage"), cv = $("c"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* hand: де кисть на фото; cut: розмір фото; top: верх квітів; wide: ширина букета (усе в пікселях фото 2200 заввишки) */
+const W = [
+  { f: "kohayu", word: "КОХАЮ", bg: "#ff8fc4", wc: "#ffffff", ink: "#38000f", nm: "Червоні тюльпани", tx: "Коли хочеться сказати вголос, а слова застрягли.", one: 65, ar: 1510 / 2200, hand: [892, 1542], top: 277, wide: 1190, s: 1.12, y: .27, x: .0, rot: 0, cx: 688 },
+  { f: "dyakuyu", word: "ДЯКУЮ", bg: "#1546e8", wc: "#ff9ed2", ink: "#ffffff", nm: "Жовта альстромерія", tx: "Лікарці, вчительці, сусідці, яка годувала кота.", one: 85, ar: 1763 / 2200, hand: [1043, 1494], top: 84, wide: 1560, s: 1.0, y: .235, x: .1, rot: 0, cx: 800 },
+  { f: "vybach", word: "ВИБАЧ", bg: "#0f8f4f", wc: "#a9f0c2", ink: "#ffffff", nm: "Рожеві тюльпани", tx: "Довгі пояснення не потрібні. Просто приїдьте.", one: 75, ar: 1467 / 2200, hand: [607, 1301], top: 241, wide: 1100, s: 1.16, y: .27, x: -.1, rot: .3 },
+  { f: "sumuyu", word: "СУМУЮ", bg: "#ffd02e", wc: "#ff5a1f", ink: "#2b1200", nm: "Сині іриси", tx: "Для тих, хто далеко й не бере слухавку.", one: 70, ar: 1467 / 2200, hand: [634, 1928], top: 470, wide: 1250, s: 1.02, y: .26, x: -.06, rot: 0, cx: 825, k: .88, up: .3 },
+  { own: 1, word: "МАМІ", bg: "#ff5a1f", wc: "#ffd02e", ink: "#2b0d00", ar: 1900 / 1990, H: 1990, hand: [950, 1300], rot: 0 }
+];
+const own = W[4];
+/* квітка: ціна, назва, розмір картинки, центр голови, стебло точками зверху вниз */
+const KIND = {
+  troyanda: { one: 95, nm: "Троянда", w: 305, h: 915, s: 1, p: [[147, 160], [150, 320], [153, 440], [139, 700], [154, 900]] },
+  romashka: { one: 35, nm: "Ромашка", w: 389, h: 1062, s: .98, p: [[112, 124], [205, 190], [248, 244], [275, 284], [305, 364], [331, 524], [352, 760], [374, 1040]] },
+  tyulpan: { one: 75, nm: "Тюльпан", full: "Тюльпан рожевий", w: 255, h: 849, s: 1.04, p: [[147, 107], [142, 230], [118, 830]] },
+  herbera: { one: 60, nm: "Гербера", w: 334, h: 879, s: .94, p: [[177, 142], [130, 262], [107, 582], [121, 862]] },
+  zhovtyi: { one: 65, nm: "Тюльпан", full: "Тюльпан жовтий", w: 293, h: 934, s: 1.06, p: [[231, 212], [190, 340], [146, 612], [146, 920]] },
+  evkalipt: { one: 45, nm: "Евкаліпт", green: 1, w: 477, h: 1138, s: .92, p: [[78, 100], [110, 180], [205, 420], [300, 700], [411, 980], [430, 1110]] }
+};
+/* місця в букеті: кут від вертикалі, відстань від кисті */
+const FL = [[-4, 700], [-25, 640], [19, 655], [5, 480], [-14, 850], [37, 575], [-43, 545], [11, 860], [-19, 440], [33, 765], [-34, 775], [26, 420], [-56, 665], [52, 690], [-2, 890], [-39, 410], [48, 455], [22, 770], [-23, 745], [64, 580], [-66, 540], [43, 850], [-46, 850], [0, 590], [31, 520]];
+const GR = [[-33, 900], [40, 930], [6, 965], [-61, 820], [63, 800], [-12, 985]];
+const pic = {}, bq = [];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+
+const gl = cv.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
+if (!gl) { root.classList.add("flat"); return; }
+
+const VS = `#version 300 es
+in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+const FS = `#version 300 es
+precision highp float;
+uniform vec2 R; uniform float T, N, K; // розмір, хід зміни, смуг, час
+uniform sampler2D fA, fB, wA, wB;
+uniform vec4 pA, pB;   // кисть на екрані x,y, висота фото, нахил
+uniform vec4 hA, hB;   // кисть на фото u,v, пропорція, рівень різкості
+uniform vec4 qA, qB;   // слово: x, y, ширина, висота
+uniform vec3 bA, bB, cA, cB;
+uniform float bend; uniform vec2 F; out vec4 o;
+vec4 flower(sampler2D t, vec4 p, vec4 h, vec2 x, float lod) {
+  vec2 q = x - p.xy; float s = sin(p.w), c = cos(p.w); q = vec2(c * q.x + s * q.y, -s * q.x + c * q.y) / p.z;
+  float up = max(0., -q.y); // що далі від кисті, то дужче гнеться
+  q.x -= bend * pow(up * 1.5, 1.7);
+  q.x += sin(K * 1.1 + q.y * 7. + q.x * 5.) * .0045 * smoothstep(.12, .6, up);
+  vec2 u = h.xy + vec2(q.x / h.z, q.y);
+  return u.y < 0. || u.x < 0. || u.x > 1. ? vec4(0.) : textureLod(t, u, max(0., h.w + lod));
+}
+vec3 scene(sampler2D f, sampler2D w, vec4 p, vec4 h, vec4 q, vec3 b, vec3 c, float F, vec2 x) {
+  float H = min(R.y, R.x * 1.6);
+  vec2 l = (x - vec2(R.x * .5, R.y * .34)) / H;
+  vec3 k = b * (.955 + .09 * exp(-dot(l, l) * 1.7));
+  float d = (x.x * .82 + x.y * .57) / H + sin(K * .12) * .05; // промені з вікна
+  float ray = smoothstep(.62, .66, d) * smoothstep(.93, .87, d) + smoothstep(1.0, 1.04, d) * smoothstep(1.2, 1.13, d);
+  vec2 g = (x - q.xy) / q.zw;
+  float m = g.x > 0. && g.x < 1. && g.y > 0. && g.y < 1. ? texture(w, g).r : 0.;
+  k = mix(k, c * (.97 + .05 * exp(-dot(l, l) * 1.7)), m);
+  k += (vec3(1.) - k) * ray * .09;
+  vec2 off = vec2(-.052, .038) * H; float sh = 0.;
+  for (int i = 0; i < 4; i++) sh += flower(f, p, h, x - off + (vec2(i & 1, i >> 1) - .5) * H * .014, 3.6).a * .25;
+  k *= mix(vec3(1.), .34 + .5 * b, sh * .62);
+  k = mix(k, b, smoothstep(F - R.y * .16, F, x.y));
+  vec4 t = flower(f, p, h, x, 0.);
+  return k * (1. - t.a) + t.rgb;
+}
+vec3 pickS(float side, vec2 x) { return side < .5 ? scene(fA, wA, pA, hA, qA, bA, cA, F.x, x) : scene(fB, wB, pB, hB, qB, bB, cB, F.y, x); }
+void main() {
+  vec2 x = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y);
+  if (T <= 0.) { o = vec4(pickS(0., x), 1.); return; }
+  if (T >= 1.) { o = vec4(pickS(1., x), 1.); return; }
+  float sw = R.x / N, i = floor(x.x / sw), u = fract(x.x / sw) * 2. - 1.; // рифлене скло: кожна смуга заломлює своє
+  float t = clamp(T * 2.05 - 1.05 * i / (N - 1.), 0., 1.), e = sin(3.14159 * t); e *= e;
+  float side = step(.5, t + u * .16 * e), par = mod(i, 2.) * 2. - 1.;
+  float lens = u * abs(u) * sw * 2.6 * e; vec2 y = vec2(x.x + lens, x.y + par * e * R.y * .022);
+  float ca = u * sw * .16 * e;
+  vec3 k = vec3(pickS(side, y - vec2(ca, 0.)).r, pickS(side, y).g, pickS(side, y + vec2(ca, 0.)).b);
+  float a = abs(u);
+  k += e * (.5 * exp(-pow((u + .58) * 9., 2.)) + .2 * exp(-pow((u - .72) * 13., 2.)));
+  k *= 1. - e * .3 * smoothstep(.72, 1., a);
+  o = vec4(k, 1.);
+}`;
+const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };
+const P = gl.createProgram();
+try { gl.attachShader(P, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(P)); }
+catch (e) { console.error(e); root.classList.add("flat"); return; }
+gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+gl.bindAttribLocation(P, 0, "a"); const at = gl.getAttribLocation(P, "a"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+const U = {}, shelf = $("shelf"); for (const n of ["R", "T", "N", "K", "fA", "fB", "wA", "wB", "pA", "pB", "hA", "hB", "qA", "qB", "bA", "bB", "cA", "cB", "bend", "F"]) U[n] = gl.getUniformLocation(P, n);
+["fA", "fB", "wA", "wB"].forEach((n, i) => gl.uniform1i(U[n], i));
+const tex = (src, mip) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D); return t; };
+
+/* --- розкладка --- */
+let w = 0, h = 0, dpr = 1, cap = 2, tall = false;
+const small = Math.min(innerWidth, innerHeight) < 700;
+const sayEl = document.querySelector(".say"), ownEl = $("own"), plate = document.querySelector(".plate"), box = document.createElement("canvas");
+let plh = 38, low = false, unit = 1;
+function word(d) {
+  const c = document.createElement("canvas"), g = c.getContext("2d"), F = "900 400px 'Alumni Sans', 'Arial Narrow', sans-serif", tx = d.word || " "; g.font = F;
+  const m = g.measureText(tx), L = m.actualBoundingBoxLeft, bw = Math.max(200, L + m.actualBoundingBoxRight), asc = g.measureText("Н").actualBoundingBoxAscent, dn = Math.max(0, m.actualBoundingBoxDescent), desc = Math.max(4, dn) + 4, up = Math.max(asc, m.actualBoundingBoxAscent) + 4, over = d.own && up - 4 > asc * 1.06 ? up - 4 - asc : 0;
+  const top = tall ? plh + 45 : low ? plh + 40 : Math.max(plh + 58, h * .125), room = (tall ? h * .3 : Math.min(h * .5, d.top0 - 16 - top)) / (asc + over + (tall ? 0 : dn)), base = tall ? 1.42 : 1;
+  let k = w * (tall ? .94 : .945) / bw, st = base; if (k * st > room) { st = tall ? 1.42 : Math.max(.78, room / k); k = Math.min(k, room / st); } else if (d.own) st = Math.min(base * 1.7, room / k);
+  const ww = bw * k; c.width = Math.ceil(ww * dpr); c.height = Math.ceil((up + desc) * k * st * dpr); g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
+  g.setTransform(k * dpr, 0, 0, k * st * dpr, 0, 0); g.font = F; g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(tx, L + (bw - L - m.actualBoundingBoxRight) / 2, up);
+  if (d.wt) gl.deleteTexture(d.wt); d.wt = tex(c);
+  d.q = [(w - ww) / 2, top - (up - asc - over) * k * st, ww, c.height / dpr]; d.wh = asc * k * st; d.wtop = top;
+}
+function place(d) {
+  const H = h - d.panel;
+  if (d.own) {
+    unit = tall ? Math.min(w / 1650, Math.max((H - d.wtop - d.wh * .42) / 1190, w / 2000)) : Math.min(h * .00053, w * .00035);
+    d.p = [w * .5, tall ? Math.max(d.wtop + d.wh * .42 + 960 * unit, H + 6 - 684 * unit) : Math.max(h * .67, h + 6 - 684 * unit), 1990 * unit]; compose(); return;
+  }
+  if (tall) { const s = Math.min(w * .97 / (d.wide / 2200), H * 1.02) * (d.k || 1), y = d.wtop + d.wh * (d.up || .52); d.p = [d.cx ? w / 2 - (d.cx - d.hand[0]) / 2200 * s : w * .42, Math.max(y + (d.hand[1] - d.top) / 2200 * s, H + 6 - (2200 - d.hand[1]) / 2200 * s * Math.cos(d.rot)), s]; } // край фото завжди схований за панеллю
+  else { const s = h * d.s; d.p = [w / 2 + d.x * h, h * d.y + (d.hand[1] - d.top) / 2200 * s * Math.cos(d.rot), s]; }
+}
+function size() {
+  plh = plate.offsetHeight; root.style.setProperty("--pl", plh + "px"); w = stage.clientWidth; h = stage.clientHeight; dpr = Math.min(devicePixelRatio || 1, cap);
+  tall = matchMedia("(max-aspect-ratio: 4/5), (max-width: 760px) and (min-height: 481px)").matches; low = !tall && h < 480;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); gl.viewport(0, 0, cv.width, cv.height);
+  const y0 = stage.getBoundingClientRect().top; for (const d of W) { const e = d.own ? ownEl : sayEl; d.panel = tall ? e.offsetHeight + 50 : 0; d.top0 = e.getBoundingClientRect().top - y0; word(d); place(d); }
+  panel();
+}
+const panel = () => { if (tall && shown >= 0) stage.style.setProperty("--say", W[shown].panel - 50 + "px"); };
+
+/* --- свій букет: стебла сходяться в кисті, голова кожної квітки стає на своє місце --- */
+function pose(it) {
+  const K = KIND[it.n], [deg, r] = (K.green ? GR : FL)[it.at], th = deg * Math.PI / 180, f = it.at % 2 ? -1 : 1, P = K.p, [hx, hy] = P[0]; let s = K.s * (1 + ((it.at * 7) % 5 - 2) * .025), q = P[P.length - 1], far = Math.hypot(q[0] - hx, q[1] - hy);
+  let R = r; if (r / s > far) { s = Math.min(s * 1.12, r / far); R = Math.min(r, far * s); }
+  else for (let i = 1; i < P.length; i++) { const A = P[i - 1], B = P[i], da = Math.hypot(A[0] - hx, A[1] - hy), db = Math.hypot(B[0] - hx, B[1] - hy); if (db >= r / s) { const t = (r / s - da) / (db - da); q = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]; break; } }
+  return { x: ((it.at * 5) % 7 - 3) * 9, y: -26, rot: th - Math.atan2(f * (hx - q[0]), q[1] - hy), s, f, q, r: R };
+}
+function compose() {
+  if (!pic.ruka) return; const q = Math.min(1, unit * dpr), g = box.getContext("2d"); box.width = Math.round(1900 * q); box.height = Math.round(1990 * q); g.imageSmoothingQuality = "high";
+  g.save(); g.setTransform(q, 0, 0, q, 950 * q, 1300 * q); g.save(); g.beginPath(); g.rect(-950, -1300, 1900, 1318); g.clip();
+  for (const [it, m] of bq.filter(i => i.in).map(i => [i, pose(i)]).sort((A, B) => (B[1].r + (KIND[B[0].n].green ? 900 : 0)) - (A[1].r + (KIND[A[0].n].green ? 900 : 0)))) { g.save(); g.translate(m.x, m.y); g.rotate(m.rot); g.scale(m.s * m.f, m.s); if (it.n === "zhovtyi" && m.r < 700) { g.beginPath(); g.rect(-m.q[0], -m.q[1], 293, 660); g.rect(131 - m.q[0], 655 - m.q[1], 30, 300); g.clip(); } g.drawImage(pic[it.n], -m.q[0], -m.q[1], KIND[it.n].w, KIND[it.n].h); g.restore(); }
+  g.restore(); g.scale(-1, 1); g.rotate(.3); g.drawImage(pic.ruka, -600, -330, 1238, 1200); g.restore();
+  if (own.ft) gl.deleteTexture(own.ft); own.ft = tex(box, true); own.th = box.height;
+}
+const cnt = g => bq.filter(i => !KIND[i.n].green === !g).length, plural = n => n % 10 === 1 && n % 100 !== 11 ? "квітка" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "квітки" : "квіток";
+const total = () => bq.reduce((v, i) => v + KIND[i.n].one, 0);
+function count() {
+  const n = cnt(), g = cnt(1); $("on").textContent = n + " " + plural(n); $("op").textContent = uah(total()); $("undo").disabled = !bq.length;
+  $("tip").textContent = n && n % 2 === 0 ? "Парна кількість. Додайте ще одну квітку." : n >= FL.length ? "Більше в руку не влізе." : "Торкніться квітки, вона піде в букет.";
+  for (const e of shelf.children) e.disabled = !pic[e.dataset.n] || (KIND[e.dataset.n].green ? g >= GR.length : n >= FL.length);
+  if (slot.classList.contains("on") && shown === 4) { bill(); slot.classList.add("feed"); void slot.offsetWidth; slot.classList.remove("feed"); }
+}
+function add(n, from) {
+  const it = { n, at: cnt(KIND[n].green) }; bq.push(it); count();
+  const land = () => { it.in = true; if (bq.includes(it)) compose(); if (from) { pull += (it.at % 2 ? 1 : -1) * .35; } };
+  if (!from || calm) return land();
+  const K = KIND[n], m = pose(it), e = pic[n].cloneNode(), A = from.getBoundingClientRect(), S = stage.getBoundingClientRect(), wd = K.w * unit, k = A.width / wd; e.className = "fly"; e.alt = ""; e.style.width = wd + "px"; stage.append(e);
+  const end = `translate(${own.p[0] + m.x * unit}px, ${own.p[1] + m.y * unit}px) rotate(${m.rot}rad) scale(${m.s * m.f}, ${m.s}) translate(${-m.q[0] * unit}px, ${-m.q[1] * unit}px)`;
+  e.animate([{ transform: `translate(${A.left - S.left}px, ${A.top - S.top}px) rotate(0rad) scale(${k}, ${k}) translate(0px, 0px)` }, { transform: end }], { duration: 560, easing: "cubic-bezier(.35, 0, .15, 1)", fill: "forwards" }).onfinish = () => { land(); e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }).onfinish = () => e.remove(); };
+}
+
+/* --- стан: a -> b, хід t; ціль to береться з прокрутки, перервати можна будь-коли --- */
+let a = 0, b = 0, t = 1, to = 0, bend = 0, vel = 0, pull = 0, born = 0, last = 0, shown = -1, slow = 0;
+const ease = x => x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2, out = x => 1 - (1 - x) ** 4;
+function put(s, d, drop) { gl.uniform4f(U["p" + s], d.p[0] * dpr, (d.p[1] + drop) * dpr, d.p[2] * dpr, d.rot); gl.uniform4f(U["h" + s], d.hand[0] / (d.H || 2200) / d.ar, d.hand[1] / (d.H || 2200), d.ar, Math.log2(d.th / (d.p[2] * dpr)));
+  gl.uniform4f(U["q" + s], ...d.q.map(v => v * dpr)); gl.uniform3f(U["b" + s], ...d.rb); gl.uniform3f(U["c" + s], ...d.rc);
+  gl.activeTexture(gl.TEXTURE0 + (s === "A" ? 0 : 1)); gl.bindTexture(gl.TEXTURE_2D, d.ft); gl.activeTexture(gl.TEXTURE0 + (s === "A" ? 2 : 3)); gl.bindTexture(gl.TEXTURE_2D, d.wt); }
+function frame(now) {
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+  if (document.hidden || scrollY > road.offsetHeight) return;
+  if (dt > .024 && born && now - born > 2500) { if (++slow > 40 && cap > 1.25) { cap = 1.25; slow = 0; size(); } } else slow = Math.max(0, slow - .2);
+  if (t < 1) t = Math.min(1, t + dt / (calm ? .01 : to !== b ? .55 : 1.15));
+  if (t >= 1) { a = b; if (to !== a && W[to].ft) { b = to; t = 0; pull += (to > a ? 1 : -1) * .9; } }
+  const cur = t >= .5 ? b : a; if (cur !== shown) show(cur);
+  vel += (-bend * 60 - vel * 6.5 + pull * 9) * dt; bend += vel * dt; pull *= Math.exp(-dt * 7); bend = Math.max(-.32, Math.min(.32, bend));
+  draw(a, b, a === b ? 0 : ease(t), calm ? 0 : now / 1000, bend, (1 - (calm ? 1 : out(Math.min(1, (now - born) / 1100)))) * h * .8);
+}
+function draw(a, b, e, K, bd, drop = 0) {
+  const H = h * .16; gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, e); gl.uniform1f(U.N, tall ? 9 : 15); gl.uniform1f(U.K, K); gl.uniform1f(U.bend, bd);
+  gl.uniform2f(U.F, (tall && W[a].panel ? h - W[a].panel : h * 9) * dpr, (tall && W[b].panel ? h - W[b].panel : h * 9) * dpr);
+  put("A", W[a], drop + e * e * H); put("B", W[b], a === b ? 0 : (1 - e) ** 2 * H); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* --- керування --- */
+const btn = [...document.querySelectorAll(".pick button")], NUM = [5, 7, 9, 11, 15, 21, 25, 35, 51]; let ni = 2;
+const uah = v => v.toLocaleString("uk-UA").replace(/\s/g, " ") + " грн";
+function sum() { const d = W[Math.max(0, shown)]; $("n").textContent = NUM[ni]; $("pr").textContent = uah(NUM[ni] * d.one); $("less").disabled = ni === 0; $("more").disabled = ni === NUM.length - 1; }
+function show(i) {
+  shown = i; const d = W[i]; for (const [k, v] of [["--bg", d.bg], ["--ink", d.ink]]) root.style.setProperty(k, v);
+  document.querySelector('meta[name="theme-color"]').content = d.bg; stage.classList.toggle("mine", !!d.own); btn.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); if (d.panel) panel(); tear(); if (d.own) return; $("nm").textContent = d.nm; $("tx").textContent = d.tx; sum();
+}
+const step = () => (road.offsetHeight - stage.offsetHeight) / (W.length - 1);
+let ly = scrollY; const read = () => { to = Math.max(0, Math.min(W.length - 1, Math.round(scrollY / step()))); if (!calm) pull += Math.max(-.25, Math.min(.25, (scrollY - ly) / 900)); ly = scrollY; };
+addEventListener("scroll", read, { passive: true });
+btn.forEach((x, i) => x.onclick = () => { if (born && !W[i].ft) load(W[i]).catch(() => 0); scrollTo({ top: step() * i, behavior: calm ? "auto" : "instant" }); });
+let mx = null; if (!calm) stage.addEventListener("pointermove", e => { if (mx !== null) pull += Math.max(-.12, Math.min(.12, (e.clientX - mx) / 1400)); mx = e.clientX; }, { passive: true });
+$("less").onclick = () => { ni = Math.max(0, ni - 1); sum(); tear(); }; $("more").onclick = () => { ni = Math.min(NUM.length - 1, ni + 1); sum(); tear(); };
+const slot = $("slot"); let tm = 0;
+function tear() { if (!slot.classList.contains("on")) return; slot.classList.remove("on"); slot.classList.add("off"); slot.style.visibility = calm ? "" : "visible"; clearTimeout(tm); tm = setTimeout(() => { slot.classList.remove("off"); slot.style.visibility = ""; }, 760); }
+function bill() {
+  const d = W[shown], el = (t, x, c) => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; }, dl = el("dl", ""), row = (x, y, c) => dl.append(el("dt", x, c), el("dd", y, c)), P = $("paper"); let n = NUM[ni], sm = n * d.one, head = d.nm;
+  if (d.own) { n = cnt(); sm = total(); head = n ? n + " " + plural(n) : "Поки порожньо"; for (const [k, K] of Object.entries(KIND)) { const c = bq.filter(i => i.n === k).length; if (c) row(`${c} × ${K.full || K.nm}`, uah(c * K.one)); } } else row(`${n} × ${d.one} грн`, uah(sm));
+  row("Листівка", "у дарунок"); row("Разом", uah(sm), "all"); const t = el("button", "Відірвати чек", "tear"); t.type = "button"; t.onclick = () => { tear(); (d.own ? $("go2") : $("go")).focus({ preventScroll: true }); };
+  P.replaceChildren(el("b", d.word || "Без слів"), el("span", head), dl, el("p", n && n % 2 === 0 ? "Кількість парна, а годиться непарна. Додайте ще одну. Це концепт, замовлення не приймаємо." : "Це концепт, замовлення не приймаємо. Квіток непарна кількість, як годиться."), t);
+}
+$("go").onclick = $("go2").onclick = () => { clearTimeout(tm); slot.classList.remove("off", "on", "feed"); slot.style.visibility = ""; bill(); void slot.offsetWidth; slot.classList.add("on"); };
+
+/* --- свій букет: полиця, слово, листівка --- */
+Object.entries(KIND).forEach(([n, K], i) => { const e = document.createElement("button"); e.type = "button"; e.dataset.n = n; e.setAttribute("aria-label", `Додати: ${K.full || K.nm}, ${K.one} грн`); e.innerHTML = `<i><img alt="" style="--i:${i};--w:${{ romashka: 112, herbera: 116, evkalipt: 128 }[n] || 100}%"></i><b>${K.nm}</b><span>${K.one}<u> грн</u></span>`; e.onclick = () => own.ft && add(n, e.querySelector("img")); shelf.append(e); });
+$("undo").onclick = () => { if (!bq.length) return; bq.pop(); compose(); count(); pull -= .25; };
+$("wd").oninput = () => { own.word = $("wd").value.trim().toLocaleUpperCase("uk"); word(own); if (slot.classList.contains("on")) bill(); };
+ownEl.onsubmit = e => { e.preventDefault(); $("wd").blur(); };
+$("keep").onclick = async () => {
+  const c = document.createElement("canvas"), g = c.getContext("2d"), P0 = own.panel, T0 = own.top0; c.width = 1080; c.height = 1350;
+  w = 540; h = 675; dpr = 2; tall = true; low = false; plh = -8; own.panel = 0; own.top0 = h; cv.width = 1080; cv.height = 1350; gl.viewport(0, 0, 1080, 1350); word(own); place(own); draw(4, 4, 0, 0, 0); g.drawImage(cv, 0, 0);
+  own.panel = P0; own.top0 = T0; size(); draw(a, b, a === b ? 0 : ease(t), performance.now() / 1000, bend);
+  g.fillStyle = own.ink; g.font = "900 52px 'Alumni Sans', sans-serif"; g.fillText("Оберемок", 40, 1310); g.font = "400 26px Geologica, sans-serif"; g.textAlign = "right"; g.fillText("концепт Arvis", 1040, 1308);
+  const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", .92)), file = new File([blob], "lystivka.jpg", { type: "image/jpeg" }), say = x => { $("keep").textContent = x; setTimeout(() => $("keep").textContent = "Зберегти листівку", 2200); };
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); say("Готово"); } catch (e) { if (e.name !== "AbortError") throw e; } return; }
+  const l = document.createElement("a"); l.href = URL.createObjectURL(blob); l.download = "lystivka.jpg"; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); say("Збережено"); own.last = blob.size;
+};
+addEventListener("keydown", e => { if (e.key === "Escape") tear(); });
+
+/* --- старт --- */
+const img = (n, k = 0) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error("фото " + n)); i.src = "f/" + n + ".webp"; }).catch(e => k > 2 ? Promise.reject(e) : new Promise(z => setTimeout(z, 400 * 3 ** k)).then(() => img(n, k + 1)));
+const load = d => d.ld || (d.ld = grab(d).catch(e => { d.ld = null; throw e; }));
+const grab = async d => {
+  if (!d.own) { const i = await img(d.f + (small ? "-m" : "")); d.ft = tex(i, true); d.th = i.naturalHeight; return; }
+  await Promise.all([...Object.keys(KIND), "ruka"].map(async n => { try { pic[n] = pic[n] || await img(n); } catch (e) { if (n === "ruka") throw e; } })); for (const e of shelf.children) if (pic[e.dataset.n]) e.querySelector("img").src = pic[e.dataset.n].src;
+  for (const n of ["troyanda", "romashka", "herbera", "tyulpan", "zhovtyi", "evkalipt", "evkalipt"]) if (pic[n]) { bq.push({ n, at: cnt(KIND[n].green), in: true }); } count(); if (born) place(own);
+};
+W.forEach(d => { d.rb = rgb(d.bg); d.rc = rgb(d.wc); });
+to = a = b = Math.max(0, Math.min(W.length - 1, Math.round(scrollY / step()))); show(a); gl.clearColor(...W[a].rb, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+Promise.all([load(W[a]), document.fonts.load("900 100px 'Alumni Sans'", "КОХАЮ").catch(() => 0)]).then(() => { size(); if (W[a].own) compose(); born = performance.now(); requestAnimationFrame(frame); return Promise.all(W.map(d => d.ft ? 0 : load(d))); }).catch(e => { if (!born) root.classList.add("flat"); console.error(e); });
+let rw = 0; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(() => { if (born && (stage.clientWidth !== w || stage.clientHeight !== h)) size(); }, 120); });
+cv.addEventListener("webglcontextlost", () => root.classList.add("flat"));
+window.__ob = { W, rgb, bq, add, get st() { return { a, b, t, to, bend, dpr, cap }; }, set: (x, y, v) => { a = x; b = y; t = v; } };
+})();
+</script>
+</body>
+</html>
