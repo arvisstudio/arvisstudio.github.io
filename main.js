@@ -190,7 +190,7 @@
       "ch.site.tag": "сайти", "ch.site.t": "Сайти, які не схожі на шаблон", "ch.site.d": "3D, живі переходи, запис і замовлення прямо на сторінці. Швидкі з телефона — без гальм.", "ch.site.link": "Подивитися наші сайти →",
       "ch.bot.tag": "боти й ШІ", "ch.bot.t": "Боти, які працюють за вас 24/7", "ch.bot.d": "Telegram-бот приймає заявки й оплату, ШІ-помічник відповідає клієнтам і записує на послуги, поки ви займаєтесь справою.", "ch.bot.link": "Поговорити з нашим ШІ-продавцем →",
       "ch.game.tag": "ігри й застосунки", "ch.game.t": "Ігри в Roblox і застосунки", "ch.game.d": "Гра під ключ: мапа, 3D-моделі, економіка, монетизація. Застосунки для Android, iOS і Windows під вашу роботу.", "ch.game.link": "Усі послуги й ціни ↓",
-      "svc.comment": "// оберіть напрям — покажемо ціни", "works.comment": "// концепт-сайти, які ми зробили", "works.title": "Наші роботи", "works.all": "Усі роботи →",
+      "svc.comment": "// оберіть напрям — покажемо ціни", "works.comment": "// концепт-сайти, які ми зробили", "works.title": "Наші роботи", "rev.title": "Що кажуть клієнти", "works.all": "Усі роботи →",
       "cta.cmd": "arvis написати --telegram",
       "code.idea": "ваша ідея", "code.site.h": "Кава з собою", "code.site.p": "Щодня 8:00–20:00", "code.cta.1": "відкриваю @arvisstudio_bot…", "code.cta.2": "відповімо з ціною та терміном" },
     ru: { "hero.eyebrow": "// сайты · боты · ИИ · приложения · игры", "hero.title3": "Пишем код, который оживает", "hero.scroll": "↓ листайте — код пишется сам",
@@ -198,7 +198,7 @@
       "ch.site.tag": "сайты", "ch.site.t": "Сайты, не похожие на шаблон", "ch.site.d": "3D, живые переходы, запись и заказ прямо на странице. Быстрые с телефона — без тормозов.", "ch.site.link": "Посмотреть наши сайты →",
       "ch.bot.tag": "боты и ИИ", "ch.bot.t": "Боты, которые работают за вас 24/7", "ch.bot.d": "Telegram-бот принимает заявки и оплату, ИИ-помощник отвечает клиентам и записывает на услуги, пока вы занимаетесь делом.", "ch.bot.link": "Поговорить с нашим ИИ-продавцом →",
       "ch.game.tag": "игры и приложения", "ch.game.t": "Игры в Roblox и приложения", "ch.game.d": "Игра под ключ: карта, 3D-модели, экономика, монетизация. Приложения для Android, iOS и Windows под вашу работу.", "ch.game.link": "Все услуги и цены ↓",
-      "svc.comment": "// выберите направление — покажем цены", "works.comment": "// концепт-сайты, которые мы сделали", "works.title": "Наши работы", "works.all": "Все работы →",
+      "svc.comment": "// выберите направление — покажем цены", "works.comment": "// концепт-сайты, которые мы сделали", "works.title": "Наши работы", "rev.title": "Что говорят клиенты", "works.all": "Все работы →",
       "cta.cmd": "arvis написать --telegram",
       "code.idea": "ваша идея", "code.site.h": "Кофе с собой", "code.site.p": "Каждый день 8:00–20:00", "code.cta.1": "открываю @arvisstudio_bot…", "code.cta.2": "ответим с ценой и сроком" },
     en: { "hero.eyebrow": "// websites · bots · AI · apps · games", "hero.title3": "We write code that comes alive", "hero.scroll": "↓ scroll — the code writes itself",
@@ -206,7 +206,7 @@
       "ch.site.tag": "websites", "ch.site.t": "Websites that don't look like templates", "ch.site.d": "3D, live transitions, bookings and orders right on the page. Fast on phones — no lag.", "ch.site.link": "See our websites →",
       "ch.bot.tag": "bots & AI", "ch.bot.t": "Bots that work for you 24/7", "ch.bot.d": "A Telegram bot takes requests and payments, an AI assistant answers customers and books appointments while you run your business.", "ch.bot.link": "Talk to our AI sales assistant →",
       "ch.game.tag": "games & apps", "ch.game.t": "Roblox games and apps", "ch.game.d": "Turnkey games: map, 3D models, economy, monetization. Android, iOS and Windows apps for your workflow.", "ch.game.link": "All services and prices ↓",
-      "svc.comment": "// pick a service to see prices", "works.comment": "// concept sites we've built", "works.title": "Our work", "works.all": "All work →",
+      "svc.comment": "// pick a service to see prices", "works.comment": "// concept sites we've built", "works.title": "Our work", "rev.title": "What clients say", "works.all": "All work →",
       "cta.cmd": "arvis message --telegram",
       "code.idea": "your idea", "code.site.h": "Coffee to go", "code.site.p": "Daily 8:00–20:00", "code.cta.1": "opening @arvisstudio_bot…", "code.cta.2": "we'll reply with price and timeline" },
   };
@@ -359,6 +359,15 @@
       <img src="${BASE}portfolio/shots/${esc(w.slug)}.jpg" alt="${esc(w.name)}" loading="lazy" width="1440" height="900">
       <span class="work-cap"><span class="mono">${esc(w.slug)}/</span><b>${esc(w.name)}</b></span></a>`).join("");
   }).catch(() => { grid.hidden = true; });
+
+  /* ---------- отзывы: файл пишет бот, только с согласия клиента; пусто — раздела нет ---------- */
+  fetch(BASE + "reviews.json", { cache: "no-cache" }).then((r) => r.json()).then((list) => {
+    if (!list.length) return;
+    document.getElementById("rev-list").innerHTML = list.slice(0, 6).map((v) => `<li>
+      <p class="rev-stars" role="img" aria-label="${v.s | 0}/5">${"★".repeat(v.s | 0)}<span>${"★".repeat(5 - (v.s | 0))}</span></p>
+      <blockquote lang="${esc(v.l)}">${esc(v.t)}</blockquote><p class="rev-who">${esc(v.w)}</p></li>`).join("");
+    document.getElementById("reviews").hidden = false;
+  }).catch(() => {});
 
   /* ---------- «коммиты» появляются по одному ---------- */
   const steps = Array.from(document.querySelectorAll(".log li"));

@@ -135,6 +135,15 @@ h2 { font: 800 clamp(28px, 3.4vw, 44px)/1.08 var(--head); letter-spacing: -.03em
 .works-all { margin: 30px 0 0; }
 
 /* как работаем — коммиты */
+.rev-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 64px; }
+.rev-list li { break-inside: avoid; margin: 0 0 40px; padding-left: 20px; border-left: 6px solid var(--sun); }
+.rev-list li:nth-child(3n+2) { border-color: var(--teal); }
+.rev-list li:nth-child(3n) { border-color: var(--coral); }
+.rev-stars { margin: 0 0 6px; font-size: 20px; line-height: 1; letter-spacing: 2px; }
+.rev-stars span { color: var(--line); }
+.rev-list blockquote { margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.42; overflow-wrap: anywhere; }
+.rev-who { margin: 12px 0 0; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+
 .log { list-style: none; margin: 0; padding: 0; position: relative; }
 .log::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; border-left: 3px solid var(--ink); }
 .log li { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 14px; padding: 0 0 28px 34px; position: relative; }
@@ -176,6 +185,7 @@ h2 { font: 800 clamp(28px, 3.4vw, 44px)/1.08 var(--head); letter-spacing: -.03em
   .cb-code { font-size: 11.5px; min-height: 0; max-height: 112px; padding: 8px 10px; }
   .cb-head { padding: 6px 8px; }
   .solid { padding: 64px 0; }
+  .rev-list { columns: 1; }
   .work-grid { grid-template-columns: minmax(0, 1fr); }
   .row-btn { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
   .row-path { grid-column: 1 / -1; }
