@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Жуж — мед із пасіки</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Концепт-сайт від Arvis: пʼять сортів меду, рік у банці й трійка з вашим написом.">
+<meta property="og:title" content="Жуж — мед із пасіки">
+<meta property="og:description" content="Концепт-сайт від Arvis: покрутіть банку, перемотайте рік і зберіть трійку з вашим написом.">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/zhuzh-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc21a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Commissioner:wght@400;700&display=swap">
+<style>
+:root { --page: #ffc21a; --ink: #1f1204; --pad: clamp(18px, 3.4vw, 56px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); --b: env(safe-area-inset-bottom, 0px); --pl: 38px; --big: "Climate Crisis", "Arial Black", sans-serif; }
+* { box-sizing: border-box; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; font: 400 18px/1.45 "Commissioner", system-ui, sans-serif; color: var(--ink); }
+h1, h2, h3, p, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.plate { position: fixed; inset: 0 0 auto; z-index: 9; padding: 8px calc(16px + var(--r)) 8px calc(16px + var(--l)); background: #1f1204; color: #fff; font-size: 16px; line-height: 1.35; text-align: center; }
+.plate a { font-weight: 700; color: #ffc21a; white-space: nowrap; }
+
+#c, #ph { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; display: block; }
+#ph { object-fit: cover; object-position: 50% 40%; }
+#c { opacity: 0; z-index: 1; }
+.nogl #c { display: none; }
+.nogl .panel { background: var(--page); padding: 22px; }
+.nogl #rik { height: 100vh; }
+.nogl #tags, .nogl #rM { display: none; }
+#fly { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100svh; z-index: 1; overflow: hidden; pointer-events: none; }
+#fly div { position: absolute; left: 0; top: 0; will-change: transform; }
+#fly img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#flood { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 8; pointer-events: none; display: none; }
+main > section { position: relative; z-index: 2; }
+
+/* Перший екран */
+#hero { height: 100vh; height: 100svh; min-height: 540px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+#hero:active { cursor: grabbing; }
+.top { position: absolute; left: calc(var(--pad) + var(--l)); right: calc(var(--pad) + var(--r)); top: calc(var(--pl) + 18px); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.brand { font: 400 34px/1 var(--big); }
+.top nav { display: flex; gap: 28px; }
+.top nav a { display: flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.say { position: absolute; left: calc(var(--pad) + var(--l)); bottom: calc(clamp(22px, 5vh, 52px) + var(--b)); width: min(29vw, 380px); }
+.say h2 { font-size: 30px; line-height: 1.12; font-weight: 700; text-wrap: balance; }
+.say p { margin-top: 8px; text-wrap: pretty; }
+.say .cost { margin: 14px 0 16px; }
+.cost b { white-space: nowrap; font-size: 26px; font-variant-numeric: tabular-nums; }
+.go { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; border: 0; background: var(--ink); color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; cursor: pointer; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%); padding: 0 40px; transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
+.go:hover { background: #45290a; }
+.go:active { transform: scale(.97); transition-duration: .08s; }
+.go:focus-visible { outline: 0; background: #7a4a12; }
+
+/* Соти: вибір сорту */
+.comb { --w: 122px; --h: calc(var(--w) * 1.1547); position: relative; width: calc(var(--w) * 3 + 12px); height: calc(var(--h) * 1.75 + 6px); }
+.comb button { position: absolute; width: var(--w); height: var(--h); padding: 0; border: 0; background: none; cursor: pointer; font-weight: 700; font-size: 16px; line-height: 1.1; color: var(--t); isolation: isolate; }
+.comb button::before, .comb button::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--c); transition: transform .28s cubic-bezier(.16, 1, .3, 1); }
+.comb button::before { background: var(--ink); }
+.comb button::after { transform: scale(.955); }
+.comb button:hover::after { transform: scale(.92); }
+.comb button:active::after { transform: scale(.88); transition-duration: .08s; }
+.comb .b { display: none; }
+.comb button[aria-pressed="true"]::before { transform: scale(1.05); }
+.comb button[aria-pressed="true"]::after { transform: scale(.9); }
+.comb button:focus-visible { outline: 0; }
+.comb button:focus-visible::before { background: #fff; transform: scale(1.09); }
+.comb button:nth-child(1) { left: 0; top: 0; } .comb button:nth-child(2) { left: calc(var(--w) + 6px); top: 0; } .comb button:nth-child(3) { left: calc(var(--w) * 2 + 12px); top: 0; }
+.comb button:nth-child(4) { left: calc(var(--w) * .5 + 3px); top: calc(var(--h) * .75 + 6px); } .comb button:nth-child(5) { left: calc(var(--w) * 1.5 + 9px); top: calc(var(--h) * .75 + 6px); }
+#hero .comb { position: absolute; right: calc(var(--pad) + var(--r)); bottom: calc(clamp(22px, 5vh, 52px) + var(--b)); }
+
+/* Рік у банці */
+#rik { height: 340vh; pointer-events: none; }
+.stick { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
+.cap { position: absolute; left: calc(var(--pad) + var(--l)); right: calc(var(--pad) + var(--r)); bottom: calc(clamp(18px, 4vh, 40px) + var(--b)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 40px; align-items: end; }
+.cap h2 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.06; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; max-width: 13em; }
+.cap .now { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.3; min-height: 2.6em; display: flex; align-items: end; text-wrap: balance; }
+.cap small { grid-column: 1 / -1; font-size: 16px; }
+.mon { position: absolute; left: 0; right: 0; top: calc(var(--pl) + 20px); text-align: center; font-weight: 700; font-size: 20px; }
+#tags span { position: absolute; left: 0; top: 0; text-align: center; font-size: 17px; line-height: 1.2; white-space: nowrap; will-change: transform; }
+#tags b, #tags i { display: block; font-style: normal; }
+
+/* Відео в соті */
+#film { height: 200vh; pointer-events: none; }
+#film .hex { position: absolute; inset: 0; background: #1f1204; color: #fff; }
+.js #film .hex { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+#film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#film .hex::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #1f1204e6, #1f1204a6 36%, #1f120400 80%); opacity: var(--g, 1); }
+#film .t { position: absolute; z-index: 1; left: calc(var(--pad) + var(--l)); right: calc(var(--pad) + var(--r)); bottom: calc(clamp(24px, 6vh, 64px) + var(--b)); }
+#film h2 { font: 400 clamp(38px, 7.4vw, 124px)/.98 var(--big); text-transform: uppercase; }
+#film p { margin-top: 16px; font-size: clamp(18px, 1.6vw, 23px); max-width: 32em; text-wrap: pretty; }
+
+/* Трійка */
+#box { min-height: 100vh; min-height: 100svh; display: flex; justify-content: flex-end; align-items: center; padding: calc(var(--pl) + 28px) calc(var(--pad) + var(--r)) 36px calc(var(--pad) + var(--l)); touch-action: pan-y; }
+.panel { width: 420px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.panel h2 { font-size: 42px; line-height: 1.04; font-weight: 700; letter-spacing: -.01em; }
+.panel h2 + p { margin-top: 8px; text-wrap: pretty; }
+.slots { display: grid; }
+.slots button { display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 2px; border: 0; border-bottom: 2px solid var(--ink); background: none; text-align: left; cursor: pointer; }
+.slots button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 -6px 0 var(--ink); }
+.slots output { font-variant-numeric: tabular-nums; }
+.panel .comb { --w: 104px; --h: 120px; margin: 0 auto; }
+.panel label span { display: block; margin-bottom: 4px; }
+.panel input { width: 100%; height: 54px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: #fffaf0; color: #1f1204; font-size: 20px; }
+.sum { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.sum b { display: block; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#done:not(:empty) { padding: 14px 16px; background: var(--ink); color: #fff; }
+
+/* Питання */
+#faq { background: #ffefc2; color: #1f1204; padding: clamp(64px, 11vh, 130px) calc(var(--pad) + var(--r)) clamp(48px, 8vh, 90px) calc(var(--pad) + var(--l)); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 110px); align-items: center; overflow: hidden; }
+#faq h2 { font: 400 clamp(34px, 5vw, 78px)/1 var(--big); text-transform: uppercase; margin-bottom: .6em; }
+#faq dt { font-weight: 700; font-size: 23px; line-height: 1.2; margin-top: 28px; }
+#faq dd { margin-top: 6px; max-width: 36em; text-wrap: pretty; }
+.cell { position: relative; width: min(100%, 560px); justify-self: center; aspect-ratio: .866; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #a8480f; }
+.cell video { width: 100%; height: 100%; object-fit: cover; display: block; }
+footer { position: relative; z-index: 2; background: #1f1204; color: #fff; padding: 26px calc(var(--pad) + var(--r)) calc(26px + var(--b)) calc(var(--pad) + var(--l)); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: 16px; }
+footer a { color: #ffc21a; font-weight: 700; }
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .top nav { display: none; }
+  .say { right: calc(var(--pad) + var(--r)); width: auto; bottom: calc(14px + var(--b)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; align-items: center; }
+  .say h2, .say p.txt { grid-column: 1 / -1; }
+  .say h2 { font-size: 26px; }
+  .say p { margin-top: 4px; }
+  .say .cost { margin: 0; line-height: 1.2; }
+  .cost b { display: block; font-size: 24px; }
+  .say .go { padding: 0 28px; }
+  #hero .comb { left: calc(var(--pad) + var(--l)); bottom: calc(var(--sayh, 230px) + 18px + var(--b)); }
+  /* на телефоні назва стоїть під сотою, а не всередині */
+  .comb, .panel .comb { --w: 54px; --h: 62px; display: flex; justify-content: space-between; width: auto; max-width: 440px; height: auto; margin: 0; }
+  .comb button:nth-child(n) { position: relative; left: auto; top: auto; width: auto; min-width: var(--w); height: auto; padding: calc(var(--h) + 5px) 0 0; color: var(--ink); font-weight: 400; letter-spacing: -.01em; line-height: 1.2; white-space: nowrap; }
+  .comb button::before, .comb button::after { inset: 0 auto auto calc(50% - var(--w) / 2); width: var(--w); height: var(--h); }
+  .comb .a { display: none; } .comb .b { display: inline; }
+  #rik { height: 300vh; }
+  .cap { grid-template-columns: minmax(0, 1fr); }
+  .cap .now { min-height: 2.7em; align-items: start; }
+  .cap h2 { font-size: 27px; }
+  #tags span { font-size: 16px; }
+  #box { display: block; padding-top: 45vh; padding-top: 45svh; padding-bottom: 22px; }
+  .panel { width: auto; max-width: 560px; margin: 0 auto; gap: 14px; }
+  .panel h2 { font-size: 30px; }
+  @media (max-height: 760px) { .panel h2 + p { display: none; } }
+  .panel label { order: 1; }
+  .panel label span { display: none; }
+  .slots { order: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .slots button { display: block; min-height: 58px; padding: 4px 0 6px; line-height: 1.25; font-size: 17px; }
+  .slots output { display: block; }
+  .panel .comb { order: 3; }
+  .sum { order: 4; } #done { order: 5; }
+  #faq { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 350px) { .comb, .panel .comb { --w: 44px; --h: 51px; } .comb button:nth-child(n) { font-size: 14px; letter-spacing: -.03em; } .say h2 { font-size: 24px; } .say .cost { font-size: 16px; } .slots button { letter-spacing: -.03em; font-size: 16px; } .say .go { padding: 0 20px; font-size: 17px; } #tags i { display: none; } #tags span { letter-spacing: -.03em; } }
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) { .cap small { display: none; } }
+@media (max-width: 900px) and (max-height: 640px), (max-aspect-ratio: 1/1) and (max-height: 640px) { .say p.txt { display: none; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .top nav { display: none; }
+  .say { right: auto; width: 34vw; display: block; }
+  .say h2 { font-size: 22px; } .say p.txt { display: none; }
+  .say .cost { margin: 6px 0 10px; }
+  #hero, .stick { min-height: 0; }
+  #hero .comb { left: auto; right: calc(var(--pad) + var(--r)); bottom: calc(10px + var(--b)); width: 296px; --w: 48px; --h: 55px; }
+  .cap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cap h2 { font-size: 22px; } .cap .now { font-size: 18px; min-height: 0; } .cap small, .mon, #tags i { display: none; }
+  #box { display: flex; padding-top: calc(var(--pl) + 16px); }
+  .panel { width: 46vw; margin: 0; }
+}
+</style>
+</head>
+<body>
+<div class="plate" id="plate">Концепт-сайт від <b>Arvis</b>: такого закладу немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<img id="ph" alt="">
+<div id="fly" aria-hidden="true"></div>
+<canvas id="flood" aria-hidden="true"></canvas>
+<main>
+  <section id="hero" aria-label="Мед із пасіки">
+    <h1 class="vh">Жуж — мед із пасіки, пʼять сортів у шестигранних банках</h1>
+    <div class="top"><span class="brand" aria-hidden="true">ЖУЖ</span><nav aria-label="Розділи"><a href="#rik">Рік у банці</a><a href="#box">Зібрати трійку</a><a href="#faq">Питання</a></nav></div>
+    <div class="say" id="say" aria-live="polite">
+      <h2 id="sN">Соняшниковий мед</h2>
+      <p class="txt" id="sT">Яскравий, із ледь помітною кислинкою. Густіє першим: за кілька тижнів уже тримає ложку.</p>
+      <p class="cost"><b id="sP">170 грн</b> за 500 г, приклад ціни</p>
+      <a class="go" href="#box">Зібрати трійку</a>
+    </div>
+    <div class="comb" id="pick" role="group" aria-label="Сорт меду"></div>
+  </section>
+
+  <section id="rik" aria-labelledby="rH">
+    <div class="stick">
+      <p class="mon" id="rM">щойно відкачали</p>
+      <div id="tags"></div>
+      <div class="cap"><h2 id="rH">Мед густіє сам, і це нормально</h2><p class="now" id="rT">Свіжий мед увесь рідкий і прозорий.</p><small>Строки приблизні: залежать від року, погоди й того, де стоїть банка.</small></div>
+    </div>
+  </section>
+
+  <section id="film" aria-labelledby="fH">
+    <div class="stick"><div class="hex" id="hex"><video id="vA" muted loop playsinline preload="none" poster="v/a.jpg" aria-label="Бджоли на стільниках"></video>
+      <div class="t" id="filmT"><h2 id="fH">Тут буде ваша пасіка</h2><p>Вистачить хвилини відео з телефона: вулики, бджоли, свіжий мед. Решту зберемо ми.</p></div></div></div>
+  </section>
+
+  <section id="box" aria-labelledby="bH">
+    <form class="panel" id="panel" novalidate>
+      <div><h2 id="bH">Зберіть трійку</h2><p>Три банки по 500 г. Торкніться банки й виберіть для неї мед.</p></div>
+      <div class="slots" id="slots" role="group" aria-label="Банки в наборі"></div>
+      <div class="comb" id="pick2" role="group" aria-label="Мед для вибраної банки"></div>
+      <label><span>Напис на етикетці</span><input id="txt" maxlength="14" placeholder="Напис, наприклад «для мами»" autocomplete="off" enterkeyhint="done"></label>
+      <div class="sum"><p><b id="tot">610 грн</b>приклад ціни</p><button class="go" type="submit">Замовити</button></div>
+      <p id="done" role="status"></p>
+    </form>
+  </section>
+
+  <section id="faq" aria-labelledby="qH">
+    <div><h2 id="qH">Про мед чесно</h2>
+      <dl>
+        <dt>Мед загус. Він зіпсувався?</dt><dd>Ні. Глюкоза в меді з часом стає кристалами, і в кожного сорту свій строк. Смак лишається, змінюється тільки густота.</dd>
+        <dt>Як зробити його знову рідким?</dt><dd>Поставте банку в теплу воду, не гарячішу за 40 градусів, і дайте час. Окріп і мікрохвильовка мед псують.</dd>
+        <dt>Кому мед не можна?</dt><dd>Дітям до року його не дають зовсім. І тим, у кого алергія на продукти бджільництва.</dd>
+        <dt>Де забрати замовлення?</dt><dd>Тут буде ваша адреса, номер телефону й години роботи.</dd>
+      </dl></div>
+    <div class="cell"><video id="vB" muted loop playsinline preload="none" poster="v/b.jpg" src="v/b.mp4" aria-label="Мед стікає крізь сито"></video></div>
+  </section>
+</main>
+<footer><span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span><span>Квіти, бджоли й відео: Pexels. Банка намальована кодом.</span></footer>
+<script src="jar.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
