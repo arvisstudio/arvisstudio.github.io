@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<script>if (!/still/.test(location.search)) document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Легіт: свято, де слова пишуть у небі</title>
+<meta name="description" content="Концепт-сайт фестивалю повітряних зміїв. Кожен шиє одну літеру, а ввечері всі разом піднімають слово.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2233">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Легіт: свято, де слова пишуть у небі">
+<meta property="og:description" content="Літери-змії з вітрильної тканини, справжній вітер і викрійка вашої літери.">
+<meta property="og:url" content="https://arvisstudio.github.io/portfolio/lehit/">
+<meta property="og:image" content="https://arvisstudio.github.io/portfolio/shots/lehit-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&display=swap">
+<link rel="modulepreload" href="viter.js"><link rel="modulepreload" href="litery.js">
+<style>
+:root { --ink: #0f2233; --red: #ee3a1c; --sun: #ffb91d; --pine: #0b8a5c; --rose: #ffa3c6; --milk: #fff6e6; --sky: #a9dcf7; --pad: clamp(18px, 3.4vw, 56px); --w: 0; --pl: 41px; --f: "Roboto Flex", system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--sky); color: var(--ink); font: 450 18px/1.5 var(--f); font-optical-sizing: auto; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+a { color: inherit; } img, svg, canvas, video { display: block; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2, .big { font-weight: 900; font-stretch: 151%; letter-spacing: -.03em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(33px, 4.7vw, 76px); }
+.t { font-size: clamp(18px, 1.35vw, 21px); max-width: 34em; text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; }
+
+.plate { position: relative; z-index: 5; background: var(--ink); color: #fff; text-align: center; padding: 9px 16px; font-size: 16px; line-height: 1.35; }
+.plate a { display: inline-block; padding: 12px 6px; margin: -12px -6px; color: var(--sun); font-weight: 700; white-space: nowrap; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; background: var(--sky) url(f/p.jpg) center bottom / cover; } @media (max-aspect-ratio: 95/100) { #sky { background-image: url(f/pm.jpg); } }
+#flat { display: none; }
+main { position: relative; z-index: 1; }
+
+/* стрічка з вирізом: форма всіх кнопок */
+.go { position: relative; display: inline-flex; align-items: center; min-height: 60px; padding: 0 44px 2px 30px; border: 0; background: none; color: var(--milk); font: 800 19px/1 var(--f); font-stretch: 112%; text-decoration: none; cursor: pointer; z-index: 0; white-space: nowrap; touch-action: manipulation; transition: transform .16s cubic-bezier(.2, .8, .3, 1); }
+.go::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--b, var(--ink)); clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%); transition: background-color .2s; }
+.go:active { transform: scale(.97); }
+.go.red { --b: var(--red); } .go.milk { --b: var(--milk); color: var(--ink); }
+.lnk { border: 0; background: none; padding: 11px 0; min-height: 44px; font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@media (hover: hover) { .go:hover { transform: translateX(4px); } .go:hover:active { transform: translateX(4px) scale(.97); } .lnk:hover, .top a:hover { text-decoration-thickness: 4px; } }
+
+/* вітер */
+#viter { height: 470vh; margin-top: calc(var(--pl) * -1); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; transition: color .5s; }
+.stage.dark { color: #fff; }
+.top { position: absolute; inset: var(--pl) 0 auto; padding: 18px var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 3; }
+.logo { display: block; padding: 6px 0; } .logo svg { height: 34px; width: auto; overflow: visible; }
+.logo g { transform-box: fill-box; transform-origin: 50% 0; }
+.top nav { display: flex; gap: 6px 30px; }
+.top nav a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 0; }
+.say { position: absolute; left: var(--pad); top: calc(var(--pl) + 92px); width: min(max(560px, 40vw), 100% - 2 * var(--pad)); opacity: 0; transform: translateX(-34px); transition: opacity .22s, transform .3s cubic-bezier(.4, 0, 1, 1); pointer-events: none; }
+.say.on { opacity: 1; transform: none; transition: opacity .45s .1s, transform .7s .1s cubic-bezier(.16, 1, .3, 1); pointer-events: auto; }
+.say h1, .say h2 { font-size: clamp(31px, 3.75vw, 62px); margin-bottom: 14px; }
+.say h2 { font-variation-settings: "slnt" calc(var(--w) * -10); }
+.say b { font-weight: 800; } .say .t { max-width: 25em; }
+.stage.cov .say, .stage.cov .met { opacity: 0; transition: opacity .2s; }
+.hold { position: absolute; left: 50%; bottom: max(34px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3; }
+.met { position: absolute; left: var(--pad); bottom: max(34px, env(safe-area-inset-bottom)); z-index: 3; color: var(--ink); background: #fff; padding: 15px 22px 14px; border-radius: 2px; outline: 1.5px dashed rgba(15, 34, 51, .42); outline-offset: -7px; min-width: 176px; transform-origin: 0 0; transition: opacity .3s; }
+.met b { display: block; font: 900 40px/1 var(--f); font-stretch: 130%; letter-spacing: -.03em; } .met b small { font: 700 17px/1 var(--f); letter-spacing: 0; margin-left: 6px; }
+.met span { font-size: 16px; line-height: 1.3; display: block; margin-top: 4px; }
+
+/* викрійка на червоній тканині */
+#kriy { color: var(--milk); padding: clamp(70px, 9vw, 140px) var(--pad) clamp(120px, 12vw, 190px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px clamp(30px, 5vw, 90px); position: relative; }
+#kriy h2 { margin-bottom: 18px; font-size: clamp(33px, 4.4vw, 72px); }
+.sheet { align-self: start; } .abc { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; margin: 28px -6px 0; max-width: 620px; }
+.abc button { height: 54px; border: 0; background: none; padding: 9px 4px; cursor: pointer; border-radius: 4px; display: grid; place-items: center; }
+.abc svg { height: 32px; max-width: 100%; overflow: visible; fill: none; stroke: var(--milk); stroke-width: 4; stroke-linejoin: round; transition: transform .2s cubic-bezier(.2, .8, .3, 1); }
+.abc [aria-pressed=true] svg { fill: var(--milk); transform: scale(1.12) rotate(-4deg); }
+@media (hover: hover) { .abc button:hover svg { transform: translateY(-3px) rotate(-4deg); } }
+.sheet svg { width: 100%; height: auto; max-height: min(74vh, 700px); overflow: visible; }
+.sheet text { font-family: var(--f); fill: var(--milk); }
+.sheet .k { fill: none; stroke: var(--milk); stroke-linejoin: round; stroke-linecap: round; }
+.pc { transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.js .sheet.new .pc { transition: none; transform: translate(calc(var(--x) * 9px), calc(var(--y) * 9px)) rotate(var(--a)); }
+.pc { transform: translate(calc(var(--x) * 1.5px), calc(var(--y) * 1.5px)); }
+.sheet.sewn .pc { transform: none; }
+.sheet .dr { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .9s .1s cubic-bezier(.3, 0, .2, 1); } .js .sheet.new .dr { stroke-dashoffset: 1; transition: none; }
+.ctl { display: flex; flex-wrap: wrap; gap: 20px 34px; align-items: end; margin-top: 26px; }
+.sw { display: flex; flex-wrap: wrap; gap: 8px; } .sw button { position: relative; width: 52px; height: 52px; border: 0; padding: 0; cursor: pointer; background: var(--milk); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transition: transform .18s; }
+.sw button::before { content: ""; position: absolute; inset: 5px; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50.5%); clip-path: inherit; }
+.sw button[aria-pressed=true] { transform: scale(1.18) rotate(8deg); }
+label { font-weight: 700; display: block; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: min(300px, 72vw); height: 44px; background: none; margin: 0; cursor: pointer; display: block; }
+input[type=range]::-webkit-slider-runnable-track { height: 0; border-top: 3px dashed currentColor; }
+input[type=range]::-moz-range-track { height: 0; border-top: 3px dashed currentColor; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -19px; background: currentColor; border: 0; border-radius: 0; clip-path: polygon(50% 0, 100% 42%, 50% 100%, 0 42%); }
+input[type=range]::-moz-range-thumb { width: 34px; height: 34px; background: currentColor; border: 0; border-radius: 0; clip-path: polygon(50% 0, 100% 42%, 50% 100%, 0 42%); }
+.res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; margin-top: 30px; max-width: 560px; }
+.res b { display: block; font: 900 clamp(27px, 2.7vw, 42px)/1.05 var(--f); font-stretch: 130%; letter-spacing: -.03em; }
+.res span { font-size: 17px; line-height: 1.35; display: block; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin-top: 30px; }
+
+/* край, вирізаний зигзаг-ножицями */
+.zig { position: relative; background: var(--c); }
+.zig::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; margin-bottom: -1px; background: linear-gradient(135deg, transparent 50%, var(--c) 50.5%) 0 0 / 28px 14px, linear-gradient(225deg, transparent 50%, var(--c) 50.5%) 0 0 / 28px 14px; }
+
+.dn::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; margin-top: -1px; z-index: 1; background: linear-gradient(45deg, transparent 50%, var(--c) 50.5%) 0 0 / 28px 14px, linear-gradient(-45deg, transparent 50%, var(--c) 50.5%) 0 0 / 28px 14px; }
+
+/* берег згори */
+#bereh { --c: #c2a37d; color: #fff; height: 118vh; height: 118svh; min-height: 720px; }
+.sea { position: absolute; inset: 0; overflow: hidden; } .sea video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.sea::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(4, 44, 40, .55)); }
+.sh { position: absolute; left: 0; top: 0; fill: rgba(6, 26, 34, .5); filter: blur(5px); will-change: transform; overflow: visible; }
+.pin { position: absolute; z-index: 2; font-weight: 800; font-size: 17px; line-height: 1.2; color: var(--ink); background: var(--pc); padding: 9px 26px 9px 13px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); transform-origin: 0 50%; }
+#bereh .tx { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(70px, 9vh, 110px); display: grid; gap: 16px 60px; }
+
+/* день */
+#den { --c: var(--rose); padding: clamp(70px, 8vw, 120px) var(--pad) clamp(90px, 9vw, 140px); }
+#den .hd { display: grid; gap: 14px 60px; }
+.line { position: relative; margin-top: 36px; }
+.line > svg { width: 100%; height: 100%; overflow: visible; position: absolute; inset: 0; }
+.ev { position: absolute; width: 168px; } .ev .fl { width: 0; }
+.ev h3, .kt h3 { font: 900 23px/1.1 var(--f); font-stretch: 125%; letter-spacing: -.02em; margin: 2px 0 5px; }
+.ev time { font-weight: 800; font-size: 17px; } .ev p { font-size: 17px; line-height: 1.38; }
+.col .ev { width: auto; } .col .now span { display: none; }
+.now { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; } .now span { position: absolute; left: 30px; top: -34px; background: var(--ink); color: #fff; font-weight: 700; font-size: 16px; line-height: 1; padding: 9px 12px; white-space: nowrap; }
+
+/* хто в небі */
+#zmiyi { --c: #fff; padding: clamp(70px, 8vw, 120px) var(--pad) clamp(100px, 10vw, 150px); }
+.kts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
+.kt { position: relative; background: var(--b); color: var(--i, var(--ink)); min-height: 330px; padding: 22px 24px 24px; display: flex; flex-direction: column; justify-content: end; }
+.kt h3 { font-size: clamp(25px, 2.2vw, 34px); } .kt p { font-size: 18px; line-height: 1.4; max-width: 17em; }
+.kt img { position: absolute; width: auto; height: auto; transition: transform .9s cubic-bezier(.16, 1, .3, 1); will-change: transform; }
+@media (hover: hover) { .kt:hover img { transform: var(--h, rotate(-5deg) translate(2%, -4%)); } }
+.k1 img { width: 104%; max-width: none; right: -3%; top: 9%; } .k2 img { height: 74%; right: 4%; top: -7%; } .k3 img { height: 96%; right: 8%; top: 4%; } .k4 img { width: 88%; left: 0; top: 7%; }
+
+/* своє слово */
+#slovo { position: relative; min-height: max(100vh, 720px); min-height: max(100svh, 720px); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(34px, 5vw, 70px) var(--pad) max(30px, env(safe-area-inset-bottom)); }
+#slovo .hd { display: grid; gap: 14px 50px; align-items: end; }
+.word { display: flex; align-items: end; gap: 12px; }
+.word input { width: 100%; max-width: 460px; min-height: 66px; border: 0; border-bottom: 4px dashed var(--ink); border-radius: 0; background: var(--milk); padding: 4px 16px; font: 900 34px/1 var(--f); font-stretch: 151%; letter-spacing: -.01em; text-transform: uppercase; }
+.word input::placeholder { color: rgba(15, 34, 51, .5); }
+.desk { align-self: center; width: min(1080px, 100%); background: #fff; color: var(--ink); padding: 26px 30px; border-radius: 2px; outline: 1.5px dashed rgba(15, 34, 51, .42); outline-offset: -9px; display: grid; gap: 18px 34px; }
+.tk { display: grid; gap: 2px 20px; border: 0; margin: 0; padding: 0; } .tk legend { padding: 0; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.tk label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 8px 0; min-height: 44px; cursor: pointer; font-weight: 450; line-height: 1.35; }
+.tk input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 1px 0 0; background: #c9d2d9; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); cursor: pointer; transition: background-color .15s, transform .2s; } .tk input:checked { background: var(--red); transform: scale(1.12); }
+.tk b { font-weight: 800; display: block; }
+.desk .r { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
+
+/* підвал */
+#niz { --c: var(--ink); color: #fff; padding: 0 var(--pad) 34px; overflow: hidden; overflow: clip; }
+.gar { position: relative; margin: 0 calc(var(--pad) * -1); height: 150px; } .gar svg { position: absolute; left: 50%; top: 0; width: max(100%, 1240px); height: 150px; transform: translateX(-50%); overflow: visible; }
+.gar .hg { transform-box: fill-box; transform-origin: 50% 0; animation: hang 3.4s ease-in-out infinite alternate; animation-delay: var(--d); }
+@keyframes hang { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
+.ft { display: grid; gap: 40px 60px; padding: 40px 0 50px; }
+details { border-top: 1.5px dashed rgba(255, 255, 255, .5); } details:last-child { border-bottom: 1.5px dashed rgba(255, 255, 255, .5); }
+summary { cursor: pointer; padding: 15px 34px 15px 0; font-weight: 700; font-size: 19px; line-height: 1.3; list-style: none; position: relative; } summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 4px; top: 21px; width: 13px; height: 13px; background: var(--sun); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .25s; } details[open] summary::after { transform: rotate(180deg); }
+details p { padding: 0 0 18px; max-width: 34em; }
+.ft h2 { font-size: clamp(30px, 3.6vw, 56px); margin-bottom: 20px; } .ft li { padding: 5px 0; }
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 30px; font-size: 16px; border-top: 0; }
+dialog { border: 0; padding: 40px 36px 36px; max-width: min(520px, 100vw - 32px); background: #fff; color: var(--ink); outline: 1.5px dashed rgba(15, 34, 51, .42); outline-offset: -10px; } dialog::backdrop { background: rgba(15, 34, 51, .6); }
+dialog h2 { font-size: 32px; margin-bottom: 12px; } dialog p { margin-bottom: 20px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nogl #kriy { background: var(--red); } .nogl #slovo { background: url(f/vechir-m.webp) center / cover; } .nogl #slovo .hd { margin-bottom: 0; } .nogl #flat { display: grid; justify-items: center; gap: 14px; padding: 50px 0; } #flat span { display: flex; gap: 1.6vw; } #flat svg { height: min(30vh, 15vw); width: auto; overflow: visible; } .nogl #viter, .still #viter { height: auto; } .nogl .stage, .still .stage { position: relative; }
+
+@media (max-width: 899px) {
+  .top { padding-top: 12px; } .top nav a:not(:last-child) { display: none; } .logo svg { height: 28px; }
+  .say { top: calc(var(--pl) + 62px); } .say .t { font-size: 17px; line-height: 1.42; }
+  .met { left: 50%; bottom: auto; top: auto; display: none; }
+  .hold { bottom: max(26px, env(safe-area-inset-bottom)); } .plate { padding: 8px 8px; }
+  #kriy > div:first-child { display: contents; } #kriy h2, #kriy .abc, #kriy .ctl, #kriy .res, #kriy .acts { margin-top: 0; margin-bottom: 0; } #kriy { gap: 26px; } #kriy .sheet { order: 1; } #kriy .ctl { order: 2; } #kriy .res { order: 3; } #kriy .acts { order: 4; }
+  .k3 img { height: 72%; }
+  #slovo .hd { margin-bottom: 330px; } .desk { padding: 26px 22px 20px; } .desk .r { gap: 6px 20px; } .desk .go { width: 100%; } .desk .r > div { margin: 0 !important; width: 100%; } #wnd { width: 100% !important; }
+  .sh { filter: blur(2.6px); fill: rgba(6, 26, 34, .66); }
+}
+@media (max-width: 520px) { .word input { font-size: 28px; } }
+@media (min-width: 640px) and (max-width: 899px) { .kts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .k1, .k4 { grid-column: span 2; } .k4 { min-height: 400px; } .k4 img { width: 66%; } .k2 img { height: 66%; } }
+@media (min-width: 900px) and (max-width: 1179px) { #den { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 0 60px; } #den .hd { grid-template-columns: minmax(0, 1fr) !important; align-self: start; position: sticky; top: 90px; } #den .line { margin-top: 0; } }
+@media (min-width: 900px) {
+  #kriy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sheet { position: sticky; top: max(24px, 50vh - 370px); }
+  #bereh .tx, #den .hd { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; }
+  #slovo .hd { grid-template-columns: minmax(0, max-content) minmax(0, 420px); justify-content: space-between; }
+  .kts { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(340px, 27vw); } .k1 { grid-column: span 8; } .k2 { grid-column: span 4; grid-row: span 2; } .k3 { grid-column: span 3; } .k4 { grid-column: span 5; }
+  .k1 img { width: 92%; right: 2%; top: 8%; } .k2 img { height: auto; width: 88%; right: 2%; top: -5%; } .k3 img { height: 80%; right: 10%; top: -9%; } .k4 img { width: 83%; top: 3%; }
+  .tk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ft { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
+@media (max-height: 640px) and (min-width: 700px) { .top { padding-top: 12px; } .logo svg { height: 28px; } .say { top: calc(var(--pl) + 64px); width: 44%; } .say h1, .say h2 { font-size: 28px; } .met { display: none; } .hold { bottom: 14px; } .stage { min-height: 340px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="plate">Концепт-сайт від <b>Arvis</b>: такого свята немає, це приклад нашої роботи. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<section id="viter" aria-label="Вітер">
+  <div class="stage" id="stage">
+    <header class="top">
+      <a class="logo" href="#viter" aria-label="Легіт, на початок"></a>
+      <nav aria-label="Розділи"><a href="#kriy">Викрійка</a><a href="#den">Програма</a><a href="#zmiyi">Змії</a><a href="#slovo">Квитки</a></nav>
+    </header>
+    <div class="say on"><h1>Свято, де слова пишуть у небі</h1><p class="t">Кожен шиє одну літеру. Увечері всі разом піднімаємо слово. <b>12–13 червня 2027, піщана коса біля моря.</b></p></div>
+    <div class="say"><h2>Легіт</h2><p class="t"><b>2–3 бали.</b> Шелестить листя, вітер чути обличчям. Стрічки вже тримаються, перші літери пробують злетіти.</p></div>
+    <div class="say"><h2>Вітер</h2><p class="t"><b>4–5 балів.</b> На морі всюди баранці, нитка дзвенить у руках. Найкращий час для великих літер.</p></div>
+    <div class="say"><h2>Буря</h2><p class="t"><b>Від 8 балів.</b> Проти вітру важко йти. Опускаємо всі змії й перечікуємо в шатрі, з чаєм.</p></div>
+    <div class="met num" aria-live="off"><b><i id="ms" style="font-style:normal">3,4</i><small>м/с</small></b><span id="bal">легіт, 3 бали</span></div>
+    <a class="go hold" id="cta" href="#kriy">Взяти літеру</a>
+  </div>
+</section>
+
+<section id="kriy">
+  <div>
+    <h2>Оберіть літеру й&nbsp;зшийте її самі</h2>
+    <p class="t">Викрійку порахує сайт. Тканину, рейки й нитки видамо на місці, поруч сидітиме майстер.</p>
+    <div class="abc" id="abc" role="group" aria-label="Літера"></div>
+    <div class="ctl">
+      <div><label id="swl">Тканина</label><div class="sw" id="sw" role="group" aria-labelledby="swl" style="margin-top:10px"></div></div>
+      <div><label for="siz">Висота <span class="num" id="sizv">160 см</span></label><input type="range" id="siz" min="100" max="240" step="10" value="160"></div>
+    </div>
+    <div class="res num" id="res" aria-live="polite">
+      <div><b id="r1"></b><span>вітрильної тканини</span></div><div><b id="r2"></b><span>карбонових рейок</span></div>
+      <div><b id="r3"></b><span id="r3t">важить готова літера</span></div><div><b id="r4"></b><span>з такого вітру злетить</span></div>
+    </div>
+    <div class="acts"><button class="go milk" id="fly" type="button">Підняти літеру</button><button class="lnk" id="save" type="button">Зберегти викрійку</button></div>
+  </div>
+  <div class="sheet" id="sheet"></div>
+</section>
+
+<section id="bereh" class="zig">
+  <div class="sea" id="sea"><video muted loop playsinline preload="none" poster="v/bereh.jpg" aria-hidden="true"></video></div>
+  <div class="pin" style="--pc:var(--sun)" data-p="8,7,30,4">Шатро, де шиють</div>
+  <div class="pin" style="--pc:#fff" data-p="34,14,8,12.5">Старт літер</div>
+  <div class="pin" style="--pc:var(--rose)" data-p="60,6,46,18">Дитячий край</div>
+  <div class="tx"><h2>Люди на&nbsp;піску, слова над&nbsp;водою</h2><p class="t">Нитка завдовжки сорок метрів, тому літери стоять далеко над хвилями. З берега слово читається рівно, згори видно лише тіні.</p></div>
+</section>
+
+<section id="den" class="zig">
+  <div class="hd"><h2>День тримається на&nbsp;вітрі</h2><p class="t">Зранку море дихає тихо, о третій дме найдужче, надвечір стихає. Програму ми повісили просто на цю криву.</p></div>
+  <div class="line" id="line"></div>
+</section>
+
+<section id="zmiyi" class="zig dn">
+  <h2>Поруч із літерами літають</h2>
+  <div class="kts">
+    <article class="kt k1" style="--b:#a9dcf7"><img src="f/z-skat.webp" width="1358" height="430" alt="Надувний змій-скат із довгим різнобарвним хвостом" loading="lazy"><h3>Скат</h3><p>Без жодної рейки, його надуває вітер. Просить від 4 м/с.</p></article>
+    <article class="kt k2" style="--b:var(--red);--i:var(--milk);--h:rotate(6deg) translate(-2%,-2%)"><img src="f/z-delta.webp" width="868" height="1309" alt="Велика клаптева дельта" loading="lazy"><h3>Дельта</h3><p>Спокійна й слухняна. Стоїть у&nbsp;небі вже за 2 м/с, тож підійде для першого разу.</p></article>
+    <article class="kt k3" style="--b:var(--sun);--h:rotate(4deg) translate(0,-4%)"><img src="f/z-romb.webp" width="359" height="690" alt="Два ромби, рожевий і фіолетовий" loading="lazy"><h3>Ромб</h3><p>Без хвоста крутиться, з хвостом тримається.</p></article>
+    <article class="kt k4" style="--b:var(--pine);--i:var(--milk)"><img src="f/z-ptah.webp" width="985" height="608" alt="Змій-птах із довгими стрічками" loading="lazy"><h3>Птах</h3><p>Махає крилами на кожному пориві.</p></article>
+  </div>
+</section>
+
+<section id="slovo">
+  <div class="hd">
+    <h2>Яке слово піднімемо?</h2>
+    <form class="word" id="wf" autocomplete="off"><label class="vh" for="w">Ваше слово або два, до чотирнадцяти літер</label><input id="w" maxlength="15" value="МРІЯ" placeholder="Слово" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></form>
+  </div>
+  <div id="flat" aria-hidden="true"></div>
+  <form class="desk" id="desk">
+    <fieldset class="tk"><legend>Квиток на два дні, приклад цін</legend>
+      <label><input type="radio" name="t" value="Дивитися"><span><b>Дивитися, вільно</b>Пісок, море, чужі слова</span></label>
+      <label><input type="radio" name="t" value="Літера напрокат" checked><span><b>Напрокат, 240 грн</b>Готова літера на обидва дні</span></label>
+      <label><input type="radio" name="t" value="Зшити свою"><span><b>Зшити свою, 690 грн</b>Тканина, рейки й майстер</span></label>
+    </fieldset>
+    <div class="r"><button class="go red" type="submit">Забронювати місце</button><button class="lnk" type="button" id="card">Зберегти листівку</button><button class="lnk" type="button" id="mix">Інші кольори</button>
+      <div style="margin-left:auto"><label for="wnd" class="vh">Сила вітру</label><input type="range" id="wnd" min="10" max="100" value="38" style="width:min(220px,60vw)" title="Сила вітру"></div></div>
+  </form>
+</section>
+
+<footer id="niz" class="zig">
+  <div class="gar" id="gar" aria-hidden="true"></div>
+  <div class="ft">
+    <div><h2>Лишилося дочекатися вітру</h2><ul><li>Тут буде ваша адреса</li><li>Тут буде ваш номер</li><li>Тут будуть відгуки ваших гостей</li></ul></div>
+    <div>
+      <details><summary>А якщо вітру не буде?</summary><p>Літери ляжуть на пісок, і слово складемо долілиць. Фото згори виходить не гірше.</p></details>
+      <details><summary>Я ніколи не шив</summary><p>Потрібні прямий шов і дві години. Майстер показує перший клапоть, далі ви самі.</p></details>
+      <details><summary>Хто обирає слово дня?</summary><p>Усі, хто взяв літеру. Збираємося в обід, складаємо з того, що є, і голосуємо піднятою рукою.</p></details>
+      <details><summary>Можна з дітьми й собакою?</summary><p>Так. Для дітей є окремий край пляжу з короткими нитками. Собак просимо тримати подалі від леєрів.</p></details>
+    </div>
+  </div>
+  <div class="end"><span>Легіт, концепт-сайт</span><span>Сайт зроблено командою <a style="display:inline-block;padding:11px 6px;margin:-11px -6px" href="https://arvisstudio.github.io">Arvis</a></span></div>
+</footer>
+</main>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dt"></p><form method="dialog" class="acts" style="margin:0"><button class="go" autofocus>Зрозуміло</button><a class="lnk" href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></form></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kreyda" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -5.2 3.9" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<script type="module" src="main.js"></script>
+</body>
+</html>

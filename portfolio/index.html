@@ -42,6 +42,7 @@ h1 { font: 800 clamp(34px, 8.4vw, 88px)/1.02 var(--head); letter-spacing: -.03em
 
 /* палітра робіт і швидкий перехід до кожної */
 .chart { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.chart li:first-child { grid-column: span 2; }
 .chart a { display: flex; flex-direction: column; justify-content: space-between; min-height: 104px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; text-decoration: none; background: var(--c); color: var(--t); }
 .chart b { font: 800 18px/1.1 var(--head); letter-spacing: -.02em; }
 .chart span { font-size: 14px; font-weight: 600; }
@@ -72,7 +73,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: s
 
 @media (min-width: 700px) {
   .chart { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .chart li:nth-child(-n+2) { grid-column: span 2; }
 }
 @media (min-width: 980px) {
   .hero { padding: 72px 0 36px; }
@@ -85,8 +85,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: s
   .end { padding: 96px 0; }
 }
 @media (min-width: 1180px) {
-  .chart { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .chart li:nth-child(-n+2) { grid-column: auto; }
+  .chart { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .chart li:first-child { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chart a:hover { transform: none; } }
 </style>
