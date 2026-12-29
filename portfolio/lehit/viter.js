@@ -29,13 +29,23 @@ void main(){
   float hz = S > .5 ? .455 : .425;
   float sea = smoothstep(hz,hz+.004,q.y)*(1.-smoothstep(hz+.05,hz+.062,q.y))*(1.-smoothstep(.0,.03,w));
   d.x += sea*sin(q.y*1500.+T*(2.+U*4.)+q.x*40.)*.0007*(1.+U*2.);
-  vec2 s = q+d; float up = smoothstep(.03,.0,s.y);
+  vec2 s = q+d; if (s.x < .002) s.x = .004-s.x; if (s.x > .998) s.x = 1.996-s.x; float up = smoothstep(.03,.0,s.y);
   vec3 c = texture(A, clamp(s,.002,.998)).rgb;
   if (up > 0.) c = mix(c, textureLod(A, vec2(clamp(s.x,.02,.98),.02), 6.).rgb, up);
-  float key;
-  if (S > .5) key = max(1.-smoothstep(.34,.6,dot(c,vec3(.35,.5,.15))), smoothstep(hz+.07,hz+.1,q.y))*(1.-up);
-  else key = 1.-smoothstep(.02,.2,c.b-c.r);
-  if (K > .5) { if (key < .01) discard; }
+  float key, front, lum = dot(c,vec3(.35,.5,.15));
+  if (S > .5) front = key = max(1.-smoothstep(.34,.6,lum), smoothstep(.66,.74,q.y))*(1.-up);
+  else {
+    front = key = 1.-smoothstep(.02,.2,c.b-c.r);
+    // дальній пляж лишається за зміями: трава зеленіша або темніша за пісок, а гребінь дюни (.71) уже попереду
+    float band = smoothstep(.462,.468,s.y)*(1.-smoothstep(.7,.712,s.y));
+    if (K > .5 && band > 0.) {
+      vec3 m = textureLod(A, clamp(s,.002,.998), 4.5).rgb;
+      float grass = max(smoothstep(.012,.05,c.g-.5*(c.r+c.b)), (1.-smoothstep(.5,.62,lum))*smoothstep(.487,.495,s.y));
+      grass = max(grass, smoothstep(.035,.065,m.g-.5*(m.r+m.b)));
+      front = min(key, mix(1., grass, band));
+    }
+  }
+  if (K > .5 && front < .01) discard;
   float sky = 1.-smoothstep(hz-.002,hz+.002,q.y);
   if (S < .5) {
     c = mix(c, vec3(min(c.r,1.), c.g, min(c.b, max(c.r,c.g)*1.05)), (1.-key)*key*3.*D);
@@ -57,7 +67,7 @@ void main(){
     c = mix(c, c*vec3(1.06,1.,.93), .6);
   }
   c = mix(c, c*c*(3.-2.*c), .18);
-  o = K > .5 ? vec4(c,1.)*key : vec4(c,1.); o *= G; }`;
+  o = K > .5 ? vec4(c,1.)*front : vec4(c,1.); o *= G; }`;
 
 /* Полотнище: рипстоп, складки, підшитий край. E — скільки екрана накрито */
 const FS_CLOTH = `#version 300 es
@@ -97,44 +107,76 @@ in vec3 p; in vec3 n; in vec2 t; in vec4 c; uniform vec3 S; out vec3 N; out vec2
 void main(){ N=n; v=t; k=c; W=p; float w=(1500.-p.z)/1500.;
   gl_Position = vec4((p.x-S.x*.5)/(S.x*.5), -(p.y+S.z*w-S.y*.5)/(S.y*.5), 0., w); }`;
 
+/* Світло. Удень сонце ліворуч угорі: один бік складки світлий, другий у тіні, але насичений, бо тканина просвічує.
+   Увечері сонце стоїть за словом (J — де саме на екрані), тож кожна літера темнішає від нього вбік. */
 const LIGHT = `
+uniform vec2 J;
 vec3 lit(vec3 c, vec3 n){
-  vec3 L = normalize(mix(vec3(-.5,-.74,-.46), vec3(-.5,-.05,-.86), E));
-  n = normalize(vec3(n.xy*2.3, n.z));
-  float f = max(dot(n,L),0.), b = smoothstep(-.5,1.1,dot(-n,L));
-  vec3 r = c*(.2+.25*f) + pow(c,vec3(1.08))*b*.98;
-  vec3 H = normalize(vec3(-.35,-.8,.55)+vec3(0.,0.,1.));
-  r += pow(max(dot(n,H),0.),26.)*.2*(1.-D*.7);
-  float m = max(r.r,max(r.g,r.b)); if (m > .93) r *= (.93+.07*(1.-exp(-(m-.93)*4.)))/m;
-  r = mix(r, r*vec3(.86,.89,.93), D);
-  r = mix(r, r*vec3(1.04,.94,.86)+vec3(.02,.006,0.), E); r = min(r, vec3(1.));
-  return r; }`;
+  vec3 L = normalize(mix(vec3(-.58,-.52,.63), vec3(-.36,-.76,.54), D));
+  float f = smoothstep(-.42,.62,dot(n,L));
+  float mx = max(c.r,max(c.g,c.b)), sat = smoothstep(.1,.5,(mx-min(c.r,min(c.g,c.b)))/mx); // тінь на білому синювата, на кольорі густа й тепла
+  vec3 r = mix(pow(c,vec3(1.22))*mix(vec3(.70,.73,.80), vec3(.79,.64,.69), sat), c*1.07+vec3(.05,.045,.025), f);
+  r += pow(max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),22.)*.13*(1.-D*.6);
+  if (E > 0.) {
+    vec3 B = normalize(vec3((J-W.xy)/420., -.8));
+    float b = smoothstep(.12,.98,dot(-n,B));
+    r = mix(r, mix(pow(c,vec3(1.22))*.74, pow(c,vec3(1.04))*1.1, b), E);
+  }
+  float m = max(r.r,max(r.g,r.b)); if (m > .95) r *= (.95+.05*(1.-exp(-(m-.95)*4.)))/m;
+  r = mix(r, r*vec3(.90,.91,.94), D);
+  r = mix(r, r*vec3(1.04,.94,.86)+vec3(.02,.006,0.), E);
+  return min(r, vec3(1.)); }`;
 
+/* Літера. B — рельєф: відстань до краю, нахил складок. Z — скільки пікселів в одиниці абетки, X — ширина підрубки */
 const FS_LETTER = `#version 300 es
 precision highp float; in vec3 N; in vec2 v; in vec4 k; in vec3 W; out vec4 o;
-uniform sampler2D A; uniform float D, E, T, X; ${NOISE}
+uniform sampler2D A, B; uniform float D, E, T, U, Z, X; ${NOISE}
 ${LIGHT}
 void main(){ vec4 c = texture(A, v); if (c.a < .02) discard;
-  vec3 n = normalize(N); if (!gl_FrontFacing) n = n;
-  vec2 q = W.xy*.045; float e=.5;
-  q = vec2(q.x*1.3+q.y*.5, q.y*.45); float h = vn(q+vec2(-T*.8,0.)), hx = vn(q+vec2(e-T*.8,0.))-h, hy = vn(q+vec2(-T*.8,e))-h;
-  n = normalize(n+vec3(-hx,-hy*.6,0.)*.26*X);
-  vec3 r = lit(c.rgb/c.a, n); o = vec4(r,1.)*c.a*k.a; }`;
+  vec4 f = texture(B, v); vec3 n = normalize(vec3(N.xy*1.5, N.z)), q = c.rgb/c.a;
+  float d = f.r*12.-2., e = clamp(d*Z/X, 0., 1.), hem = 1.-smoothstep(.82,1.,e);
+  // хвиля вітру біжить навскоси, складки біля швів стоять
+  vec2 w = vec2(W.x*.030+W.y*.011-T*(.7+U), W.y*.010-W.x*.004); float h = vn(w), hx = vn(w+vec2(.35,0.))-h, hy = vn(w+vec2(0.,.35))-h;
+  vec2 r = (f.ba*2.-1.)*1.5 + vec2(v.x-.5,(v.y-.5)*.6)*.85 - vec2(hx,hy*.5)*(.42+U*.45)*(1.-E*.45);
+  n = normalize(n+vec3(r,0.));
+  // підрубаний край: круглий валик, удвічі товща тканина
+  vec2 g = vec2(dFdx(d),-dFdy(d)); g /= max(length(g),1e-4); float t = e*2.-1.;
+  n = normalize(mix(n, vec3(g*t*.95, .45), hem*.9)); q = mix(q, q*(.47+.4*q), hem);
+  // сонце просвічує наскрізь там, де тканина в один шар
+  float sun = smoothstep(.42,.82,vn(v*vec2(1.7,1.4)+vec2(-T*.22,T*.07)+W.x*.002))*(1.-hem)*smoothstep(1.,7.,d)*(1.-D*.75)*(1.-E*.5);
+  vec3 l = lit(q, n); l = mix(l, min(pow(q,vec3(.86))*1.1,vec3(1.)), sun*.42);
+  o = vec4(l,1.)*c.a*k.a; }`;
 
 const FS_FLAT = `#version 300 es
-precision highp float; in vec3 N; in vec2 v; in vec4 k; in vec3 W; out vec4 o; uniform float D, E;
+precision highp float; in vec3 N; in vec2 v; in vec4 k; in vec3 W; out vec4 o; uniform float D, E, Y;
 ${LIGHT}
 void main(){ vec4 c = k;
   if (v.y >= 0.) { // стрічка: виріз ластівкою на кінці
-    float cut = v.y-1.+(.5-abs(v.x-.5))*.16; if (cut > 0.) discard;
-    c.rgb = mix(c.rgb*.9, lit(c.rgb, normalize(N))*1.12, .62); c.rgb *= 1.-.12*smoothstep(.36,.5,abs(v.x-.5));
+    float cut = v.y-1.+(.5-abs(v.x-.5))*Y; if (cut > 0.) discard;
+    vec3 n = normalize(N); if (n.z < 0.) n = -n;
+    vec2 g = vec2(dFdx(v.x),-dFdy(v.x)); g /= max(length(g),1e-5); n = normalize(n+vec3(g*(v.x-.5)*1.5, 0.)); // стрічка вигнута жолобком
+    c.rgb = lit(c.rgb, n)*(1.-.22*smoothstep(.38,.46,abs(v.x-.5)));
   } else c.a *= 1.-smoothstep(.15,.5,abs(v.x-.5));
   o = vec4(c.rgb,1.)*c.a; }`;
 
+/* Тінь слова лягає на дальній пляж: P — середина, масштаб і сплющення, M — середина слова в небі */
+const VS_SHADE = `#version 300 es
+in vec3 p; in vec3 n; in vec2 t; in vec4 c; uniform vec3 S; uniform vec4 P; uniform vec2 M; out vec2 v; out float a;
+void main(){ v=t; a=c.a; vec2 q = vec2(P.x+(p.x-M.x-(p.y-M.y)*.22)*P.z, P.y+(p.y-M.y)*P.w+S.z); gl_Position = vec4(q.x/S.x*2.-1., 1.-q.y/S.y*2., 0., 1.); }`;
+const FS_SHADE = `#version 300 es
+precision highp float; in vec2 v; in float a; out vec4 o; uniform sampler2D A; uniform float G;
+void main(){ float s = 0.; for (int i=-2;i<=2;i++) for (int j=-1;j<=1;j++) s += textureLod(A, v+vec2(float(i)*.034,float(j)*.06), 4.4).a;
+  s = smoothstep(0.,.95,s/15.)*a*G; if (s < .004) discard; o = vec4(vec3(.23,.13,.07)*s, s); }`;
+
 export const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
-/* Малюємо літеру: клапті, шви, нитка, рейки крізь тканину */
-const PAD = 5, PX = 6.2;
+/* Малюємо літеру: клапті, подвійна тканина на швах, рядок, рейки крізь тканину */
+const PAD = 5, PX = 5.4, RL = 2;
+const area2 = d => d.reduce((s, p, i) => { const q = d[(i + 1) % d.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0);
+function inset(d, m) { // той самий клапоть, зменшений на m з кожного боку
+  const s = Math.sign(area2(d)), n = d.length, E = d.map((a, i) => { const b = d[(i + 1) % n], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [a[0] - y / l * m * s, a[1] + x / l * m * s, x / l, y / l]; });
+  return E.map((b, i) => { const a = E[(i + n - 1) % n], c = a[2] * b[3] - a[3] * b[2]; if (Math.abs(c) < .05) return [b[0], b[1]]; const t = ((b[0] - a[0]) * b[3] - (b[1] - a[1]) * b[2]) / c; return [a[0] + a[2] * t, a[1] + a[3] * t]; });
+}
 function sew(l, cols) {
   const c = document.createElement('canvas'), k = PX; c.width = Math.ceil((l.w + PAD * 2) * k); c.height = Math.ceil((100 + PAD * 2) * k);
   const g = c.getContext('2d'); g.scale(k, k); g.translate(PAD, PAD); g.lineJoin = 'round';
@@ -144,17 +186,36 @@ function sew(l, cols) {
     path(p.d); g.fillStyle = cols[p.t]; g.fill(); g.lineWidth = .5; g.strokeStyle = cols[p.t]; g.stroke();
     g.save(); path(p.d); g.clip();
     // клапті кроєні під різним кутом, тому світяться по-різному
-    g.fillStyle = n % 2 ? 'rgba(255,255,255,.09)' : 'rgba(40,0,20,.07)'; g.fillRect(-9, -9, 200, 130);
-    g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = .22; g.beginPath();
+    g.fillStyle = n % 2 ? 'rgba(255,255,255,.07)' : 'rgba(40,0,20,.05)'; g.fillRect(-9, -9, 200, 130);
+    g.strokeStyle = 'rgba(255,255,255,.085)'; g.lineWidth = .2; g.beginPath();
     for (let x = -10; x < l.w + 10; x += 2.6) { g.moveTo(x, -9); g.lineTo(x, 110); } for (let y = -9; y < 110; y += 2.6) { g.moveTo(-9, y); g.lineTo(l.w + 9, y); } g.stroke();
-    path(p.d); g.strokeStyle = 'rgba(40,0,20,.2)'; g.lineWidth = 4.2; g.stroke();
-    path(p.d); g.strokeStyle = 'rgba(255,255,255,.62)'; g.lineWidth = .42; g.setLineDash([1.5, 1]);
-    g.scale(1, 1); g.stroke(); g.setLineDash([]); g.restore();
+    // на шві тканина складена вдвічі: той самий колір, тільки густіший
+    path(p.d); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .62; g.strokeStyle = cols[p.t] == '#fff6e6' ? '#d9c3a6' : cols[p.t]; g.lineWidth = 7; g.stroke(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    path(inset(p.d, 2.75)); g.setLineDash([1.5, .95]); g.lineWidth = .5; g.strokeStyle = 'rgba(50,0,20,.34)'; g.translate(.16, .22); g.stroke(); g.translate(-.16, -.22); g.lineWidth = .34; g.strokeStyle = 'rgba(255,250,240,.78)'; g.stroke(); g.setLineDash([]); g.restore();
   });
   // рейки видно на просвіт
-  g.save(); g.clip(all); g.strokeStyle = 'rgba(30,5,20,.2)'; g.lineWidth = 1.3; g.lineCap = 'round'; g.beginPath();
-  g.moveTo(0, 5); g.lineTo(l.w, 5); g.moveTo(l.w * .06, 97); g.lineTo(l.w * .5, 2); g.lineTo(l.w * .94, 97); g.stroke(); g.restore();
+  g.save(); g.clip(all); g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 6.4); g.lineTo(l.w, 6.4); g.moveTo(l.w * .06, 97); g.lineTo(l.w * .5, 2); g.lineTo(l.w * .94, 97);
+  g.strokeStyle = 'rgba(30,5,20,.09)'; g.lineWidth = 2.6; g.stroke(); g.strokeStyle = 'rgba(30,5,20,.17)'; g.lineWidth = 1.1; g.stroke(); g.restore();
   return c;
+}
+/* Рельєф літери, один раз на літеру: червоний — відстань до зовнішнього краю, синій і альфа — куди хилиться тканина.
+   Кожен клапоть надутий, біля швів дрібні зморшки, з кутів розходяться складки. */
+function relief(l) {
+  const w = Math.ceil((l.w + PAD * 2) * RL), h = Math.ceil((100 + PAD * 2) * RL), im = new ImageData(w, h), D = im.data, on = (d, x, y) => { let c = false; for (let i = 0, j = d.length - 1; i < d.length; j = i++) if ((d[i][1] > y) != (d[j][1] > y) && x < (d[j][0] - d[i][0]) * (y - d[i][1]) / (d[j][1] - d[i][1]) + d[i][0]) c = !c; return c; };
+  const P = l.p.map(({ d }) => ({ d, s: Math.sign(area2(d)), x0: Math.min(...d.map(q => q[0])), x1: Math.max(...d.map(q => q[0])), y0: Math.min(...d.map(q => q[1])), y1: Math.max(...d.map(q => q[1])), e: d.map((a, i) => { const b = d[(i + 1) % d.length], x = b[0] - a[0], y = b[1] - a[1], n = Math.hypot(x, y) || 1; return [a[0], a[1], x / n, y / n, n]; }) }));
+  const out = []; // зовнішній контур без внутрішніх швів
+  P.forEach((p, k) => p.e.forEach(([ax, ay, ux, uy, n]) => { const cut = [0, n]; P.forEach((r, m) => m != k && r.d.forEach(([x, y]) => { const t = (x - ax) * ux + (y - ay) * uy; if (t > .2 && t < n - .2 && Math.abs((x - ax) * uy - (y - ay) * ux) < .3) cut.push(t); })); cut.sort((a, b) => a - b);
+    for (let i = 1; i < cut.length; i++) { const a = cut[i - 1], b = cut[i], m = (a + b) / 2, x = ax + ux * m + uy * .4 * p.s, y = ay + uy * m - ux * .4 * p.s; if (!P.some((r, m) => m != k && on(r.d, x, y))) out.push([ax + ux * a, ay + uy * a, ux, uy, b - a]); } }));
+  for (let j = 0, o = 0; j < h; j++) for (let i = 0; i < w; i++, o += 4) {
+    const x = (i + .5) / w * (l.w + PAD * 2) - PAD, y = (j + .5) / h * (100 + PAD * 2) - PAD; let m = 1e9;
+    for (const [ax, ay, ux, uy, n] of out) { let t = (x - ax) * ux + (y - ay) * uy; t = t < 0 ? 0 : t > n ? n : t; const dx = x - ax - ux * t, dy = y - ay - uy * t, q = dx * dx + dy * dy; if (q < m) m = q; }
+    m = Math.sqrt(m); const k = P.findIndex(p => x >= p.x0 && x <= p.x1 && y >= p.y0 && y <= p.y1 && on(p.d, x, y)); let gx = 0, gy = 0;
+    if (k >= 0) { let near = 1e9, s = 0, tx = 0, ty = 0, id = 0; P[k].e.forEach(([ax, ay, ux, uy, n], z) => { let t = (x - ax) * ux + (y - ay) * uy; t = t < 0 ? 0 : t > n ? n : t; const dx = x - ax - ux * t, dy = y - ay - uy * t, q = Math.hypot(dx, dy) || .01, f = Math.exp(-q / 6.5); gx -= dx / q * f; gy -= dy / q * f; if (q < near) { near = q; s = t; tx = ux; ty = uy; id = z; }
+        const cx = x - ax, cy = y - ay, r = Math.hypot(cx, cy); if (r < 40 && r > .5) { const a = Math.sin(Math.atan2(cy, cx) * 8 + z * 2.3 + k) * Math.exp(-r / 12) * Math.min(1, r / 7) * .10; gx -= cy / r * a; gy += cx / r * a; } });
+      const a = Math.exp(-near / 2.6) * Math.cos(s * (1.02 + .13 * Math.sin(s * .31 + id)) + id * 1.7) * .19; gx += tx * a; gy += ty * a; } else m = -m;
+    D[o] = Math.max(0, Math.min(255, (m + 2) / 12 * 255)); D[o + 1] = 0; D[o + 2] = Math.max(0, Math.min(255, (gx * .5 + .5) * 255)); D[o + 3] = Math.max(0, Math.min(255, (gy * .5 + .5) * 255));
+  }
+  return im;
 }
 
 export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
@@ -163,7 +224,7 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
   const prog = (vs, fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); }
     ['p', 'n', 't', 'c'].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p));
     const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
-  const pPlate = prog(VS_FULL, FS_PLATE), pCloth = prog(VS_FULL, FS_CLOTH), pLet = prog(VS_MESH, FS_LETTER), pFlat = prog(VS_MESH, FS_FLAT);
+  const pPlate = prog(VS_FULL, FS_PLATE), pCloth = prog(VS_FULL, FS_CLOTH), pLet = prog(VS_MESH, FS_LETTER), pFlat = prog(VS_MESH, FS_FLAT), pShade = prog(VS_SHADE, FS_SHADE);
   const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   const quad = gl.createVertexArray(); gl.bindVertexArray(quad); const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const tex = (img, pre) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!pre); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -172,8 +233,10 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
     [[0, 3, 0], [1, 3, 12], [2, 2, 24], [3, 4, 32]].forEach(([i, n, of]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 48, of); });
     let e = null; if (idx) { e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); } gl.bindVertexArray(null); return { a, b, e }; };
 
+  const rels = new Map(), rel = ch => { let t = rels.get(ch); if (!t) rels.set(ch, t = tex(relief(LIT[ch]))); return t; };
+
   let W = 1, H = 1, R = 1;
-  const S = { oy: 0, t: 0, U: .3, gust: 0, storm: 0, clouds: 0, warm: 0, cover: 0, clothY: 0, clothCol: hex('#ee3a1c'), plate: null, plateB: null, sunset: false, rect: [0, 0, 1, 1], anchor: [0, 0, .04], lines: 1, px: -1e4, py: -1e4, pv: [0, 0], fade: 1 };
+  const S = { oy: 0, t: 0, U: .3, gust: 0, storm: 0, clouds: 0, warm: 0, cover: 0, clothY: 0, clothCol: hex('#ee3a1c'), plate: null, plateB: null, sunset: false, rect: [0, 0, 1, 1], anchor: [0, 0, .04], lines: 1, px: -1e4, py: -1e4, pv: [0, 0], fade: 1, sun: [0, 0], shade: null, floor: 1e5, top: -1e5 };
   const kites = []; // усі змії в небі, і нові, і ті, що відлітають
 
   class Kite {
@@ -191,7 +254,7 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
         this.v[n * 12 + 6] = i / nx; this.v[n * 12 + 7] = j / ny;
       }
       const idx = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-      this.ni = idx.length; this.m = meshVAO(this.v.byteLength, new Uint16Array(idx)); this.tex = tex(sew(l, cols), true);
+      this.ni = idx.length; this.m = meshVAO(this.v.byteLength, new Uint16Array(idx)); this.tex = tex(sew(l, cols), true); this.rel = rel(ch); this.up = 0;
       // звідки звисають хвости: дві крайні нижні точки літери
       const low = l.p.flatMap(p => p.d).filter(q => q[1] > 94).map(q => q[0]), a = Math.min(...low), b = Math.max(...low);
       this.feet = [a + 4, b - 4].map(x => x - l.w / 2);
@@ -211,8 +274,9 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
       // уся літера: пружина до свого місця, пориви, нахил
       const g1 = Math.sin(t * .9 + q * 5) * .6 + Math.sin(t * 1.7 + q * 9) * .4, g2 = Math.sin(t * .7 + q * 3.3) * .6 + Math.sin(t * 2.3 + q * 7) * .4, sc = T.s * 100;
       const near = Math.exp(-(((S.px - this.pos[0]) / (sc * .8)) ** 2) - (((S.py - this.pos[1]) / (sc * .8)) ** 2));
-      const tx = T.x + g1 * sc * (.03 + .07 * U), ty = T.y + g2 * sc * (.03 + .06 * U), tz = (T.z || 0) + g1 * 30 * U, K = this.leave ? 5 : 16, C = this.leave ? 2.2 : 5.2;
+      const tx = T.x + g1 * sc * (.03 + .07 * U), ty = Math.max(T.y + g2 * sc * (.03 + .06 * U), this.leave ? -1e5 : S.top + this.up), tz = (T.z || 0) + g1 * 30 * U, K = this.leave ? 5 : 16, C = this.leave ? 2.2 : 5.2;
       const f = [(tx - this.pos[0]) * K + S.pv[0] * near * 7, (ty - this.pos[1]) * K + S.pv[1] * near * 7, (tz - this.pos[2]) * K - near * Math.hypot(...S.pv) * 2];
+      const over = S.top + this.up - this.pos[1]; if (over > 0 && !this.leave) f[1] += over * 90 - Math.min(0, this.vel[1]) * 12; // вище меню не злітати
       for (let i = 0; i < 3; i++) { this.vel[i] += (f[i] - this.vel[i] * C) * dt; this.pos[i] += this.vel[i] * dt; }
       this.s += (T.s - this.s) * Math.min(1, dt * 4);
       const rt = [-.16 - .2 * U + g2 * .1 * (.4 + U), .2 + .16 * U + g1 * .17 * (.4 + U), (T.r || 0) + g1 * .035 * (.5 + U * 1.6) + this.vel[0] / sc * .05];
@@ -244,7 +308,7 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
     tail(dt, U, t) {
       this.M = this.mat(); const q = this.seed, sc = this.s * 100;
       this.tails.forEach((T, ti) => {
-        const h = this.at(this.feet[ti], 49), n = T.n, L = sc * T.len * (this.to.l || 1) / n;
+        const h = this.at(this.feet[ti], 49), n = T.n, full = sc * T.len * (this.to.l || 1), want = Math.min(full, Math.max(sc * .45, (S.floor - h[1]) * 1.12)); T.L = T.p ? T.L + (want - T.L) * Math.min(1, dt * 3) : want; const L = T.L / n; // кінець стрічки лишається на видноті
         if (!T.p) { T.p = new Float32Array(n * 3); T.o = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const d = i * L; T.p.set([h[0] + d * (.25 + U * .6), h[1] + d * (.95 - U * .5), h[2] - d * .1], i * 3); } T.o.set(T.p); }
         const { p, o } = T, dd = dt * dt; const wx = (U * 2600 + 60) * sc / 260, gy = 1050 * sc / 260;
         for (let i = 1; i < n; i++) {
@@ -253,18 +317,20 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
           p[a] += (x - o[a]) * dr + (wx * (.75 + .3 * Math.sin(t * .8 + q)) + w * 300 * U) * dd; p[a + 1] += (y - o[a + 1]) * dr + (gy * (1 - U * .35) + w * wx * .85) * dd; p[a + 2] += (z - o[a + 2]) * dr + Math.cos(ph * .9 + ti) * wx * .6 * dd;
           o[a] = x; o[a + 1] = y; o[a + 2] = z;
         }
-        for (let it = 0; it < 7; it++) { p[0] = h[0]; p[1] = h[1]; p[2] = h[2]; for (let i = 1; i < n; i++) { const a = i * 3, b = a - 3, x = p[a] - p[b], y = p[a + 1] - p[b + 1], z = p[a + 2] - p[b + 2], d = Math.hypot(x, y, z) || 1, m = (d - L) / d, k = i == 1 ? 1 : .55; p[a] -= x * m * k; p[a + 1] -= y * m * k; p[a + 2] -= z * m * k; if (i > 1) { p[b] += x * m * (1 - k); p[b + 1] += y * m * (1 - k); p[b + 2] += z * m * (1 - k); } } }
+        for (let it = 0; it < 7; it++) { p[0] = h[0]; p[1] = h[1]; p[2] = h[2]; for (let i = 1; i < n; i++) { const a = i * 3, b = a - 3, x = p[a] - p[b], y = p[a + 1] - p[b + 1], z = p[a + 2] - p[b + 2], d = Math.hypot(x, y, z) || 1, m = (d - L) / d, k = i == 1 ? 1 : .55; p[a] -= x * m * k; p[a + 1] -= y * m * k; p[a + 2] -= z * m * k; if (i > 1) { p[b] += x * m * (1 - k); p[b + 1] += y * m * (1 - k); p[b + 2] += z * m * (1 - k); } }
+          for (let i = 2; i < n; i++) { const a = i * 3, b = a - 6, x = p[a] - p[b], y = p[a + 1] - p[b + 1], z = p[a + 2] - p[b + 2], d = Math.hypot(x, y, z) || 1, m = d < L * 1.86 ? (d - L * 1.86) / d * .5 : 0; if (m) { p[a] -= x * m; p[a + 1] -= y * m; p[a + 2] -= z * m; } } } // тканина не складається в грудку
       });
     }
     fill() {
-      const { p, v, nx, ny, N } = this, M = this.M = this.mat(), W1 = nx + 1, al = this.alpha;
+      const { p, v, nx, ny, N } = this, M = this.M = this.mat(), W1 = nx + 1, al = this.alpha; let hi = 1e9;
       for (let j = 0, n = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, n++) {
         const a = n * 3, w = this.world(p[a], p[a + 1], p[a + 2]);
         const l = (i ? n - 1 : n) * 3, r = (i < nx ? n + 1 : n) * 3, u = (j ? n - W1 : n) * 3, d = (j < ny ? n + W1 : n) * 3;
         const ax = p[r] - p[l], ay = p[r + 1] - p[l + 1], az = p[r + 2] - p[l + 2], bx = p[d] - p[u], by = p[d + 1] - p[u + 1], bz = p[d + 2] - p[u + 2];
         let x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx; const q = Math.hypot(x, y, z) || 1; x /= q; y /= q; z /= q;
-        v.set(w, n * 12); v[n * 12 + 3] = M[0] * x + M[1] * y + M[2] * z; v[n * 12 + 4] = M[3] * x + M[4] * y + M[5] * z; v[n * 12 + 5] = M[6] * x + M[7] * y + M[8] * z; v[n * 12 + 11] = al;
+        if (w[1] < hi) hi = w[1]; v.set(w, n * 12); v[n * 12 + 3] = M[0] * x + M[1] * y + M[2] * z; v[n * 12 + 4] = M[3] * x + M[4] * y + M[5] * z; v[n * 12 + 5] = M[6] * x + M[7] * y + M[8] * z; v[n * 12 + 11] = al;
       }
+      this.up = this.pos[1] - hi - PAD * this.s;
       gl.bindBuffer(gl.ARRAY_BUFFER, this.m.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, v);
     }
   }
@@ -272,11 +338,13 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
   // стрічки й леєри в одному буфері
   const FM = 26000, fb = new Float32Array(FM * 12), fm = meshVAO(fb.byteLength); let fn = 0;
   const push = (x, y, z, nx, ny, nz, u, v, c, a) => { if (fn >= FM) return; const i = fn++ * 12; fb[i] = x; fb[i + 1] = y; fb[i + 2] = z; fb[i + 3] = nx; fb[i + 4] = ny; fb[i + 5] = nz; fb[i + 6] = u; fb[i + 7] = v; fb[i + 8] = c[0]; fb[i + 9] = c[1]; fb[i + 10] = c[2]; fb[i + 11] = a; };
+  const ta = new Float32Array(60), tb = new Float32Array(60);
   function ribbon(k, T, ti, t) {
-    const { p, n } = T, wd = k.s * 100 * .058, U = S.U; let pr = null;
+    const { p: P, n } = T, wd = k.s * 100 * .054 * Math.min(1, .62 + T.L / (k.s * 100) * .38), U = S.U; let pr = null, p = P;
+    for (let z = 0; z < 3; z++) { const q = z % 2 ? tb : ta; for (let i = 0; i < n * 3; i++) q[i] = i < 3 || i >= n * 3 - 3 ? p[i] : p[i] * .5 + (p[i - 3] + p[i + 3]) * .25; p = q; } // без зламів на коротких стрічках
     for (let i = 0; i < n; i++) {
-      const a = i * 3, b = Math.min(n - 1, i + 1) * 3, c = Math.max(0, i - 1) * 3; let x = p[b] - p[c], y = p[b + 1] - p[c + 1], z = p[b + 2] - p[c + 2]; const d = Math.hypot(x, y, z) || 1; x /= d; y /= d; z /= d;
-      const tw = Math.sin(i * .42 - t * (3 + U * 4) + k.seed * 8 + ti * 2) * (.35 + U * .75) * Math.min(1, i / 4), ct = Math.cos(tw), st = Math.sin(tw);
+      const a = i * 3, b = Math.min(n - 1, i + 2) * 3, c = Math.max(0, i - 2) * 3; let x = p[b] - p[c], y = p[b + 1] - p[c + 1], z = p[b + 2] - p[c + 2]; const d = Math.hypot(x, y, z) || 1; x /= d; y /= d; z /= d;
+      const tw = Math.sin(i * .42 - t * (3 + U * 4) + k.seed * 8 + ti * 2) * (.35 + U * .75) * Math.min(1, i / 4) * (1 - .9 * Math.max(0, Math.min(1, (i / n - .55) / .35))), ct = Math.cos(tw), st = Math.sin(tw);
       let sx = y * ct, sy = -x * ct, sz = st; const q = sx * x + sy * y + sz * z; sx -= q * x; sy -= q * y; sz -= q * z; const m = Math.hypot(sx, sy, sz) || 1; sx /= m; sy /= m; sz /= m;
       const nx = y * sz - z * sy, ny = z * sx - x * sz, nz = x * sy - y * sx, cur = [[p[a] - sx * wd, p[a + 1] - sy * wd, p[a + 2] - sz * wd], [p[a] + sx * wd, p[a + 1] + sy * wd, p[a + 2] + sz * wd], nx, ny, nz, i / (n - 1)];
       if (pr) for (const [s, e] of [[pr, 0], [cur, 0], [pr, 1], [pr, 1], [cur, 0], [cur, 1]]) push(...s[e], s[2], s[3], s[4], e, s[5], T.c, k.alpha);
@@ -305,10 +373,15 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
       const cf = fn;
       if (S.lines > .01) ord.forEach(k => { if (k.leave) return; const [bx, by] = k.br, b = k.world(bx, by, 30), c = [1, 1, 1], al = .85 * S.lines * k.alpha; k.hold.forEach(h => cord(k.at(h[0], h[1]), b, 0, .75, c, al)); cord(b, [S.anchor[0] + (k.pos[0] - W / 2) * S.anchor[2], S.anchor[1], 0], 30 - S.U * 24, .95, c, al); });
       gl.bindBuffer(gl.ARRAY_BUFFER, fm.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, fb, 0, fn * 12);
+      if (S.shade && !S.sunset) { // тінь слова на піску
+        const on = ord.filter(k => !k.leave), n = on.length || 1, u = pShade.u; let my = 0, mx = 0; on.forEach(k => { my += k.pos[1] / n; mx += k.pos[0] / n; });
+        gl.useProgram(pShade.p); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(u.A, 0); gl.uniform3f(u.S, W, H, S.oy); gl.uniform4f(u.P, ...S.shade); gl.uniform2f(u.M, mx, my); gl.uniform1f(u.G, .58 * (1 - S.storm * .62) * S.lines);
+        on.forEach(k => { gl.bindVertexArray(k.m.a); gl.bindTexture(gl.TEXTURE_2D, k.tex); gl.drawElements(gl.TRIANGLES, k.ni, gl.UNSIGNED_SHORT, 0); });
+      }
       let from = 0;
       ord.forEach((k, i) => {
-        bind(pFlat, fm.a); gl.uniform3f(pFlat.u.S, W, H, S.oy); gl.uniform1f(pFlat.u.D, S.storm); gl.uniform1f(pFlat.u.E, S.warm); gl.drawArrays(gl.TRIANGLES, from, marks[i] - from); from = marks[i];
-        bind(pLet, k.m.a); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, k.tex); gl.uniform1i(pLet.u.A, 0); gl.uniform3f(pLet.u.S, W, H, S.oy); gl.uniform1f(pLet.u.D, S.storm); gl.uniform1f(pLet.u.E, S.warm); gl.uniform1f(pLet.u.T, S.t); gl.uniform1f(pLet.u.X, .6 + S.U); gl.drawElements(gl.TRIANGLES, k.ni, gl.UNSIGNED_SHORT, 0);
+        bind(pFlat, fm.a); gl.uniform3f(pFlat.u.S, W, H, S.oy); gl.uniform1f(pFlat.u.D, S.storm); gl.uniform1f(pFlat.u.E, S.warm); gl.uniform1f(pFlat.u.Y, Math.min(.5, k.s * 100 * .13 / (k.tails[0].L || 300))); gl.uniform2f(pFlat.u.J, S.sun[0], S.sun[1] - S.oy); gl.drawArrays(gl.TRIANGLES, from, marks[i] - from); from = marks[i];
+        bind(pLet, k.m.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, k.rel); gl.uniform1i(pLet.u.B, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, k.tex); gl.uniform1i(pLet.u.A, 0); gl.uniform3f(pLet.u.S, W, H, S.oy); gl.uniform1f(pLet.u.D, S.storm); gl.uniform1f(pLet.u.E, S.warm); gl.uniform1f(pLet.u.T, S.t); gl.uniform1f(pLet.u.U, S.U); gl.uniform1f(pLet.u.Z, k.s); gl.uniform1f(pLet.u.X, W < 700 ? 3 : 3.8); gl.uniform2f(pLet.u.J, S.sun[0], S.sun[1] - S.oy); gl.drawElements(gl.TRIANGLES, k.ni, gl.UNSIGNED_SHORT, 0);
       });
       plate(true);
       if (fn > cf) { bind(pFlat, fm.a); gl.uniform3f(pFlat.u.S, W, H, S.oy); gl.drawArrays(gl.TRIANGLES, cf, fn - cf); }
@@ -317,7 +390,7 @@ export function viter(cv, { dpr = 1.5, preserve = false } = {}) {
   }
   let acc = 0;
   return {
-    S, kites, gl, tex, Kite, draw,
+    S, kites, gl, tex, Kite, draw, warm: rel,
     size(w, h, r = dpr) { W = w; H = h; R = r; const a = Math.round(w * r), b = Math.round(h * r); if (cv.width != a || cv.height != b) { cv.width = a; cv.height = b; } },
     step(dt) {
       acc = Math.min(acc + dt, .05); const h = 1 / 60;
