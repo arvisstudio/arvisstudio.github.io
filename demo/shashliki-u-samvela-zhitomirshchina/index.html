@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Шашлики у Самвела — шашлик на виніс у Хажині</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coal:#1c1714;--coal2:#27201b;--ember:#c9562c;--ember-d:#a8431f;
+  --cream:#f6efe4;--paper:#fbf7f0;--ink:#2a221d;--muted:#6f6158;--line:#e4d8c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.15;font-weight:700}
+h2{font-size:clamp(28px,6vw,42px);margin-bottom:12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--muted);max-width:560px}
+
+.demo{background:#000;color:#ddd;font-size:14px;text-align:center;padding:8px 16px;line-height:1.4}
+.demo a{color:#fff;font-weight:700}
+
+header{position:sticky;top:0;z-index:20;background:var(--coal);color:var(--cream);border-bottom:1px solid #3a302a}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--ember)}
+.links{display:none;gap:24px;margin-left:auto}
+.links a{text-decoration:none;opacity:.85}
+.links a:hover{opacity:1}
+.hcall{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--ember);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 16px;height:44px;border-radius:999px}
+.hcall svg{width:18px;height:18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:background .2s,transform .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--ember);color:#fff}
+.btn-main:hover{background:var(--ember-d)}
+.btn-ghost{border:1.5px solid rgba(246,239,228,.4);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream)}
+
+/* hero */
+.hero{position:relative;background:var(--coal);color:var(--cream);overflow:hidden;padding:56px 0 0}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(ellipse at 50% 100%,rgba(201,86,44,.45),rgba(201,86,44,0) 65%);pointer-events:none}
+.hero .wrap{position:relative}
+.place{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:#d9c9b6;margin-bottom:18px}
+.place svg{width:18px;height:18px}
+.hero h1{font-size:clamp(40px,11vw,88px);letter-spacing:-.02em;max-width:9.5em}
+.hero h1 em{font-style:normal;color:var(--ember)}
+.hero p{font-size:19px;color:#e6d9c8;max-width:470px;margin:20px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.skewer{display:block;width:100%;max-width:980px;margin:48px auto 0;height:auto}
+
+/* menu */
+.menu{background:var(--paper)}
+.group{margin-top:40px}
+.group h3{font-size:20px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.group h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;gap:14px}
+.item{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.item img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
+.mark{width:92px;height:92px;border-radius:12px;flex:none;background:var(--cream);display:grid;place-items:center;color:var(--ember)}
+.mark svg{width:44px;height:44px}
+.item h4{font-size:18px;font-weight:700;line-height:1.3}
+.item p{font-size:16px;color:var(--muted);line-height:1.45;margin-top:2px}
+.price{margin-top:6px;font-weight:700;font-size:18px;color:var(--ember-d)}
+.price small{font-weight:600;color:var(--muted);font-size:15px}
+.note{margin-top:28px;font-size:16px;color:var(--muted);border-left:3px solid var(--ember);padding-left:14px}
+
+/* about */
+.about{background:var(--cream)}
+.about .wrap{display:grid;gap:32px;align-items:center}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.about p{margin-top:14px;max-width:520px}
+
+/* why */
+.why{background:var(--coal);color:var(--cream)}
+.why .lead{color:#cbbba8}
+.points{display:grid;gap:28px;margin-top:36px}
+.pt svg{width:36px;height:36px;color:var(--ember);margin-bottom:12px}
+.pt h3{font-size:19px;margin-bottom:6px}
+.pt p{color:#cbbba8}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.gal img,.gal .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.gal .ph{background:var(--coal2);color:#cbbba8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;font-size:15px;line-height:1.35}
+.gal .ph svg{width:40px;height:40px;color:var(--ember)}
+
+/* reviews */
+.reviews{background:var(--cream)}
+.rv{display:grid;gap:14px;margin-top:28px}
+.rcard{border:1.5px dashed #cdbca6;border-radius:16px;padding:24px;color:var(--muted)}
+.rcard .q{font-family:Unbounded,sans-serif;font-size:40px;line-height:1;color:var(--ember);opacity:.5}
+.rcard .bar{height:10px;border-radius:6px;background:#e9dfd1;margin-top:10px}
+.rcard .bar.s{width:60%}
+
+/* contacts */
+.contacts .wrap{display:grid;gap:32px}
+.clist{list-style:none;display:grid;gap:18px;margin-top:24px}
+.clist li{display:flex;gap:14px;align-items:flex-start}
+.clist svg{width:24px;height:24px;color:var(--ember);flex:none;margin-top:3px}
+.clist b{display:block;font-size:15px;color:var(--muted);font-weight:600}
+.clist a{font-weight:700;text-decoration:none}
+.map{width:100%;height:340px;border:0;border-radius:20px;background:var(--cream)}
+
+footer{background:var(--coal);color:#bfae9b;padding:36px 0 110px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--cream)}
+
+.sticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;display:flex;justify-content:center;min-height:56px;border-radius:999px;background:var(--ember);color:#fff;font-weight:700;font-size:18px;text-decoration:none;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(28,23,20,.3);transform:translateY(140%);transition:transform .3s}
+.sticky.on{transform:none}
+.sticky svg{width:22px;height:22px}
+
+@media (min-width:760px){
+  .links{display:flex}
+  .hcall{margin-left:8px}
+  .hero{padding-top:88px}
+  .grid{grid-template-columns:1fr 1fr}
+  .about .wrap{grid-template-columns:1.1fr 1fr;gap:56px}
+  .points{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .rv{grid-template-columns:repeat(3,1fr)}
+  .contacts .wrap{grid-template-columns:1fr 1.3fr;align-items:start}
+  .map{height:420px}
+  section{padding:96px 0}
+  .sticky{display:none}
+  footer{padding-bottom:36px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Це демо-сайт від <b>Arvis</b> — так може виглядати сайт «Шашлики у Самвела». <a href="https://t.me/arvisstudio_bot">Замовити</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-6.8 0-4.2-3-6.7-4.5-9.7-.6 2.3-1.8 3.6-3.2 4.2C11.8 6.6 10.5 4 8.5 2 8.8 6 5 8.6 5 15.2 5 19.2 8 22 12 22z"/><path d="M12 22c-1.7 0-3-1.3-3-3.2 0-2 1.6-3 2.2-4.8 1 1.3 3.8 2.4 3.8 4.8 0 1.9-1.3 3.2-3 3.2z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-meat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><rect x="5" y="8" width="4" height="8" rx="1.5"/><rect x="10.5" y="7.5" width="4" height="9" rx="1.5"/><rect x="16" y="8" width="3.5" height="8" rx="1.5"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.5 12h-9L6 8z"/><path d="M9 4c0 1 1 1 1 2M13 4c0 1 1 1 1 2"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Шашлики <span>у Самвела</span></a>
+    <nav class="links"><a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+    <a class="hcall" href="tel:+380984642400"><svg><use href="#i-phone"/></svg>Зателефонувати</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="place"><svg><use href="#i-pin"/></svg>Хажин, вул. Братів Цилінських, 42</div>
+    <h1>Шашлики <em>у Самвела</em></h1>
+    <p>Шашлик з мангалу на виніс. Подзвоніть, замовте — і заберіть гарячим.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="tel:+380984642400"><svg><use href="#i-phone"/></svg>Замовити по телефону</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=%D0%B2%D1%83%D0%BB.%20%D0%91%D1%80%D0%B0%D1%82%D1%96%D0%B2%20%D0%A6%D0%B8%D0%BB%D1%96%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D1%85%2042%2C%20%D0%A5%D0%B0%D0%B6%D0%B8%D0%BD%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Як дістатися</a>
+    </div>
+  </div>
+  <svg class="skewer" viewBox="0 0 980 170" aria-hidden="true">
+    <g fill="none" stroke="#6d5a4c" stroke-width="2" stroke-linecap="round" opacity=".6">
+      <path d="M250 70c-14-18 10-30-4-50"/><path d="M490 62c-14-18 10-30-4-50"/><path d="M720 70c-14-18 10-30-4-50"/>
+    </g>
+    <line x1="30" y1="112" x2="950" y2="112" stroke="#b9a48e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="40" cy="112" r="11" fill="none" stroke="#b9a48e" stroke-width="5"/>
+    <g>
+      <rect x="150" y="80" width="92" height="66" rx="22" fill="#8a3a1c"/><rect x="160" y="86" width="72" height="20" rx="10" fill="#b2532a" opacity=".7"/>
+      <rect x="258" y="86" width="40" height="54" rx="12" fill="#d9a441"/>
+      <rect x="314" y="76" width="100" height="72" rx="24" fill="#7a3218"/><rect x="326" y="83" width="76" height="20" rx="10" fill="#a9492a" opacity=".7"/>
+      <rect x="430" y="88" width="36" height="50" rx="14" fill="#c9562c"/>
+      <rect x="482" y="78" width="96" height="70" rx="22" fill="#8a3a1c"/><rect x="494" y="85" width="72" height="20" rx="10" fill="#b2532a" opacity=".7"/>
+      <rect x="594" y="86" width="40" height="54" rx="12" fill="#5d7a3a"/>
+      <rect x="650" y="80" width="98" height="68" rx="24" fill="#7a3218"/><rect x="662" y="86" width="74" height="20" rx="10" fill="#a9492a" opacity=".7"/>
+    </g>
+    <g stroke="#2a1d16" stroke-width="4" stroke-linecap="round" opacity=".55">
+      <path d="M175 128l20-20M200 132l20-20M340 132l24-24M370 134l24-24M508 130l22-22M536 134l22-22M676 132l22-22M704 134l22-22"/>
+    </g>
+  </svg>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Меню</h2>
+    <p class="lead">Усе готується на мангалі та віддається на виніс. Зателефонуйте заздалегідь — підготуємо до вашого приходу.</p>
+
+    <div class="group">
+      <h3>З мангалу</h3>
+      <div class="grid">
+        <div class="item"><div class="mark"><svg><use href="#i-meat"/></svg></div><div><h4>Шашлик зі свинини</h4><p>Свиняча шия, маринад, цибуля</p><div class="price">75 ₴ <small>/ 100 г</small></div></div></div>
+        <div class="item"><div class="mark"><svg><use href="#i-meat"/></svg></div><div><h4>Шашлик курячий</h4><p>Куряче стегно без кістки</p><div class="price">60 ₴ <small>/ 100 г</small></div></div></div>
+        <div class="item"><div class="mark"><svg><use href="#i-fire"/></svg></div><div><h4>Люля-кебаб</h4><p>Рублене м'ясо зі спеціями</p><div class="price">95 ₴ <small>/ шт</small></div></div></div>
+        <div class="item"><img src="../_photos/shop/vegetables.jpg" alt="Свіжі овочі" loading="lazy"><div><h4>Овочі на мангалі</h4><p>Перець, баклажан, помідор</p><div class="price">55 ₴ <small>/ 100 г</small></div></div></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>До шашлику</h3>
+      <div class="grid">
+        <div class="item"><img src="../_photos/bakery/bread-basket.jpg" alt="Свіжий хліб" loading="lazy"><div><h4>Лаваш</h4><p>Тонкий, свіжий</p><div class="price">25 ₴</div></div></div>
+        <div class="item"><div class="mark"><svg><use href="#i-cup"/></svg></div><div><h4>Соус домашній</h4><p>Томатний або часниковий</p><div class="price">20 ₴</div></div></div>
+      </div>
+    </div>
+
+    <p class="note">Приклад меню — тут будуть ваші позиції з цінами.</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="../_photos/shop/vegetables.jpg" alt="Свіжі овочі до шашлику" loading="lazy">
+    <div>
+      <h2>Про нас</h2>
+      <p>«Шашлики у Самвела» — це мангал у Хажині на вулиці Братів Цилінських. Тут готують шашлик, який зручно забрати з собою: додому, на дачу чи на природу.</p>
+      <p>Просто зателефонуйте, скажіть, скільки потрібно, — і заберіть замовлення гарячим, прямо з вогню.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Чому до нас</h2>
+    <p class="lead">Те, за що люблять шашлик з мангалу.</p>
+    <div class="points">
+      <div class="pt"><svg><use href="#i-fire"/></svg><h3>Справжній мангал</h3><p>М'ясо готується на вогні, а не на сковороді.</p></div>
+      <div class="pt"><svg><use href="#i-bag"/></svg><h3>Зручно на виніс</h3><p>Запакуємо так, щоб донесли гарячим.</p></div>
+      <div class="pt"><svg><use href="#i-phone"/></svg><h3>Замовлення по телефону</h3><p>Подзвоніть наперед — і не чекайте на місці.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="wrap">
+    <h2>Галерея</h2>
+    <div class="gal">
+      <div class="ph"><svg><use href="#i-cam"/></svg>Тут буде фото вашого мангалу</div>
+      <img src="../_photos/shop/vegetables.jpg" alt="Овочі" loading="lazy">
+      <img src="../_photos/bakery/bread-basket.jpg" alt="Хліб і лаваш" loading="lazy">
+      <div class="ph"><svg><use href="#i-cam"/></svg>Тут буде фото готового шашлику</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <h2>Відгуки</h2>
+    <p class="lead">Тут будуть відгуки ваших гостей.</p>
+    <div class="rv">
+      <div class="rcard"><div class="q">“</div><div class="bar"></div><div class="bar"></div><div class="bar s"></div></div>
+      <div class="rcard"><div class="q">“</div><div class="bar"></div><div class="bar s"></div></div>
+      <div class="rcard"><div class="q">“</div><div class="bar"></div><div class="bar"></div><div class="bar s"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div>
+      <h2>Контакти</h2>
+      <ul class="clist">
+        <li><svg><use href="#i-pin"/></svg><div><b>Адреса</b>вул. Братів Цилінських, 42, Хажин, Житомирщина</div></li>
+        <li><svg><use href="#i-phone"/></svg><div><b>Телефон</b><a href="tel:+380984642400">+380 98 464 2400</a></div></li>
+        <li><svg><use href="#i-clock"/></svg><div><b>Години роботи</b>Пн–Нд 8:00–21:00 (приклад)</div></li>
+        <li><svg><use href="#i-bag"/></svg><div><b>Формат</b>На виніс</div></li>
+      </ul>
+      <div class="cta" style="margin-top:28px"><a class="btn btn-main" href="tel:+380984642400"><svg><use href="#i-phone"/></svg>Зателефонувати</a></div>
+    </div>
+    <iframe class="map" loading="lazy" title="Карта" src="https://maps.google.com/maps?q=%D0%B2%D1%83%D0%BB.%20%D0%91%D1%80%D0%B0%D1%82%D1%96%D0%B2%20%D0%A6%D0%B8%D0%BB%D1%96%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D1%85%2042%2C%20%D0%A5%D0%B0%D0%B6%D0%B8%D0%BD%2C%20%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Шашлики у Самвела · Хажин</span>
+    <span>Сайт зроблено командою <a href="https://arvisstudio.github.io">Arvis</a></span>
+  </div>
+</footer>
+
+<a class="sticky" id="sticky" href="tel:+380984642400"><svg><use href="#i-phone"/></svg>Зателефонувати</a>
+
+<script>
+(function(){
+  var s=document.getElementById('sticky'),h=document.getElementById('hero');
+  if(!('IntersectionObserver' in window)){s.classList.add('on');return;}
+  new IntersectionObserver(function(e){s.classList.toggle('on',!e[0].isIntersecting);}).observe(h);
+})();
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3556046dccae470a8d703f119cfbdda8"}'></script>
+</body>
+</html>
