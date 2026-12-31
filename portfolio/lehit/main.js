@@ -105,8 +105,8 @@ function frame(now) {
   const v = scrollY - lastY; lastY = scrollY; gustS += (cl(Math.abs(v) / 160) * .3 - gustS) * .08; S.gust = gustS;
   if (!state(now, dt)) return; if (queue.length) queue.shift()();
   S.pv[0] *= .9; S.pv[1] *= .9;
+  if (raw > 0 && raw < 120) { slow += raw; if (++n >= 50) { const a = slow / n; if (a > 23 && q > .68) { q *= .82; good = 0; size(); } else if (a < 18.5 && q < 1 && ups && ++good > 5) { q = Math.min(1, q / .82); ups--; good = 0; size(); } n = slow = 0; } } // розмір міняємо до малювання, бо зміна стирає полотно на чорне
   E.step(dt); E.draw();
-  if (raw > 0 && raw < 120) { slow += raw; if (++n >= 50) { const a = slow / n; if (a > 23 && q > .68) { q *= .82; good = 0; size(); } else if (a < 18.5 && q < 1 && ups && ++good > 5) { q = Math.min(1, q / .82); ups--; good = 0; size(); } n = slow = 0; } }
 }
 let sq = 0; const redraw = () => { if (sq) return; sq = requestAnimationFrame(now => { sq = 0; if (state(now, 1)) E.draw(); }); };
 
@@ -120,7 +120,7 @@ if (E) (async () => {
   const ahead = [...'ЛЕГІТВРБУЯМ'], next = () => { if (ahead.length) { E.warm(ahead.shift()); setTimeout(next, 50); } }; setTimeout(next, 300); // рельєф наступних слів заздалегідь
   img(`f/vechir${s}.webp`).then(i => { tex.v = E.tex(i); if (still) redraw(); });
 })().catch(() => root.classList.add('nogl'));
-addEventListener('resize', () => { size(); line(); if (still && ready) redraw(); });
+addEventListener('resize', () => { size(); line(); if (!ready) return; if (still) redraw(); else if (state(performance.now(), 0)) E.draw(); });
 addEventListener('pointermove', e => { if (!E) return; const y = e.clientY - shift - S.oy; if (S.px > -9e3) { S.pv[0] = cl(S.pv[0] + (e.clientX - S.px) * 9, -1100, 1100); S.pv[1] = cl(S.pv[1] + (y - S.py) * 9, -1100, 1100); } S.px = e.clientX; S.py = y; }, { passive: true });
 addEventListener('pointerup', e => { if (e.pointerType != 'mouse' && E) S.px = -1e4; }, { passive: true });
 const tug = () => { if (E) E.kites.forEach(k => { const x = S.anchor[0] - k.pos[0], y = S.anchor[1] - k.pos[1], d = Math.hypot(x, y) || 1; k.vel[0] += x / d * 620; k.vel[1] += y / d * 620; }); };
