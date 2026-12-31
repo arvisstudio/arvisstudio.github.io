@@ -51,9 +51,9 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .logo b { background: var(--sign); padding: 6px 8px; border: 2px solid var(--oil); }
 nav.anchors { display: flex; gap: 26px; font-weight: 500; font-size: 15px; }
 nav.anchors a { text-decoration: none; }
-nav.anchors a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { nav.anchors a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border: 2px solid var(--oil); background: var(--sign); color: var(--oil); font: 700 14px/1 var(--head); text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--oil); transition: transform .15s, box-shadow .15s; }
-.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--oil); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--oil); } }
 .btn:active { transform: translate(4px, 4px); box-shadow: none; }
 .btn.plain { background: var(--paper); }
 
@@ -150,7 +150,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 10px 30px; fl
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .js .rv { opacity: 1; transform: none; } .open { clip-path: none; } .open img { transform: none; } }
 </style>
 </head>
-<body>
+<body ontouchstart="">
 
 <div class="demo"><div class="wrap"><span>Концепт-сайт від <b>Arvis</b>: такого СТО немає, це приклад нашої роботи.</span><a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div></div>
 

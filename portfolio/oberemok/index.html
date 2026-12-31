@@ -46,7 +46,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .pick { position: absolute; right: calc(var(--pad) + var(--r)); bottom: calc(clamp(20px, 4.4vh, 44px) + var(--b)); margin: 0; padding: 0; border: 0; display: grid; justify-items: end; }
 .pick legend { float: left; margin-bottom: 6px; padding: 0; }
 .pick button { min-height: 48px; padding: 0; border: 0; background: none; font: 900 46px/1 "Alumni Sans", "Arial Narrow", sans-serif; text-transform: uppercase; cursor: pointer; opacity: .6; transition: opacity .2s, transform .25s cubic-bezier(.2, .7, .1, 1); transform-origin: right center; }
-.pick button:hover { opacity: .85; }
+@media (hover: hover) and (pointer: fine) { .pick button:hover { opacity: .85; } }
+.pick button:active { opacity: .85; transition-duration: .08s; }
 .pick button[aria-pressed="true"] { opacity: 1; transform: scale(1.18); }
 
 /* Свій букет */
@@ -69,7 +70,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .shelf b, .shelf span { position: absolute; left: -8px; right: -8px; bottom: 0; white-space: nowrap; }
 .shelf b { bottom: 21px; }
 .shelf u { text-decoration: none; }
-.shelf button:hover img, .shelf button:focus-visible img { transform: translate(-50%, -22px); }
+.shelf button:focus-visible img { transform: translate(-50%, -22px); }
+@media (hover: hover) and (pointer: fine) { .shelf button:hover img { transform: translate(-50%, -22px); } }
 .shelf button:active img { transform: translate(-50%, -34px); }
 .shelf button:disabled { opacity: .4; cursor: default; }
 .fly { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; z-index: 2; }
@@ -101,7 +103,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .paper p { margin: 0 0 16px; }
 .paper dt { overflow-wrap: anywhere; }
 .tear { width: 100%; min-height: 50px; border: 2px solid #1b1b1b; border-radius: 0; background: none; font: 700 18px/1 "Geologica", sans-serif; cursor: pointer; }
-.tear:hover { background: #1b1b1b; color: #fffdf8; }
+@media (hover: hover) and (pointer: fine) { .tear:hover { background: #1b1b1b; color: #fffdf8; } }
 
 /* Запасний вигляд: без скрипту, без WebGL */
 .w { position: relative; min-height: 100vh; padding: 96px var(--pad) 40px; overflow: hidden; }
@@ -157,7 +159,7 @@ footer a { color: inherit; display: inline-block; padding: 6px 0; }
 @media (prefers-reduced-motion: reduce) { #stage.mine .shelf img { animation: none; } .shelf img { transition: none; } .slot.on:not(.feed) .paper, .slot.off .paper { transition: none; } .slot.off { visibility: hidden; } }
 </style>
 </head>
-<body>
+<body ontouchstart="">
 <div class="plate">Концепт-сайт від <b>Arvis</b>: такої майстерні немає<span>, це приклад нашої роботи</span>. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
 <main>
 <h1 class="vh">Оберемок: букети, які кажуть за вас</h1>

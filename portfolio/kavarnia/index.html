@@ -53,11 +53,12 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .logo i { color: var(--clay); font-style: normal; }
 nav.anchors { display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
 nav.anchors a { text-decoration: none; }
-nav.anchors a:hover { color: var(--clay); }
+@media (hover: hover) and (pointer: fine) { nav.anchors a:hover { color: var(--clay); } }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--bean); background: var(--bean); color: var(--foam); font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; transition: background .25s, color .25s, transform .25s; }
-.btn:hover { background: var(--clay); border-color: var(--clay); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--clay); border-color: var(--clay); } }
+.btn:active { transform: scale(.97); transition-duration: .1s; }
 .btn.ghost { background: transparent; color: var(--bean); }
-.btn.ghost:hover { background: var(--bean); color: var(--foam); border-color: var(--bean); }
+@media (hover: hover) and (pointer: fine) { .btn.ghost:hover { background: var(--bean); color: var(--foam); border-color: var(--bean); } }
 
 /* перший екран: фото стискається в картку, поки гортаєш */
 .hero { padding: 34px 0 0; }
@@ -92,14 +93,15 @@ nav.anchors a:hover { color: var(--clay); }
 @keyframes in { from { opacity: 0; transform: translateY(14px); } }
 .item .ph { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--line); }
 .item .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.item:hover .ph img { transform: scale(1.05); }
+@media (hover: hover) and (pointer: fine) { .item:hover .ph img { transform: scale(1.05); } }
 .item .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; }
 .item h3 { font-size: 28px; font-weight: 600; }
 .item .price { font-weight: 700; font-size: 17px; padding-top: 4px; }
 .item p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 15px; }
 .qty { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .qty button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--bean); background: transparent; cursor: pointer; font-size: 20px; line-height: 1; transition: background .2s, color .2s; }
-.qty button:hover { background: var(--bean); color: var(--foam); }
+@media (hover: hover) and (pointer: fine) { .qty button:hover { background: var(--bean); color: var(--foam); } }
+.qty button:active { background: var(--bean); color: var(--foam); transition-duration: .08s; }
 .qty .add { width: auto; border-radius: 999px; padding: 0 18px; font-size: 15px; font-weight: 700; }
 .qty output { min-width: 22px; text-align: center; font-weight: 700; }
 .note { margin-top: 34px; color: var(--muted); font-size: 14px; }
@@ -111,7 +113,7 @@ nav.anchors a:hover { color: var(--clay); }
 .bag label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #d9c8b4; }
 .bag select { flex: 1; min-height: 40px; border-radius: 12px; border: 0; padding: 0 10px; font: 500 15px var(--sans); background: #3d2a1d; color: var(--foam); }
 .bag .btn { background: var(--clay); border-color: var(--clay); }
-.bag .btn:hover { background: var(--foam); color: var(--bean); border-color: var(--foam); }
+@media (hover: hover) and (pointer: fine) { .bag .btn:hover { background: var(--foam); color: var(--bean); border-color: var(--foam); } }
 .bag .done { grid-column: 1 / -1; margin: 0; font-size: 14px; color: #f0c9a6; display: none; }
 .bag.sent .done { display: block; }
 
@@ -161,7 +163,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 30px; justify-content: s
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } .js .rv { opacity: 1; transform: none; } }
 </style>
 </head>
-<body>
+<body ontouchstart="">
 
 <div class="demo"><div class="wrap"><span>Концепт-сайт від <b>Arvis</b>: такої кав'ярні немає, це приклад нашої роботи.</span><a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div></div>
 

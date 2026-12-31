@@ -59,12 +59,13 @@ h2, h3, p { margin: 0; }
 .say h2 { font-size: clamp(26px, 1.7vw, 38px); line-height: 1.14; font-weight: 600; text-wrap: balance; }
 .say p { margin: 6px 0 16px; font-size: clamp(17px, 1.05vw, 23px); text-wrap: pretty; }
 .go { min-height: 56px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--paint); color: var(--on); font-weight: 600; font-size: 19px; transition: background-color .25s, color .25s; }
-.go:hover { filter: brightness(1.06); }
+@media (hover: hover) and (pointer: fine) { .go:hover { filter: brightness(1.06); } }
 .go:active { transform: translateY(2px); }
 .park { position: absolute; right: calc(var(--pad) + var(--r)); bottom: calc(96px + var(--b)); display: flex; gap: 6px; margin: 0; padding: 0; border: 0; }
 .park button { position: relative; width: clamp(62px, 6.6vw, 104px); min-height: 60px; padding: 0 0 5px; border: 0; background: none; }
 .park img { display: block; width: 100%; height: auto; transition: transform .35s cubic-bezier(.2, .8, .2, 1.3), opacity .25s; transform-origin: 22% 92%; }
-.park button:hover img { transform: rotate(-7deg); }
+@media (hover: hover) and (pointer: fine) { .park button:hover img { transform: rotate(-7deg); } }
+.park button:active img { transform: rotate(-7deg); }
 .park button[aria-pressed="true"] img { transform: translateX(26%); opacity: 0; }
 .park button::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 2px; height: 3px; background: currentColor; opacity: 0; transition: opacity .2s; }
 .park button[aria-pressed="true"]::after { opacity: 1; }
@@ -108,7 +109,7 @@ h2, h3, p { margin: 0; }
 .signs h3 { margin: 0 0 4px; font-size: 24px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
 .signs p { padding-bottom: 26px; text-wrap: pretty; max-width: 19em; }
 .signs svg { display: block; width: min(100%, 190px); height: auto; overflow: visible; transform-origin: 50% 100%; }
-.signs li:hover svg .s { animation: wob .5s ease-in-out; transform-origin: 50% 92%; transform-box: fill-box; }
+@media (hover: hover) and (pointer: fine) { .signs li:hover svg .s { animation: wob .5s ease-in-out; transform-origin: 50% 92%; transform-box: fill-box; } }
 @keyframes wob { 25% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } }
 .kerb { position: relative; height: 92px; margin: 0 calc(-1 * var(--pad) - var(--r)) 0 calc(-1 * var(--pad) - var(--l)); background: #1b1206; }
 .kerb::before { content: ""; position: absolute; left: 0; right: 0; top: 52px; height: 5px; background: repeating-linear-gradient(90deg, #fff 0 60px, transparent 60px 104px); }
@@ -118,7 +119,9 @@ h2, h3, p { margin: 0; }
 #parad { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); color: #fff; }
 #parad button { position: relative; height: min(88vh, 62vw); min-height: 360px; padding: 0; border: 0; overflow: hidden; background: var(--w); color: var(--t); }
 #parad img { position: absolute; left: 50%; bottom: 7%; height: 66%; width: auto; max-width: none; transform: translateX(-50%); transition: transform .4s cubic-bezier(.2, .8, .2, 1.4); transform-origin: 50% 100%; }
-#parad button:hover img, #parad button:focus-visible img { transform: translateX(-50%) scale(1.07) rotate(-2deg); }
+#parad button:focus-visible img { transform: translateX(-50%) scale(1.07) rotate(-2deg); }
+@media (hover: hover) and (pointer: fine) { #parad button:hover img { transform: translateX(-50%) scale(1.07) rotate(-2deg); } }
+#parad button:active img { transform: translateX(-50%) scale(1.07) rotate(-2deg); }
 #parad b { position: absolute; left: 0; right: 0; top: 7%; font-size: clamp(19px, 4.3vw, 74px); line-height: .95; letter-spacing: -.02em; }
 #parad button:focus-visible { outline-offset: -6px; }
 footer { padding: 32px calc(var(--pad) + var(--r)) calc(36px + var(--b)) calc(var(--pad) + var(--l)); background: #14090a; color: #fff; font-size: 16px; }
@@ -201,7 +204,7 @@ dialog[open] .bt { animation: drop .55s cubic-bezier(.2, 1.1, .3, 1) both; trans
 @media (prefers-reduced-motion: reduce) { dialog[open] .bt, .gas svg, .signs svg { animation: none !important; } .lane img, .park img, .far { transition: none; } }
 </style>
 </head>
-<body>
+<body ontouchstart="">
 <div class="plate">Концепт-сайт від <b>Arvis</b>: такого прокату немає<span>, це приклад нашої роботи</span>. <a href="https://t.me/arvisstudio_bot">Хочу такий сайт</a></div>
 <main>
 <h1 class="vh">Дирчик: прокат скутерів</h1>
